@@ -12,7 +12,7 @@ const MAX_TOOLS = 256;
 const MAX_ARGUMENT_BYTES = 64_000;
 const MAX_STDERR_BYTES = 64_000;
 const DEFAULT_TIMEOUT_MS = 60_000;
-const DEFAULT_MAX_OUTPUT_BYTES = 1_000_000;
+const DEFAULT_MAX_OUTPUT_BYTES = 400_000;
 const SUPPORTED_TYPES = new Set(['object', 'array', 'string', 'number', 'integer', 'boolean']);
 
 function requiredString(value, name, maxLength = 256) {
@@ -205,8 +205,8 @@ function normalizeConfig(config) {
       const outputFormat = operation.outputFormat ?? 'text';
       if (!['text', 'json'].includes(outputFormat)) throw new TypeError(opLabel + '.outputFormat must be "text" or "json"');
       const timeoutMs = operation.timeoutMs ?? DEFAULT_TIMEOUT_MS;
-      if (!Number.isInteger(timeoutMs) || timeoutMs < 100 || timeoutMs > 600_000) {
-        throw new TypeError(opLabel + '.timeoutMs must be between 100 and 600000');
+      if (!Number.isInteger(timeoutMs) || timeoutMs < 100 || timeoutMs > 120_000) {
+        throw new TypeError(opLabel + '.timeoutMs must be between 100 and 120000');
       }
       const maxOutputBytes = operation.maxOutputBytes ?? DEFAULT_MAX_OUTPUT_BYTES;
       if (!Number.isInteger(maxOutputBytes) || maxOutputBytes < 1024 || maxOutputBytes > DEFAULT_MAX_OUTPUT_BYTES) {
@@ -258,8 +258,8 @@ function buildArgv(harness, operation, input) {
     const values = Array.isArray(value) ? value : [value];
     for (const item of values) {
       const rendered = stringifyArgument(item);
-      if (template.flag && template.style === 'separate' && rendered.startsWith('-')) {
-        throw new TypeError('A separate flag value must not begin with a hyphen; use style "equals" when appropriate');
+      if (rendered.startsWith('-') && (!template.flag || template.style === 'separate')) {
+        throw new TypeError('An argv value must not begin with a hyphen unless it is bound using style "equals"');
       }
       if (template.flag && template.style === 'equals') args.push(template.flag + '=' + rendered);
       else {
