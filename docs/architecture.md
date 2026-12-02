@@ -22,7 +22,10 @@
 | Observability | src/observability.mjs | In-process structured telemetry |
 | HTTP transport | src/http.mjs | Optional read-only HTTP API adapter |
 | IPC transport | src/ipc.mjs | Optional message-channel adapter |
+| CLI-Anything bridge | src/cli-anything-bridge.mjs | Host-configured software harnesses exposed through governed MCP |
 | System | src/system.mjs | Composition root for the public primitives |
+
+The CLI-Anything bridge is an optional local adapter, not a new kernel layer. It reuses the MCP manager's server lifecycle and per-tool grants and the execution broker's one-time challenge and audit path.
 
 ## Boot lifecycle
 
