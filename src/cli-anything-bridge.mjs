@@ -197,6 +197,11 @@ function normalizeConfig(config) {
         throw new TypeError(opLabel + '.argv must be an array of at most 64 argument templates');
       }
       const argv = operation.argv.map((item, index) => normalizeArgTemplate(item, opLabel + '.argv[' + index + ']'));
+      for (const template of argv) {
+        if (typeof template !== 'string' && !Object.hasOwn(inputSchema.properties, template.input)) {
+          throw new TypeError(opLabel + '.argv references an input field that is not declared in inputSchema: ' + template.input);
+        }
+      }
       const outputFormat = operation.outputFormat ?? 'text';
       if (!['text', 'json'].includes(outputFormat)) throw new TypeError(opLabel + '.outputFormat must be "text" or "json"');
       const timeoutMs = operation.timeoutMs ?? DEFAULT_TIMEOUT_MS;
@@ -253,6 +258,9 @@ function buildArgv(harness, operation, input) {
     const values = Array.isArray(value) ? value : [value];
     for (const item of values) {
       const rendered = stringifyArgument(item);
+      if (template.flag && template.style === 'separate' && rendered.startsWith('-')) {
+        throw new TypeError('A separate flag value must not begin with a hyphen; use style "equals" when appropriate');
+      }
       if (template.flag && template.style === 'equals') args.push(template.flag + '=' + rendered);
       else {
         if (template.flag) args.push(template.flag);
