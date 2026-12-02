@@ -28,3 +28,4 @@ export * from './session.mjs';
 export * from './tool-router.mjs';
 export * from './conversation-store.mjs';
 export * from './local-app-server.mjs';
+export * from './cli-anything-bridge.mjs';
