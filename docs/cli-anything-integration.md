@@ -75,7 +75,7 @@ The manifest schema is `nexus.cli-anything-bridge.v1`:
           ],
           "outputFormat": "json",
           "timeoutMs": 60000,
-          "maxOutputBytes": 1000000
+          "maxOutputBytes": 400000
         }
       ]
     }
@@ -98,6 +98,7 @@ The command and flag names above are an illustrative mapping. Confirm the actual
   - `{ "flag": "--format", "input": "format", "style": "equals" }` emits `--format=value`.
   - A boolean mapped to a flag emits the flag only when true. An array repeats the mapping for each item.
 - No shell interpolation occurs. A value containing shell metacharacters remains one argv value, not shell syntax.
+- `timeoutMs` is bounded to 120 seconds, and `maxOutputBytes` is bounded to 400 KB so responses fit the current MCP transport limits. Configure the MCP manager timeout to be at least as long as the largest operation timeout.
 - `envPassthrough` explicitly names environment variables that may be forwarded from the bridge process to the child. The base environment is restricted to common runtime variables. Avoid forwarding secrets unless the harness genuinely requires them.
 
 ## Start the bridge through Nexus MCP
@@ -109,7 +110,8 @@ import { createMcpManager } from '../src/mcp-manager.mjs';
 import { createMcpExecutionBroker } from '../src/mcp-execution-broker.mjs';
 
 const manager = await createMcpManager({
-  path: '/absolute/path/to/nexus-mcp-registry.json'
+  path: '/absolute/path/to/nexus-mcp-registry.json',
+  timeoutMs: 120000
 });
 
 const server = await manager.add({
@@ -155,6 +157,8 @@ The bridge uses a fixed executable path, fixed working directory, explicit argv 
 This is not an OS sandbox. The harness process runs with the operating-system privileges of the user running Navel Gazer and may access resources available to that user. A fixed working directory is not a filesystem security boundary. Only connect harnesses and application builds that have been reviewed and are trusted. Use an OS-level sandbox or dedicated low-privilege account before exposing untrusted executables or sensitive workspaces.
 
 Tool output is untrusted application data. Validate generated files and media independently before promoting them into accepted project state. A successful process exit is not proof that a render, export, or other artifact is correct.
+
+The current bridge is a synchronous MCP operation with a maximum 120-second request window. Long renders and exports need a later asynchronous job/receipt interface rather than increasing the timeout without bound.
 
 ## Validation
 
