@@ -195,3 +195,17 @@ test('rejects duplicate harness tools and invalid flag templates',()=>{
   invalid.harnesses[0].operations[0].argv=[{flag:'--bad flag',input:'scene'}];
   assert.throws(()=>validateCliAnythingConfig(invalid),/simple command-line flag/);
 });
+
+test('rejects argv templates that reference undeclared input fields',()=>{
+  const invalid=validConfig();
+  invalid.harnesses[0].operations[0].argv.push({flag:'--unknown',input:'notDeclared'});
+  assert.throws(()=>validateCliAnythingConfig(invalid),/not declared in inputSchema/);
+});
+
+test('blocks option-like values passed after a separate flag',async()=>{
+  const bridge=createCliAnythingBridge({config:validConfig(),spawnImpl:()=>fakeChild()});
+  await assert.rejects(
+    ()=>bridge.callTool('blender_render',{scene:'--help',output:'out.mp4'}),
+    /must not begin with a hyphen/
+  );
+});
