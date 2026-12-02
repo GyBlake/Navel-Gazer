@@ -21,7 +21,11 @@ Architecture lifecycle:
 
 Platform → Initialization → Firmware → Boot → Kernel → Interfaces → Resources → Runtime → Extensions → Applications → State/Events → Shutdown
 
-The core is model-independent. The initial local model path uses Ollama as a provider adapter. The local UI MVP includes chat, conversation management, explicit memory controls, settings, diagnostics, and a **Life Navigation** experience for user-chosen goals and milestones. Life goals remain local, require explicit confirmation for creation and completion, and label milestones as user-confirmed rather than independently verified. The motivational XP counter is derived from completed milestones and is not a measure of human worth. See [Life Navigation and Experience Layer](docs/life-navigation.md). Settings now include a user-owned hardware/task profile, installed-model selection, and a transparent heuristic recommendation for models already available in Ollama. The profile does not download models or enable remote access. The MCP management layer supports explicitly launched stdio servers, tool discovery, deny-by-default per-tool grants, revocation, reviewed one-time execution challenges, and a local provenance-backed audit trail that stores digests rather than raw tool arguments/results. HTTP transports, resources/prompts, model-initiated tool loops, credential management, and server sandboxing are not implemented. Connecting launches local code, so configure only trusted commands. See [Personal AI Profile and MCP Roadmap](docs/personal-ai-profile-and-mcp.md). Run `npm install` then `npm run desktop` for the Electron wrapper, or `npm run app` for the browser interface. Unsigned development build configuration is included; signed release packaging and first-run onboarding remain planned work.
+The core is model-independent. The initial local model path uses Ollama as a provider adapter. The local UI MVP includes chat, conversation management, explicit memory controls, settings, diagnostics, and a **Life Navigation** experience for user-chosen goals and milestones. Life goals remain local, require explicit confirmation for creation and completion, and label milestones as user-confirmed rather than independently verified. The motivational XP counter is derived from completed milestones and is not a measure of human worth. See [Life Navigation and Experience Layer](docs/life-navigation.md). Settings now include a user-owned hardware/task profile, installed-model selection, and a transparent heuristic recommendation for models already available in Ollama. The profile does not download models or enable remote access. The MCP management layer supports explicitly launched stdio servers, tool discovery, deny-by-default per-tool grants, revocation, reviewed one-time execution challenges, and a local provenance-backed audit trail that stores digests rather than raw tool arguments/results. HTTP transports, resources/prompts, model-initiated tool loops, credential management, and server sandboxing are not implemented. Connecting launches local code, so configure only trusted commands. See [Personal AI Profile and MCP Roadmap](docs/personal-ai-profile-and-mcp.md).
+
+The optional [CLI-Anything bridge](docs/cli-anything-integration.md) exposes selected, host-configured software harness operations as MCP tools. It reuses Nexus's existing per-tool grants and one-time execution broker; it does not install harnesses automatically or provide an operating-system sandbox.
+
+Run `npm install` then `npm run desktop` for the Electron wrapper, or `npm run app` for the browser interface. Unsigned development build configuration is included; signed release packaging and first-run onboarding remain planned work.
 
 ## Memory contract
 
@@ -31,7 +35,7 @@ The versioned memory API in `src/memory.mjs` supports explicit records, scopes, 
 
 A dependency-free static website preview lives in `website/`. Open `website/index.html` locally to preview it. The page contains no analytics, external font imports, or third-party scripts.
 
-The website deployment workflow is configured, but a live URL will only be announced after repository Pages settings and a successful deployment are verified. See `docs/community-website.md`.
+The website deployment workflow is configured, but a live URL will only be announced after repository Pages settings and a successful deployment are verified. See [Community Website](docs/community-website.md).
 
 ## Development
 
@@ -50,4 +54,4 @@ See [Product Strategy](docs/product-strategy.md), [Architecture](docs/architectu
 
 ## Contributing
 
-Start with [CONTRIBUTING.md](CONTRIBUTING.md). Use synthetic examples, do not commit personal data or private configuration, and label proposals separately from implemented features.
+Start with `CONTRIBUTING.md`. Use synthetic examples, do not commit personal data or private configuration, and label proposals separately from implemented features.

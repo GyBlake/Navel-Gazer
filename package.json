@@ -9,7 +9,8 @@
   },
   "bin": {
     "nexus": "./bin/nexus.mjs",
-    "navel-gazer": "./bin/nexus.mjs"
+    "navel-gazer": "./bin/nexus.mjs",
+    "nexus-cli-anything-bridge": "./bin/nexus-cli-anything-bridge.mjs"
   },
   "scripts": {
     "test": "node --test",
