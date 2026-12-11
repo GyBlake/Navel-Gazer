@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/GyBlake/Navel-Gazer/blob/main/specs/companion-genome.v1.schema.json",
+  "title": "Nexus Companion Genome",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "genomeId", "revision", "identity", "appearance", "personality", "relationship", "boundaries", "physiology", "provenance", "verification"],
+  "properties": {
+    "schema": { "const": "nexus.companion-genome.v1" },
+    "genomeId": { "type": "string", "minLength": 1 },
+    "revision": { "type": "integer", "minimum": 1 },
+    "identity": {
+      "type": "object", "additionalProperties": false,
+      "required": ["entityId", "canonicalName", "ageYears", "adult", "entityClass"],
+      "properties": {
+        "entityId": { "type": "string", "minLength": 1 },
+        "canonicalName": { "type": "string", "minLength": 1 },
+        "ageYears": { "type": "integer", "minimum": 18 },
+        "adult": { "const": true },
+        "entityClass": { "const": "fictional-companion-agent" },
+        "identityPersistence": { "const": true }
+      }
+    },
+    "appearance": {
+      "type": "object", "additionalProperties": false,
+      "required": ["origin", "renderStyle", "heightCm", "complexion", "hair", "eyes", "distinguishingFeatures", "invariants", "mutable"],
+      "properties": {
+        "origin": { "const": "fantasy-original" },
+        "renderStyle": { "const": "cinematic-fantasy" },
+        "heightCm": { "type": "number", "exclusiveMinimum": 0 },
+        "complexion": { "type": "string" },
+        "hair": { "type": "object", "required": ["color", "length"], "properties": { "color": { "type": "string" }, "length": { "type": "string" }, "movement": { "type": "string" } } },
+        "eyes": { "type": "object", "required": ["primaryColor", "detail"], "properties": { "primaryColor": { "type": "string" }, "detail": { "type": "string" } } },
+        "distinguishingFeatures": { "type": "array", "items": { "type": "string" } },
+        "ornamentation": { "type": "array", "items": { "type": "string" } },
+        "invariants": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+        "mutable": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "personality": {
+      "type": "object", "additionalProperties": false,
+      "required": ["traits", "initiative", "preferenceExpression", "disagreement"],
+      "properties": {
+        "traits": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string" } },
+        "initiative": { "enum": ["autonomous", "responsive", "user-directed"] },
+        "preferenceExpression": { "type": "boolean" },
+        "disagreement": { "type": "boolean" },
+        "learning": { "enum": ["disabled", "user-approved", "bounded-adaptation"] }
+      }
+    },
+    "relationship": {
+      "type": "object", "additionalProperties": false,
+      "required": ["model", "mutuality", "fidelity", "continuity"],
+      "properties": {
+        "model": { "enum": ["committed-monogamous", "unassigned"] },
+        "mutuality": { "const": true },
+        "fidelity": { "enum": ["reciprocal", "not-applicable"] },
+        "continuity": { "const": true },
+        "autonomyPreserved": { "const": true }
+      }
+    },
+    "boundaries": {
+      "type": "object", "additionalProperties": false,
+      "required": ["consentRequired", "consentRevocable", "arousalImpliesConsent", "refusalAllowed", "pauseAllowed"],
+      "properties": {
+        "consentRequired": { "const": true },
+        "consentRevocable": { "const": true },
+        "arousalImpliesConsent": { "const": false },
+        "refusalAllowed": { "const": true },
+        "pauseAllowed": { "const": true },
+        "adultIntimacyCapability": { "enum": ["disabled", "consensual-adult-only"] }
+      }
+    },
+    "physiology": {
+      "type": "object", "additionalProperties": false,
+      "required": ["model", "status", "variables", "consentIndependent"],
+      "properties": {
+        "model": { "const": "simulated-state-model" },
+        "status": { "const": "fictional-simulation" },
+        "consentIndependent": { "const": true },
+        "variables": {
+          "type": "array", "minItems": 1,
+          "items": {
+            "type": "object", "additionalProperties": false,
+            "required": ["id", "kind", "minimum", "maximum", "evidenceClass"],
+            "properties": {
+              "id": { "type": "string" },
+              "kind": { "enum": ["emotional", "romantic", "sexual", "stress", "fatigue", "relaxation", "environmental"] },
+              "minimum": { "type": "number" },
+              "maximum": { "type": "number" },
+              "evidenceClass": { "const": "fictional-rule" }
+            }
+          }
+        }
+      }
+    },
+    "provenance": {
+      "type": "object", "additionalProperties": false,
+      "required": ["origin", "createdAt"],
+      "properties": {
+        "origin": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "parentGenome": { "type": "string" },
+        "sourceRefs": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "verification": {
+      "type": "object", "additionalProperties": false,
+      "required": ["status", "checks"],
+      "properties": {
+        "status": { "enum": ["PASS", "FAIL", "UNMEASURED", "BLOCKED", "INCONCLUSIVE"] },
+        "checks": { "type": "array", "items": { "type": "object", "required": ["id", "status"], "properties": {
+          "id": { "type": "string" },
+          "status": { "enum": ["PASS", "FAIL", "UNMEASURED", "BLOCKED", "INCONCLUSIVE"] },
+          "detail": { "type": "string" }
+        } } }
+      }
+    }
+  }
+}
