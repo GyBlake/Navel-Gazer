@@ -22,6 +22,18 @@ Official references:
 - LongBench v2: https://aclanthology.org/2025.acl-long.183/
 - MLCommons results: https://results.mlcommons.org/
 
+## First CI reference snapshot
+
+Captured from GitHub Actions on ubuntu-latest, Node v24.22.3, x64. Source revision: ef975cf2af7414bc6ada10a59109da2286153198. Fifteen runs per workload.
+
+| Workload | Median latency | p95 per-run mean | Median throughput |
+|---|---:|---:|---:|
+| Cosine similarity, 384 dimensions | 0.014056 ms | 0.020797 ms | 71,144 ops/s |
+| Direct DFT, 128 samples | 0.536978 ms | 0.583657 ms | 1,862 ops/s |
+| Dijkstra, 100-node directed graph | 0.197761 ms | 0.480996 ms | 5,057 ops/s |
+
+The p95 column is the 95th percentile of per-run mean latency, not request-level p95. The raw snapshot is stored at benchmarks/results/ci-reference-2026-12-11-node24-linux-x64.json. These measurements are a single machine-specific regression baseline, not a cross-machine ranking or MTEB/BEIR score.
+
 ## Repository-local measurements
 
 The math baseline reports repeated-run median per-operation latency and p95 per-run mean latency for cosine similarity on 384-dimensional vectors, direct DFT on 128 samples, and Dijkstra routing on a fixed 100-node directed graph. These are machine-specific microbenchmarks, not MTEB, BEIR, LongBench, or MLPerf scores.

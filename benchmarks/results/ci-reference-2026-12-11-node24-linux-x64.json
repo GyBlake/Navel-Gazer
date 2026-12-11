@@ -1,0 +1,43 @@
+{
+  "schema": "nexus.math-benchmark.v1",
+  "capturedAt": "2026-12-11T03:06:01Z",
+  "sourceCommit": "ef975cf2af7414bc6ada10a59109da2286153198",
+  "environment": {
+    "node": "v24.22.3",
+    "platform": "linux",
+    "arch": "x64",
+    "runner": "GitHub Actions ubuntu-latest"
+  },
+  "methodology": {
+    "runs": 15,
+    "iterationsPerRun": 5000,
+    "latency": "Median per-operation latency across repeated runs; p95RunLatencyMs is the 95th-percentile per-run mean, not request-level p95."
+  },
+  "results": [
+    {
+      "name": "cosine similarity (384 dimensions)",
+      "iterationsPerRun": 5000,
+      "runs": 15,
+      "medianLatencyMs": 0.014056,
+      "p95RunLatencyMs": 0.020797,
+      "medianOpsPerSecond": 71144
+    },
+    {
+      "name": "direct DFT (128 samples)",
+      "iterationsPerRun": 50,
+      "runs": 15,
+      "medianLatencyMs": 0.536978,
+      "p95RunLatencyMs": 0.583657,
+      "medianOpsPerSecond": 1862
+    },
+    {
+      "name": "Dijkstra shortest path (100 nodes)",
+      "iterationsPerRun": 50,
+      "runs": 15,
+      "medianLatencyMs": 0.197761,
+      "p95RunLatencyMs": 0.480996,
+      "medianOpsPerSecond": 5057
+    }
+  ],
+  "note": "One CI-run reference snapshot only. Machine-specific regression baseline, not cross-machine ranking or MTEB/BEIR score."
+}
