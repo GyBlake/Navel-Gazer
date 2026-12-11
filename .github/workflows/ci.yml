@@ -14,6 +14,8 @@ jobs:
           node-version: 24
           package-manager-cache: false
       - run: npm test
+      - name: Run mathematical microbenchmarks
+        run: npm run bench:math
       - name: Verify module syntax
         run: find src bin tests -type f -name '*.mjs' -print0 | xargs -0 -n1 node --check
       - name: Verify desktop wrapper syntax
