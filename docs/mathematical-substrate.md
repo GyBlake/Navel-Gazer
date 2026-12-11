@@ -22,3 +22,9 @@ Tests combine analytical fixtures, edge cases, explicit floating-point tolerance
 ## Extension gates
 
 Every new mathematical capability must include a bounded contract, assumptions, independently computed fixtures, numerical edge-case tests, complexity and memory analysis, reproducible workload, and a real downstream consumer. Do not add placeholder implementations for persistent homology, quantum error correction, or physical-field reconstruction without domain-specific definitions.
+
+## World Genome and Semantic Space Language
+
+The World Genome is the target declarative mathematical-firmware contract; Semantic Space Language is its typed generator-to-generator interchange protocol. Their schemas and design constraints are indexed in [World Genome](world-genome.md) and [Semantic Space Language](semantic-space-language.md). These specifications do not imply that the runtime already executes arbitrary genome equations.
+
+Multiscale models must declare their domain, units, assumptions, boundaries, numerical method, validity range, fidelity target, approximation error, and compute budget. Quantum-scale modeling is selected for relevant subsystems, not assumed to be a full-world simulation requirement. Kymatic vibration models and neural attention models may share mathematical tools while retaining separate physical interpretations and evidence.
