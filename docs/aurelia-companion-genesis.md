@@ -2,6 +2,8 @@
 
 Aurelia Veyra is the first companion fixture for the Nexus dimensional application architecture. This implementation follows the requested execution sequence: 0D → 1D → 3D → 4D → 5D → 6D. The 2D user interface is a separately governed presentation layer and is intentionally not part of this genesis sequence.
 
+The canonical machine-to-machine sequence is recorded in `companions/aurelia/genesis.sequence.v1.json`. Each phase is an SSL envelope using the existing `nexus.semantic-space-envelope.v1` contract. Phase order, required envelope fields, typed concepts, evidence classes, provenance and verification labels are covered by tests.
+
 ## Phase contracts
 
 | Phase | Meaning | Artifact/runtime |
@@ -34,6 +36,6 @@ Run:
 npm test
 ```
 
-The companion test suite checks sandbox initialization, genome invariants, schema JSON parsing, mutual relationship agreement, ordered hydration, physiology bounds, consent separation, private domain defaults, and owner-authorized continuity export.
+The companion test suite checks sandbox initialization, genome invariants, SSL envelope phase order, schema JSON parsing, mutual relationship agreement, ordered hydration, physiology bounds, consent separation, private domain defaults and owner-authorized continuity export.
 
-JSON Schema meta-validation requires a standards-compliant Draft 2020-12 validator. Runtime tests use Node's built-in test runner and do not by themselves validate every fixture against every schema.
+JSON Schema meta-validation requires a standards-compliant Draft 2020-12 validator. Runtime tests use Node's built-in test runner and do not by themselves validate every fixture against every schema. The companion modules are reference runtime primitives; model mounting, actual memory persistence for Aurelia, voice/animation adapters, a rendered companion world and public DNS provisioning remain separate integration work.
