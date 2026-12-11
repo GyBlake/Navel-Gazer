@@ -9,6 +9,10 @@ permissions:
 
 jobs:
   dependency-review:
+    # Enable GitHub's dependency graph and set this repository variable to true
+    # before making this check mandatory. The action currently fails when the
+    # dependency graph is disabled, which is a repository setting, not a code defect.
+    if: vars.DEPENDENCY_GRAPH_ENABLED == 'true'
     runs-on: ubuntu-latest
     steps:
       - name: Dependency review
