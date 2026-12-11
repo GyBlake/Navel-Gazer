@@ -8,6 +8,7 @@ import { createCompanionSimulation } from '../src/companion-simulation.mjs';
 import { createCompanionDomain, grantDomainPermission, exportDomainContinuity } from '../src/companion-domain.mjs';
 
 const genome = JSON.parse(await readFile(new URL('../companions/aurelia/genome.v1.json', import.meta.url), 'utf8'));
+const sequence = JSON.parse(await readFile(new URL('../companions/aurelia/genesis.sequence.v1.json', import.meta.url), 'utf8'));
 
 test('0D starts as an empty sandbox and requires a genome before mount', () => {
   let tick = 0;
@@ -27,6 +28,29 @@ test('1D genome fixture declares adult fictional identity and consent invariants
   assert.equal(genome.boundaries.arousalImpliesConsent, false);
   assert.equal(genome.boundaries.consentRevocable, true);
   assert.equal(genome.physiology.consentIndependent, true);
+});
+
+test('SSL genesis sequence preserves the requested phase order and envelope contract', () => {
+  assert.deepEqual(sequence.executionOrder, ['0D', '1D', '3D', '4D', '5D', '6D']);
+  assert.equal(sequence.omittedLayer.layer, '2D');
+  assert.equal(sequence.phases.length, 6);
+  for (const phase of sequence.phases) {
+    const envelope = phase.envelope;
+    assert.equal(envelope.schema, 'nexus.semantic-space-envelope.v1');
+    assert.ok(envelope.messageId);
+    assert.ok(envelope.correlationId);
+    assert.ok(envelope.source?.id && envelope.source?.domain);
+    assert.ok(envelope.destination?.id && envelope.destination?.domain);
+    assert.ok(envelope.intent);
+    assert.ok(Array.isArray(envelope.concepts));
+    assert.ok(Array.isArray(envelope.relations));
+    assert.ok(Array.isArray(envelope.constraints));
+    assert.ok(envelope.provenance?.origin && envelope.provenance?.createdAt);
+    assert.ok(envelope.verification?.status);
+    for (const concept of envelope.concepts) {
+      assert.ok(concept.id && concept.type && concept.domain && concept.evidenceClass);
+    }
+  }
 });
 
 test('all companion schemas are valid JSON documents', async () => {
