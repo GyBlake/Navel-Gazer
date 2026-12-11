@@ -20,12 +20,14 @@
 | Persistence | src/persistence.mjs | Snapshot serialization/recovery boundary |
 | Extensions | src/extensions.mjs | Optional capability additions outside the core |
 | Observability | src/observability.mjs | In-process structured telemetry |
+| Mathematical substrate | src/math/* | Finite-checked numerical primitives and spectral reference transforms |
+| Structural graph | src/structure/weighted-graph.mjs | Immutable weighted graph and deterministic shortest-path routing |
 | HTTP transport | src/http.mjs | Optional read-only HTTP API adapter |
 | IPC transport | src/ipc.mjs | Optional message-channel adapter |
 | CLI-Anything bridge | src/cli-anything-bridge.mjs | Host-configured software harnesses exposed through governed MCP |
 | System | src/system.mjs | Composition root for the public primitives |
 
-The CLI-Anything bridge is an optional local adapter, not a new kernel layer. It reuses the MCP manager's server lifecycle and per-tool grants and the execution broker's one-time challenge and audit path.
+The mathematical and graph modules are domain-neutral utilities. They do not introduce world-specific semantics into the kernel. The direct DFT is a correctness/reference implementation for small signals, not a high-throughput FFT. The CLI-Anything bridge is an optional local adapter, not a new kernel layer; it reuses the MCP manager's server lifecycle and per-tool grants and the execution broker's one-time challenge and audit path.
 
 ## Boot lifecycle
 
@@ -71,3 +73,5 @@ Snapshots are JSON-serializable records with schema versioning. File persistence
 | Added capability | driver/module/plugin |
 
 The neutral core describes these substrates; it does not simulate a motherboard or replace an operating system.
+
+See [Mathematical Substrate](mathematical-substrate.md) and [Benchmark Reference Metrics](benchmark-reference-metrics.md).

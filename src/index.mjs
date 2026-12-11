@@ -15,7 +15,6 @@ export * from './persistence.mjs';
 export * from './observability.mjs';
 export * from './extensions.mjs';
 export * from './system.mjs';
-
 export * from './http.mjs';
 export * from './ipc.mjs';
 export * from './reference.mjs';
@@ -29,3 +28,7 @@ export * from './tool-router.mjs';
 export * from './conversation-store.mjs';
 export * from './local-app-server.mjs';
 export * from './cli-anything-bridge.mjs';
+export * from './math/linear-algebra.mjs';
+export * from './math/complex.mjs';
+export * from './math/spectral.mjs';
+export * from './structure/weighted-graph.mjs';
