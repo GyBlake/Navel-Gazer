@@ -10,10 +10,10 @@ Public benchmarks are external reference meters, not a single blended score. Eve
 
 | Suite | Scope | Metrics and use |
 |---|---|---|
-| MTEB English v2 and relevant multilingual/multimodal tracks | Embedding quality across retrieval, clustering, classification, reranking, pair classification, and semantic similarity | Task-level scores; use nDCG@10 for retrieval and the metric defined by each task. Compare only identical task/version/protocol. |
+| MTEB English v2 and relevant multilingual/multimodal tracks | Embedding quality across retrieval, clustering, classification, reranking, pair classification, and semantic similarity | The official English v2 board currently lists 41 tasks across 7 task types. Use task-level scores; nDCG@10 for retrieval and the metric defined by each task elsewhere. Compare only identical task/version/protocol. |
 | BEIR | Heterogeneous zero-shot retrieval across domains | Per-dataset nDCG@10 and Recall@100. Do not invent a universal aggregate because dataset subsets vary. Retain BM25 as a lexical baseline. |
 | LongBench v2 | Long-context understanding and reasoning, 503 questions across six task categories and contexts from 8k to 2M words | Accuracy by task and context-length band, only after memory/reasoning integration exists. |
-| MLPerf Inference | Model-serving throughput and latency under defined workloads | Use only for a concrete supported inference deployment, not for this numerical utility library. |
+| MLPerf Endpoints / Inference | Model-serving throughput and interactivity under defined workloads | The current MLCommons results page lists Endpoints v1.0 (released 2026-12-02, 30 submissions) and Training v6.1 (released 2026-11-16). Use Endpoints only for a concrete supported inference deployment, not for this numerical utility library. |
 
 Official references:
 - MTEB: https://docs.mteb.org/overview/ and https://docs.mteb.org/overview/available_benchmarks/
