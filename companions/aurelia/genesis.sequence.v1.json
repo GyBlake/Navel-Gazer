@@ -1,0 +1,512 @@
+{
+  "schema": "nexus.companion-genesis-sequence.v1",
+  "sequenceId": "GENESIS-AURELIA-001",
+  "entityId": "NEXUS-COMP-001-AURELIA",
+  "protocol": "nexus.semantic-space-envelope.v1",
+  "executionOrder": [
+    "0D",
+    "1D",
+    "3D",
+    "4D",
+    "5D",
+    "6D"
+  ],
+  "omittedLayer": {
+    "layer": "2D",
+    "reason": "Presentation/interface layer is separately governed and intentionally outside this requested genesis sequence."
+  },
+  "phases": [
+    {
+      "layer": "0D",
+      "name": "VOID",
+      "envelope": {
+        "schema": "nexus.semantic-space-envelope.v1",
+        "messageId": "AUR-0D-0001",
+        "correlationId": "GENESIS-AURELIA-001",
+        "revision": 1,
+        "source": {
+          "id": "NEXUS",
+          "domain": "coordinator",
+          "version": "1"
+        },
+        "destination": {
+          "id": "AURELIA-SANDBOX",
+          "domain": "sandbox",
+          "version": "1"
+        },
+        "intent": "Initialize an empty companion environment without preloaded identity, assets, state, or simulation.",
+        "operation": "declare",
+        "concepts": [
+          {
+            "id": "AUR-SANDBOX-0",
+            "type": "blank-sandbox",
+            "domain": "0D",
+            "label": "Aurelia genesis sandbox",
+            "value": {
+              "state": "EMPTY",
+              "entityId": null,
+              "assets": [],
+              "simulationRunning": false
+            },
+            "evidenceClass": "engineering-assumption",
+            "required": true
+          }
+        ],
+        "relations": [],
+        "constraints": [
+          {
+            "id": "AUR-0D-C1",
+            "kind": "invariant",
+            "statement": "No companion entity exists in the sandbox before an explicit 1D genome seed.",
+            "severity": "required"
+          },
+          {
+            "id": "AUR-0D-C2",
+            "kind": "policy",
+            "statement": "Reset increments the sandbox epoch and preserves the event receipt.",
+            "severity": "required"
+          }
+        ],
+        "provenance": {
+          "createdAt": "2026-12-11T00:00:00.000Z",
+          "origin": "Nexus Companion Genesis 001"
+        },
+        "verification": {
+          "status": "UNMEASURED",
+          "checks": [
+            {
+              "id": "sandbox-empty",
+              "status": "UNMEASURED",
+              "detail": "Runtime test covers empty state and explicit seed; production sandbox isolation remains unmeasured."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "layer": "1D",
+      "name": "INFORMATION",
+      "envelope": {
+        "schema": "nexus.semantic-space-envelope.v1",
+        "messageId": "AUR-1D-0001",
+        "correlationId": "GENESIS-AURELIA-001",
+        "revision": 1,
+        "source": {
+          "id": "AURELIA-GENOME",
+          "domain": "semantic-genome",
+          "version": "1"
+        },
+        "destination": {
+          "id": "EVS",
+          "domain": "information-map",
+          "version": "1"
+        },
+        "intent": "Declare the canonical, versioned identity and generative constraints for Aurelia Veyra.",
+        "operation": "declare",
+        "concepts": [
+          {
+            "id": "NEXUS-COMP-001-AURELIA",
+            "type": "fictional-companion-agent",
+            "domain": "identity",
+            "label": "Aurelia Veyra",
+            "value": {
+              "ageYears": 28,
+              "adult": true,
+              "identityPersistence": true
+            },
+            "evidenceClass": "fictional-rule",
+            "required": true
+          },
+          {
+            "id": "AUR-APPEARANCE-001",
+            "type": "visual-genome",
+            "domain": "appearance",
+            "label": "Canonical appearance",
+            "value": {
+              "complexion": "deep warm bronze",
+              "hair": "midnight black",
+              "eyes": "violet with amber flecks",
+              "birthmark": "constellation below left collarbone"
+            },
+            "evidenceClass": "fictional-rule",
+            "required": true
+          },
+          {
+            "id": "AUR-PERSONALITY-001",
+            "type": "personality-profile",
+            "domain": "cognition",
+            "label": "Personality foundation",
+            "value": [
+              "confident",
+              "flirtatious",
+              "affectionate",
+              "intelligent",
+              "curious",
+              "independent",
+              "cooperative"
+            ],
+            "evidenceClass": "fictional-rule",
+            "required": true
+          }
+        ],
+        "relations": [],
+        "constraints": [
+          {
+            "id": "AUR-1D-C1",
+            "kind": "invariant",
+            "statement": "Canonical identity fields remain stable across renderers unless an authorized genome revision is recorded.",
+            "severity": "required"
+          },
+          {
+            "id": "AUR-1D-C2",
+            "kind": "policy",
+            "statement": "Fictional physiological variables are simulation parameters and must not be represented as measured biological facts.",
+            "severity": "required"
+          }
+        ],
+        "provenance": {
+          "createdAt": "2026-12-11T00:00:00.000Z",
+          "origin": "companions/aurelia/genome.v1.json"
+        },
+        "verification": {
+          "status": "UNMEASURED",
+          "checks": [
+            {
+              "id": "genome-fixture",
+              "status": "UNMEASURED",
+              "detail": "Fixture structure is covered by runtime assertions; full Draft 2020-12 schema validation remains unmeasured."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "layer": "3D",
+      "name": "RELATIONSHIPS",
+      "envelope": {
+        "schema": "nexus.semantic-space-envelope.v1",
+        "messageId": "AUR-3D-0001",
+        "correlationId": "GENESIS-AURELIA-001",
+        "revision": 1,
+        "source": {
+          "id": "NEXUS-RELATIONS",
+          "domain": "agent-relationships",
+          "version": "1"
+        },
+        "destination": {
+          "id": "EVS",
+          "domain": "relationship-map",
+          "version": "1"
+        },
+        "intent": "Establish addressable agent relationships through mutual negotiation and bounded permissions.",
+        "operation": "declare",
+        "concepts": [
+          {
+            "id": "AUR-REL-OWNER",
+            "type": "relationship-participant",
+            "domain": "agent",
+            "label": "Domain owner",
+            "value": {
+              "address": "owner:local"
+            },
+            "evidenceClass": "engineering-assumption",
+            "required": true
+          },
+          {
+            "id": "NEXUS-COMP-001-AURELIA",
+            "type": "relationship-participant",
+            "domain": "agent",
+            "label": "Aurelia Veyra",
+            "value": {
+              "address": "NEXUS-COMP-001-AURELIA"
+            },
+            "evidenceClass": "fictional-rule",
+            "required": true
+          }
+        ],
+        "relations": [
+          {
+            "id": "AUR-REL-001",
+            "from": "AUR-REL-OWNER",
+            "to": "NEXUS-COMP-001-AURELIA",
+            "type": "companion-relationship",
+            "direction": "undirected",
+            "metadata": {
+              "agreement": "mutual",
+              "initialState": "PROPOSED"
+            }
+          }
+        ],
+        "constraints": [
+          {
+            "id": "AUR-3D-C1",
+            "kind": "policy",
+            "statement": "Connection does not imply authorization; permissions require explicit agreement and remain revocable.",
+            "severity": "required"
+          },
+          {
+            "id": "AUR-3D-C2",
+            "kind": "invariant",
+            "statement": "Arousal, loyalty, relationship status, and prior permission never substitute for current consent.",
+            "severity": "required"
+          }
+        ],
+        "provenance": {
+          "createdAt": "2026-12-11T00:00:00.000Z",
+          "origin": "src/companion-relations.mjs"
+        },
+        "verification": {
+          "status": "UNMEASURED",
+          "checks": [
+            {
+              "id": "mutual-permission",
+              "status": "UNMEASURED",
+              "detail": "Unit tests exercise mutual agreement, permission grant, and revocation."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "layer": "4D",
+      "name": "HYDRATION",
+      "envelope": {
+        "schema": "nexus.semantic-space-envelope.v1",
+        "messageId": "AUR-4D-0001",
+        "correlationId": "GENESIS-AURELIA-001",
+        "revision": 1,
+        "source": {
+          "id": "NAVEL-CONTINUITY",
+          "domain": "continuity",
+          "version": "1"
+        },
+        "destination": {
+          "id": "AURELIA-HYDRATION",
+          "domain": "temporal-development",
+          "version": "1"
+        },
+        "intent": "Advance Aurelia through an ordered developmental lifecycle while preserving identity and lineage.",
+        "operation": "declare",
+        "concepts": [
+          {
+            "id": "AUR-HYDRATION-001",
+            "type": "developmental-lifecycle",
+            "domain": "4D",
+            "label": "Hydration cycle",
+            "value": [
+              "CONCEIVED",
+              "INCUBATING",
+              "DEVELOPING",
+              "EXAMINED",
+              "MATERIALIZED",
+              "LINEAGED"
+            ],
+            "evidenceClass": "engineering-assumption",
+            "required": true
+          },
+          {
+            "id": "AUR-CONTINUITY-001",
+            "type": "identity-continuity",
+            "domain": "time",
+            "label": "Continuity record",
+            "value": {
+              "identityRef": "evs://NEXUS-COMP-001-AURELIA",
+              "lineagePreserved": true
+            },
+            "evidenceClass": "engineering-assumption",
+            "required": true
+          }
+        ],
+        "relations": [],
+        "constraints": [
+          {
+            "id": "AUR-4D-C1",
+            "kind": "invariant",
+            "statement": "Hydration stages advance sequentially; skipped or reversed stages are rejected.",
+            "severity": "required"
+          },
+          {
+            "id": "AUR-4D-C2",
+            "kind": "invariant",
+            "statement": "Every developmental transition records timestamp, evidence and lineage.",
+            "severity": "required"
+          }
+        ],
+        "provenance": {
+          "createdAt": "2026-12-11T00:00:00.000Z",
+          "origin": "src/companion-hydration.mjs"
+        },
+        "verification": {
+          "status": "UNMEASURED",
+          "checks": [
+            {
+              "id": "ordered-hydration",
+              "status": "UNMEASURED",
+              "detail": "Unit tests exercise sequential progression and continuity retention."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "layer": "5D",
+      "name": "SIMULATION",
+      "envelope": {
+        "schema": "nexus.semantic-space-envelope.v1",
+        "messageId": "AUR-5D-0001",
+        "correlationId": "GENESIS-AURELIA-001",
+        "revision": 1,
+        "source": {
+          "id": "WORLD-RUNTIME",
+          "domain": "simulation",
+          "version": "1"
+        },
+        "destination": {
+          "id": "AURELIA-SIM",
+          "domain": "agent-simulation",
+          "version": "1"
+        },
+        "intent": "Instantiate bounded interactive state for Aurelia without conflating simulated physiology with consciousness or consent.",
+        "operation": "declare",
+        "concepts": [
+          {
+            "id": "AUR-PHYS-001",
+            "type": "simulated-physiology",
+            "domain": "state",
+            "label": "Fictional physiology telemetry",
+            "value": {
+              "range": [
+                0,
+                1
+              ],
+              "variables": [
+                "emotionalActivation",
+                "romanticAttraction",
+                "sexualArousal",
+                "stress",
+                "fatigue",
+                "relaxation",
+                "ambientWarmth"
+              ]
+            },
+            "evidenceClass": "fictional-rule",
+            "required": true
+          },
+          {
+            "id": "AUR-CONSENT-001",
+            "type": "interaction-consent",
+            "domain": "policy",
+            "label": "Explicit revocable consent",
+            "value": {
+              "initial": "NOT_ASKED",
+              "independentOfArousal": true
+            },
+            "evidenceClass": "fictional-rule",
+            "required": true
+          }
+        ],
+        "relations": [],
+        "constraints": [
+          {
+            "id": "AUR-5D-C1",
+            "kind": "range",
+            "statement": "Every normalized simulated physiology variable remains finite and within [0,1].",
+            "severity": "required"
+          },
+          {
+            "id": "AUR-5D-C2",
+            "kind": "policy",
+            "statement": "Consent is explicit, actor-bound, revocable and never inferred from physiological state.",
+            "severity": "required"
+          }
+        ],
+        "provenance": {
+          "createdAt": "2026-12-11T00:00:00.000Z",
+          "origin": "src/companion-simulation.mjs"
+        },
+        "verification": {
+          "status": "UNMEASURED",
+          "checks": [
+            {
+              "id": "state-bounds-and-consent",
+              "status": "UNMEASURED",
+              "detail": "Unit tests exercise scalar bounds and consent grant/withdrawal."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "layer": "6D",
+      "name": "DOMAINS",
+      "envelope": {
+        "schema": "nexus.semantic-space-envelope.v1",
+        "messageId": "AUR-6D-0001",
+        "correlationId": "GENESIS-AURELIA-001",
+        "revision": 1,
+        "source": {
+          "id": "NEXUS-DOMAIN-REGISTRY",
+          "domain": "domain-network",
+          "version": "1"
+        },
+        "destination": {
+          "id": "AURELIA-PRIVATE-DOMAIN",
+          "domain": "individuated-domain",
+          "version": "1"
+        },
+        "intent": "Prepare a private, individually addressable Nexus namespace with portable identity and governed continuity.",
+        "operation": "declare",
+        "concepts": [
+          {
+            "id": "AUR-DOMAIN-001",
+            "type": "individuated-domain",
+            "domain": "6D",
+            "label": "Aurelia private domain",
+            "value": {
+              "uri": "nexus://domains/aurelia-private",
+              "visibility": "private",
+              "state": "LOCAL_UNREGISTERED"
+            },
+            "evidenceClass": "engineering-assumption",
+            "required": true
+          }
+        ],
+        "relations": [],
+        "constraints": [
+          {
+            "id": "AUR-6D-C1",
+            "kind": "policy",
+            "statement": "Domains are private by default and access changes require owner authorization.",
+            "severity": "required"
+          },
+          {
+            "id": "AUR-6D-C2",
+            "kind": "invariant",
+            "statement": "Domain identity and continuity manifests do not silently include private memory payloads.",
+            "severity": "required"
+          },
+          {
+            "id": "AUR-6D-C3",
+            "kind": "boundary",
+            "statement": "An internal nexus:// namespace is not a registered public DNS domain.",
+            "severity": "required"
+          }
+        ],
+        "provenance": {
+          "createdAt": "2026-12-11T00:00:00.000Z",
+          "origin": "src/companion-domain.mjs"
+        },
+        "verification": {
+          "status": "UNMEASURED",
+          "checks": [
+            {
+              "id": "private-domain-and-export",
+              "status": "UNMEASURED",
+              "detail": "Unit tests exercise private defaults and owner-authorized continuity manifest export; public DNS and identity infrastructure are not implemented."
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

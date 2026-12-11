@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/GyBlake/Navel-Gazer/blob/main/specs/companion-sandbox.v1.schema.json",
+  "title": "Nexus Companion Blank Sandbox",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "sandboxId", "state", "epoch", "createdAt", "events"],
+  "properties": {
+    "schema": { "const": "nexus.companion-sandbox.v1" },
+    "sandboxId": { "type": "string", "minLength": 1 },
+    "state": { "enum": ["EMPTY", "SEEDED", "MOUNTED", "RESET"] },
+    "epoch": { "type": "integer", "minimum": 0 },
+    "entityId": { "type": ["string", "null"] },
+    "createdAt": { "type": "string", "format": "date-time" },
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["sequence", "operation", "timestamp"],
+        "properties": {
+          "sequence": { "type": "integer", "minimum": 0 },
+          "operation": { "enum": ["CREATE", "SEED", "MOUNT", "RESET"] },
+          "timestamp": { "type": "string", "format": "date-time" },
+          "entityId": { "type": "string" }
+        }
+      }
+    }
+  }
+}
