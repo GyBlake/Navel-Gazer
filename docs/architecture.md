@@ -29,6 +29,17 @@
 
 The mathematical and graph modules are domain-neutral utilities. They do not introduce world-specific semantics into the kernel. The direct DFT is a correctness/reference implementation for small signals, not a high-throughput FFT. The CLI-Anything bridge is an optional local adapter, not a new kernel layer; it reuses the MCP manager's server lifecycle and per-tool grants and the execution broker's one-time challenge and audit path.
 
+## Semantic and simulation contracts
+
+| Contract | Location | Purpose |
+|---|---|---|
+| Semantic Space Language | docs/semantic-space-language.md; specs/semantic-space-envelope.v1.schema.json | Typed generator-to-generator communication, provenance, constraints, loss reporting |
+| World Genome | docs/world-genome.md; specs/world-genome.v1.schema.json | Versioned mathematical firmware and multiscale simulation specification |
+| Dynamic Kymatic Layer | docs/dynamic-kymatic-layer.md | Oscillatory fields and vibration-driven pattern formation |
+| CinemaSwarm adapter | adapters/cinema-swarm/world-seed.mjs | Versioned JSON handoff envelope; serialization is not live API execution |
+
+SSL is the inter-generator protocol; EVS is the representational/cartographic environment; the World Genome is the declarative mathematical specification; the runtime executes it. Domain generators retain their own validators and evidence requirements. Do not collapse distinct physical mechanisms merely because they share mathematical vocabulary.
+
 ## Boot lifecycle
 
 PLATFORM → INITIALIZE → FIRMWARE → BOOT → KERNEL → INTERFACES → RESOURCES → RUNTIME → EXTENSIONS → APPLICATIONS → STATE_EVENTS → SHUTDOWN
@@ -74,4 +85,4 @@ Snapshots are JSON-serializable records with schema versioning. File persistence
 
 The neutral core describes these substrates; it does not simulate a motherboard or replace an operating system.
 
-See [Mathematical Substrate](mathematical-substrate.md) and [Benchmark Reference Metrics](benchmark-reference-metrics.md).
+See [Mathematical Substrate](mathematical-substrate.md), [Semantic Space Language](semantic-space-language.md), [World Genome](world-genome.md), and [Benchmark Reference Metrics](benchmark-reference-metrics.md).
