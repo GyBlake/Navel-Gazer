@@ -27,6 +27,12 @@ The optional [CLI-Anything bridge](docs/cli-anything-integration.md) exposes sel
 
 The mathematical substrate now provides finite-checked vector and complex arithmetic, a direct DFT reference transform, and deterministic weighted-graph shortest paths. These are domain-neutral primitives, not a claim that the universe is literally computational. See [Mathematical Substrate](docs/mathematical-substrate.md).
 
+### Semantic and simulation architecture
+
+[Semantic Space Language](docs/semantic-space-language.md) is the proposed canonical machine-to-machine protocol for generator handoffs, preserving typed meaning, constraints, units, provenance, and verification rather than passing successive prose paraphrases. Its machine-readable envelope is [specs/semantic-space-envelope.v1.schema.json](specs/semantic-space-envelope.v1.schema.json).
+
+The [Nexus World Genome](docs/world-genome.md) defines the target contract for versioned mathematical firmware from which simulations emerge. Its initial machine-readable schema is [specs/world-genome.v1.schema.json](specs/world-genome.v1.schema.json). The [Dynamic Kymatic Layer](docs/dynamic-kymatic-layer.md) describes oscillatory pattern formation as a domain module. These are architecture/specification additions; a complete genome compiler and multiscale simulation runtime are not yet implemented.
+
 ## Memory contract
 
 The versioned memory API in src/memory.mjs supports explicit records, scopes, kinds, expiry, local JSON persistence, and export. The conversation-session API in src/session.mjs provides bounded chat history, and src/conversation-store.mjs adds versioned in-memory and local JSON persistence, restoration, export, deletion, and retention pruning. Sessions can persist messages through an explicit host-provided store callback. Conversations are not automatically promoted to saved user memories, and the local JSON adapter does not encrypt files. A user-facing application must ask before adding memories and provide inspection, editing, export, and deletion controls. See [Conversation Sessions](docs/conversation-sessions.md) and [Governed Tool Execution](docs/governed-tool-execution.md).
