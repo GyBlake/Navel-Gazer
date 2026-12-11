@@ -1,0 +1,9 @@
+function vector(value,name='vector'){if(!Array.isArray(value)||!value.length)throw new TypeError(name+' must be a non-empty array');for(let i=0;i<value.length;i++)if(typeof value[i]!=='number'||!Number.isFinite(value[i]))throw new TypeError(name+'['+i+'] must be finite');return value;}
+function pair(a,b){vector(a,'left');vector(b,'right');if(a.length!==b.length)throw new RangeError('Vector dimensions must match');}
+function finite(value,name){if(!Number.isFinite(value))throw new RangeError(name+' exceeded finite numeric range');return value;}
+export function vectorNorm(values){vector(values);let scale=0,sum=1;for(const value of values){const x=Math.abs(value);if(!x)continue;if(scale<x){sum=1+sum*(scale/x)**2;scale=x;}else sum+=(x/scale)**2;}return finite(scale?scale*Math.sqrt(sum):0,'vector norm');}
+export function dotProduct(a,b){pair(a,b);let sum=0,c=0;for(let i=0;i<a.length;i++){const p=a[i]*b[i];if(!Number.isFinite(p))throw new RangeError('Dot product exceeded finite numeric range');const y=p-c,t=sum+y;c=(t-sum)-y;sum=t;}return finite(sum,'dot product');}
+export function normalizeVector(values){vector(values);const n=vectorNorm(values);if(!n)throw new RangeError('Zero vector cannot be normalized');return values.map(x=>x/n);}
+export function cosineSimilarity(a,b){pair(a,b);return Math.max(-1,Math.min(1,dotProduct(normalizeVector(a),normalizeVector(b))));}
+export function euclideanDistance(a,b){pair(a,b);return vectorNorm(a.map((x,i)=>x-b[i]));}
+export function matrixVectorProduct(matrix,values){vector(values);if(!Array.isArray(matrix)||!matrix.length)throw new TypeError('matrix must contain rows');const width=matrix[0]?.length;if(width!==values.length)throw new RangeError('Matrix columns must match vector dimension');return matrix.map((row,i)=>{if(!Array.isArray(row)||row.length!==width)throw new RangeError('Matrix must be rectangular at row '+i);return dotProduct(row,values);});}
