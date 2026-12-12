@@ -167,7 +167,8 @@ export function createCymaticLayer({ mandala, frequencyHz, observedAt, method, s
   const seen = new Set();
   const normalized = samples.map((sample, index) => {
     const nodeId = nonEmpty(sample?.nodeId, 'samples[' + index + '].nodeId');
-    if (!known.has(nodeId) || seen.has(nodeId)) throw new Error('Cymatic sample must reference one unique source vertex');
+    if (!known.has(nodeId)) throw new Error('Cymatic sample references an unknown source vertex');
+    if (seen.has(nodeId)) throw new Error('Cymatic sample must reference each source vertex at most once');
     seen.add(nodeId);
     const amplitude = finite(sample.amplitude, 'sample amplitude');
     const phaseRad = finite(sample.phaseRad, 'sample phaseRad');
