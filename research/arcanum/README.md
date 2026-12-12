@@ -1,0 +1,50 @@
+# Arcanum Compilation
+
+**Corpus status:** active compilation, source-first  
+**Branch:** `arcanum/true-arcanum-canonical-20261212`  
+**Scope:** historical esoteric source traditions, with Nexus Arcanum maintained as a separate ontology.
+
+## Compilation rule
+
+*Arcanum* is the singular Latin noun; *arcana* is its plural. The word means a secret, hidden matter, or mystery. It does not name one universally accepted ancient system. This corpus therefore compiles identifiable source traditions as distinct historical lineages. Similarities are not treated as proof of common origin.
+
+## Corpus map
+
+| Record | Tradition / corpus | Current status |
+|---|---|---|
+| [00 Foundation and source register](00-foundation-and-source-register.md) | Definition, scope, evidence rules, source families | Initial register |
+| [01 Hermetica](01-hermetica.md) | Corpus Hermeticum, Asclepius, Nag Hammadi Hermetica, fragments | Compiled source dossier |
+| [02 Jewish mysticism and Kabbalah](02-jewish-mysticism-kabbalah.md) | Sefer Yetzirah, Bahir, Zohar, ecstatic and theosophical Kabbalah | Compiled source dossier |
+| [03 Tarot and the Arcana](03-tarot-and-arcana.md) | Tarot's historical deck, Major/Minor Arcana, occult reception | Compiled source dossier |
+| [04 Alchemy](04-alchemy.md) | Graeco-Egyptian, Greek, Arabic, Latin, early modern alchemy | Initial source dossier |
+| [05 Renaissance occult philosophy](05-renaissance-occult-philosophy.md) | Agrippa, Ficino, Dee, learned magic and synthesis | Initial source dossier |
+
+## Evidence vocabulary
+
+- `ATTESTED`: supported by primary evidence or reliable scholarship.
+- `TRADITIONAL`: a claim made within a tradition; not automatically a historical fact.
+- `INTERPRETIVE`: an interpretation by a named author or scholarly school.
+- `SYNTHETIC`: a later combination of distinct materials.
+- `DISPUTED`: credible disagreement or unresolved textual/history question.
+- `UNMEASURED`: evidence not yet retrieved or assessed.
+
+## Relationship vocabulary
+
+- **Direct transmission:** evidence of contact, borrowing, translation, or citation.
+- **Shared environment:** overlapping historical setting without demonstrated borrowing.
+- **Formal analogy:** structural resemblance without a transmission claim.
+- **Later synthesis:** deliberate combination by a later author or movement.
+- **Speculative correspondence:** proposed relationship without adequate evidence.
+
+## Next compilation passes
+
+1. Expand each dossier with chapter-level primary-text extracts and edition-specific citations.
+2. Add manuscript witnesses, textual variants, and translation comparisons.
+3. Add source dossiers for Neoplatonism, the Chaldean Oracles, ritual magic, astrology, grimoires, Sufism, Christian mysticism, and other traditions in their own contexts.
+4. Build a concept index only after the source-level records exist.
+5. Build a chronology and transmission graph with evidence attached to every edge.
+6. Compare historical materials with the Nexus mandala ontology only in a separate correspondence layer.
+
+## Boundary
+
+This index is an active scholarly compilation, not a claim of total coverage. An unindexed tradition is not thereby absent from history; it is simply not yet compiled here.
