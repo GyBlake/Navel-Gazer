@@ -25,7 +25,7 @@ The core is model-independent. The initial local model path uses Ollama as a pro
 
 The optional [CLI-Anything bridge](docs/cli-anything-integration.md) exposes selected, host-configured software harness operations as MCP tools. It reuses Nexus's existing per-tool grants and one-time execution broker; it does not install harnesses automatically or provide an operating-system sandbox.
 
-The mathematical substrate now provides finite-checked vector and complex arithmetic, a direct DFT reference transform, and deterministic weighted-graph shortest paths. These are domain-neutral primitives, not a claim that the universe is literally computational. See [Mathematical Substrate](docs/mathematical-substrate.md).
+The mathematical substrate now provides finite-checked vector and complex arithmetic, a direct DFT reference transform, and deterministic weighted-graph shortest paths. These are domain-neutral primitives, not a claim that the universe is literally computational. See [Mathematical Substrate](docs/mathematical-substrate.md). The True Arcanum extension treats mandalas as source geometry, derives numerical shadows, attaches source-bound cymatic fields, maps topology into EVS, and represents zodiacal/programmatic systems as downstream shells. See [True Arcanum](specs/true-arcanum.md).
 
 ## Memory contract
 
