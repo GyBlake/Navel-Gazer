@@ -44,7 +44,8 @@ test('numerical shadow is deterministically derived from geometry', () => {
   assert.equal(shadow.connectedComponents, 1);
   assert.deepEqual(shadow.degreeSequence, [2, 2, 2, 2]);
   assert.deepEqual(shadow.centroid, [0.5, 0.5]);
-  assert.ok(Math.abs(shadow.radiusRange[0] - Math.SQRT1_2) < 1e-13);\n  assert.ok(Math.abs(shadow.radiusRange[1] - Math.SQRT1_2) < 1e-13);
+  assert.ok(Math.abs(shadow.radiusRange[0] - Math.SQRT1_2) < 1e-13);
+  assert.ok(Math.abs(shadow.radiusRange[1] - Math.SQRT1_2) < 1e-13);
   assert.equal(shadow.hierarchyRelationCount, 1);
   assert.equal(shadow.declaredSymmetryCount, 1);
 });
