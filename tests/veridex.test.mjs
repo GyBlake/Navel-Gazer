@@ -6,6 +6,7 @@ import { createVerificationReceipt, verifyEvidence, verifyTransition, VERIDEX_ST
 
 test('evidence envelopes reject malformed timestamps and methods', () => {
   assert.throws(() => createEvidence({ source: 'test', observedAt: 'not-a-date', data: {} }), /timestamp/i);
+  assert.throws(() => createEvidence({ source: 'test', observedAt: '2026-02-30T12:00:00Z', data: {} }), /timestamp/i);
   assert.throws(() => createEvidence({ source: 'test', method: ' ', data: {} }), /method/i);
   assert.equal(verifyEvidence({ schema: 'nexus.evidence.v1', source: 'test' }).status, VERIDEX_STATUS.FAIL);
 });
