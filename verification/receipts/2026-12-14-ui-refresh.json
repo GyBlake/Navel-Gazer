@@ -1,0 +1,53 @@
+{
+  "schema": "veridex.receipt.v1",
+  "subject": "Navel Gazer experience refresh and evidence-verification slice",
+  "observedAt": "2026-12-14T07:34:10Z",
+  "status": "UNMEASURED",
+  "checks": [
+    {
+      "id": "node-test-suite",
+      "status": "PASS",
+      "detail": "142 tests passed, 0 failed on commit 8042c29b53a68ef58abc47f8a488439251218ab1. GitHub Actions run 49236298657."
+    },
+    {
+      "id": "mathematical-benchmarks",
+      "status": "PASS",
+      "detail": "The repository mathematical microbenchmark workflow step completed successfully in run 49236298657."
+    },
+    {
+      "id": "module-syntax",
+      "status": "PASS",
+      "detail": "All src, bin, and tests .mjs syntax checks completed successfully in run 49236298657."
+    },
+    {
+      "id": "desktop-wrapper-syntax",
+      "status": "PASS",
+      "detail": "The desktop wrapper syntax check completed successfully in run 49236298657."
+    },
+    {
+      "id": "public-boundary-regression",
+      "status": "PASS",
+      "detail": "The public repository boundary test passed as part of the 142-test run."
+    },
+    {
+      "id": "navigation-source-review",
+      "status": "PASS",
+      "detail": "Ordinary navigation exposes Conversations, Life Navigation, Memory, and Preferences. Tool administration and diagnostics are not linked from the user navigation."
+    },
+    {
+      "id": "browser-visual-review",
+      "status": "UNMEASURED",
+      "detail": "No browser-rendered screenshot review was performed."
+    },
+    {
+      "id": "accessibility-manual-review",
+      "status": "UNMEASURED",
+      "detail": "Keyboard-only, screen-reader, contrast, and focus behavior have not received a manual audit."
+    },
+    {
+      "id": "responsive-viewport-review",
+      "status": "UNMEASURED",
+      "detail": "320, 375, 768, and 1440 CSS-pixel viewport checks have not been performed."
+    }
+  ]
+}
