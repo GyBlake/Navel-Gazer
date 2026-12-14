@@ -59,7 +59,7 @@ function showView(view) {
   state.view=view;
   for(const name of ['chat','memory','settings','mcp','diagnostics'])$('#'+name+'-view').hidden=name!==view;
   document.querySelectorAll('[data-view]').forEach(button=>button.classList.toggle('active',button.dataset.view===view));
-  $('#view-title').textContent=({chat:'A little more room to think.',memory:'Your memory, your rules.',settings:'Tune your local assistant.',mcp:'Manage explicitly authorized tools.',diagnostics:'Clear eyes on system status.'})[view];
+  $('#view-title').textContent=({chat:'A little more room to think.',memory:'Your memory, your rules.',settings:'Your preferences.',mcp:'Manage explicitly authorized tools.',diagnostics:'Clear eyes on system status.'})[view];
   $('#clear-chat').hidden=view!=='chat';
   if(view==='memory')loadMemory().catch(error=>toast(error.message));
   if(view==='settings')loadSettings().catch(error=>toast(error.message));
@@ -72,7 +72,7 @@ function renderMessages(messages) {
     const row=element('article','message '+message.role);
     row.append(element('div','message-avatar',message.role==='user'?'●':'◎'));
     const body=element('div','message-body');
-    body.append(element('div','message-meta',message.role==='user'?'YOU':'LOCAL ASSISTANT'),element('div','',message.content));
+    body.append(element('div','message-meta',message.role==='user'?'YOU':'NAVEL GAZER'),element('div','',message.content));
     row.append(body);container.append(row);
   }
   $('#welcome').hidden=messages.length>0;
