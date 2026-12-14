@@ -33,3 +33,4 @@ export * from './math/linear-algebra.mjs';
 export * from './math/complex.mjs';
 export * from './math/spectral.mjs';
 export * from './structure/weighted-graph.mjs';
+export * from './veridex.mjs';

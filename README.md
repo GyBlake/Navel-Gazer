@@ -57,3 +57,12 @@ Benchmark methodology and external reference suites are documented in [Benchmark
 ## Contributing
 
 Start with CONTRIBUTING.md. Use synthetic examples, do not commit personal data or private configuration, and label proposals separately from implemented features.
+
+
+## Experience design
+
+The user-facing interface follows the [Origin / Orbit / Clarity design system](docs/design-system.md), with a measurable [UI acceptance rubric](docs/ui-acceptance-rubric.md). Ordinary navigation prioritizes conversations, Life Navigation, Memory, and Preferences; technical administration is kept outside the everyday experience.
+
+## Verification
+
+The evidence and state-transition contract is documented in [Verification Contract](docs/verification-contract.md). Verification receipts distinguish PASS, FAIL, UNMEASURED, BLOCKED, and INCONCLUSIVE outcomes.

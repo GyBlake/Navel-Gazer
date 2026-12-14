@@ -2,9 +2,23 @@ const $=selector=>document.querySelector(selector);
 const state={view:'chat',conversationId:null,conversations:[],records:[],busy:false,settings:{model:'qwen3:8b',endpoint:'http://127.0.0.1:11434',profile:{}},models:[],status:null,toastTimer:null};
 
 async function api(path,options={}) {
-  const response=await fetch(path,{...options,headers:{...(options.body?{'content-type':'application/json'}:{}),...(options.headers??{})}});
-  const payload=await response.json().catch(()=>({error:'The local app returned an invalid response'}));
-  if(!response.ok){const error=new Error(payload.error||'Request failed ('+response.status+')');error.executed=payload.executed===true;throw error;}
+  let response;
+  try {
+    response=await fetch(path,{...options,headers:{...(options.body?{'content-type':'application/json'}:{}),...(options.headers??{})}});
+  } catch {
+    throw new Error('Your workspace could not be reached. Check that the app is open, then try again.');
+  }
+  const payload=await response.json().catch(()=>({}));
+  if(!response.ok) {
+    const message=response.status===400
+      ? 'Please review the information and try again.'
+      : response.status===404
+        ? 'That item may no longer be available. Refresh and try again.'
+        : 'That request could not be completed. Please try again in a moment.';
+    const error=new Error(message);
+    error.executed=payload.executed===true;
+    throw error;
+  }
   return payload;
 }
 function toast(message) {
@@ -45,7 +59,7 @@ function showView(view) {
   state.view=view;
   for(const name of ['chat','memory','settings','mcp','diagnostics'])$('#'+name+'-view').hidden=name!==view;
   document.querySelectorAll('[data-view]').forEach(button=>button.classList.toggle('active',button.dataset.view===view));
-  $('#view-title').textContent=({chat:'A little more room to think.',memory:'Your memory, your rules.',settings:'Tune your local assistant.',mcp:'Manage explicitly authorized tools.',diagnostics:'Clear eyes on system status.'})[view];
+  $('#view-title').textContent=({chat:'A little more room to think.',memory:'Your memory, your rules.',settings:'Your preferences.',mcp:'Manage explicitly authorized tools.',diagnostics:'Clear eyes on system status.'})[view];
   $('#clear-chat').hidden=view!=='chat';
   if(view==='memory')loadMemory().catch(error=>toast(error.message));
   if(view==='settings')loadSettings().catch(error=>toast(error.message));
@@ -58,7 +72,7 @@ function renderMessages(messages) {
     const row=element('article','message '+message.role);
     row.append(element('div','message-avatar',message.role==='user'?'●':'◎'));
     const body=element('div','message-body');
-    body.append(element('div','message-meta',message.role==='user'?'YOU':'LOCAL ASSISTANT'),element('div','',message.content));
+    body.append(element('div','message-meta',message.role==='user'?'YOU':'NAVEL GAZER'),element('div','',message.content));
     row.append(body);container.append(row);
   }
   $('#welcome').hidden=messages.length>0;
