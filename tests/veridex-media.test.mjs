@@ -24,3 +24,13 @@ test("media intake limits are explicit and bounded", () => {
   assert.equal(VERIDEX_MEDIA_LIMITS.maxFiles, 20);
   assert.equal(VERIDEX_MEDIA_LIMITS.maxFileBytes, 100 * 1024 * 1024);
 });
+
+test("a completed model analysis is recorded as INCONCLUSIVE, never PASS", () => {
+  const checks = mediaEvidenceChecks({
+    name: "image.png", classification: classifyMediaFile({name:"image.png",type:"image/png"}),
+    sha256: "b".repeat(64), semanticStatus: "INCONCLUSIVE", semanticDetail: "Model observations are advisory."
+  });
+  const content = checks.find(check => check.id.startsWith("content-"));
+  assert.equal(content.status, "INCONCLUSIVE");
+  assert.match(content.detail, /advisory/);
+});

@@ -1,35 +1,40 @@
-# Veridex multimedia intake
+# Veridex multimedia intake and analysis
 
-Status: local-first file intake implemented; semantic modality analyzers are not yet connected.
+## Intake and receipts
 
-## Supported intake classes
+Veridex recognizes common image, audio, video, document, and 3D formats. Browser intake computes SHA-256 fingerprints and metadata exposed by the browser. The local workspace can send the file to the loopback-only analyzer service for semantic analysis. The hosted web preview remains intake-only unless the user opens the local workspace.
 
-The browser intake recognizes common image, audio, video, document, and 3D file extensions and MIME types. The extension registry lives in `src/veridex-media.mjs`.
+Limits: up to 20 files per batch and 100 MB per file. A SHA-256 digest is a content fingerprint, not proof of authorship, authenticity, safety, or correctness.
 
-| Modality | Current extraction |
-|---|---|
-| Images | File name/type/size, SHA-256 digest, browser-reported dimensions when decodable |
-| Audio | File name/type/size, SHA-256 digest, browser-reported duration when decodable |
-| Video | File name/type/size, SHA-256 digest, browser-reported duration and frame dimensions when decodable |
-| Documents | File name/type/size, SHA-256 digest; character count for small plain-text, Markdown, CSV/TSV, JSON, and XML files |
-| 3D assets | File name/type/size, SHA-256 digest, recognized format label |
+## Local analyzer
 
-The intake accepts up to 20 files per batch and 100 MB per file. File bytes are read in the browser and are not uploaded by the intake workflow. A SHA-256 digest is a content fingerprint, not proof of authorship, authenticity, safety, or correctness.
+Run npm run veridex:local, then open http://127.0.0.1:4319. The local service binds only to loopback, serves the Veridex workspace, and accepts raw evidence only through its same-origin local API. It does not expose a public network listener.
 
-## Verification semantics
+Default provider: Ollama at http://127.0.0.1:11434, model name qwen2.5vl:7b. Configure VERIDEX_OLLAMA_ENDPOINT and VERIDEX_OLLAMA_MODEL to use another local endpoint/model. The model must support image input for visual analysis.
 
-Every asset receives:
-- `PASS` for successful local SHA-256 fingerprint computation.
-- `PASS` for registry-based file-type recognition, or `INCONCLUSIVE` when the type is unknown.
-- `UNMEASURED` for semantic content analysis until a real analyzer is configured and actually runs.
-- Optional `PASS` checks for metadata the browser exposes (dimensions, duration, or plain-text character count).
+Local preparation:
+- Images are analyzed by the local vision model.
+- Plain text, Markdown, CSV/TSV, JSON, XML and SVG are extracted locally.
+- PDFs use pdftotext when installed.
+- DOCX, ODT, RTF, PPTX, XLSX, ODS and ODP use LibreOffice when installed.
+- Audio uses whisper-cli and VERIDEX_WHISPER_MODEL.
+- Video uses ffmpeg to sample up to eight frames. Optional audio transcription uses local Whisper.
+- glTF/GLB, OBJ, ASCII STL and PLY receive structural summaries. This is not geometric correctness validation. Unsupported formats remain UNMEASURED.
 
-A file-type label is not a file parser. Browser metadata is not semantic understanding. This build does not perform OCR, image/object recognition, transcription, audio understanding, video scene/frame analysis, document semantic extraction, malware scanning, or 3D geometry/scene validation. Those outcomes must remain unmeasured until modality-specific analyzers and their provenance contracts are implemented.
+Optional tools: Ollama, FFmpeg, whisper.cpp, Poppler (pdftotext), and LibreOffice. If a tool or model is absent, the relevant check stays UNMEASURED.
 
-## Privacy and limits
+## Hosted adapter
 
-The browser computes hashes and metadata locally. The resulting compact receipt is sent to the existing Veridex API for structural receipt validation; raw file bytes are not sent. The receipt may include file names, sizes, MIME labels, metadata, and hashes. Users should avoid sensitive file names if they do not want them included in an exported receipt.
+Hosted analysis is disabled by default. To enable it, set VERIDEX_ANALYZER_PROVIDER=openai-compatible and VERIDEX_HOSTED_ENABLED=true in the local process environment, then set VERIDEX_HOSTED_API_KEY, VERIDEX_HOSTED_MODEL, and optionally VERIDEX_HOSTED_ENDPOINT. This explicitly transfers prepared text and/or sampled image frames to the configured service. No automatic fallback or upload occurs.
 
-## Next implementation gate
+## Evidence semantics
 
-Add independently testable analyzer adapters per modality, each reporting analyzer identity/version, input digest, extraction method, timestamps, derived artifacts, and per-check limitations. Do not upgrade any `UNMEASURED` semantic check to `PASS` unless an analyzer actually ran and its result passed a named contract.
+- Deterministic fingerprint and metadata checks may PASS.
+- Model observations are always INCONCLUSIVE, never PASS.
+- Missing tools, unsupported formats, provider failures, malformed model output, and unavailable models remain UNMEASURED.
+- Model observations are advisory, not proof of authenticity, authorship, malware safety, legal status, or factual correctness.
+- Model confidence is self-reported and is not calibrated.
+
+## Privacy and handling
+
+Raw bytes are processed in local memory or temporary files. Temporary directories are removed after preprocessing. Hosted mode sends prepared text and/or sampled images only after explicit local configuration. API keys are read from the local process environment, never from browser code or source control. Review the configured provider's retention and privacy terms before enabling hosted processing.

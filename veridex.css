@@ -37,3 +37,7 @@ button.upload{font:inherit;cursor:pointer;background:transparent}
 .media-asset p{margin:8px 0 0;color:var(--muted);font:9px/1.6 var(--mono);overflow-wrap:anywhere}
 .media-export{margin:0 0 12px}
 @media(max-width:650px){.media-dropzone{align-items:flex-start;flex-wrap:wrap}.media-dropzone .upload{margin-left:58px}.media-assets{grid-template-columns:1fr}.engine-pill{display:none}}
+
+.media-analysis{margin-top:12px;padding:12px 14px;border:1px solid var(--line,#26343a);border-radius:10px;background:rgba(255,255,255,.025)}
+.media-analysis strong{display:block;font-size:12px;letter-spacing:.04em}
+.media-analysis p{margin:7px 0 0;color:var(--muted,#a0adb1);font-size:13px;line-height:1.5;overflow-wrap:anywhere}

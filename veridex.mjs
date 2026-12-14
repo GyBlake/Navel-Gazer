@@ -205,6 +205,19 @@ const mediaAssets = $("#media-assets");
 const mediaNotice = $("#media-notice");
 let latestMediaReceipt = null;
 
+if (["localhost", "127.0.0.1", "[::1]"].includes(location.hostname)) {
+  fetch("/api/analyzer-status").then(response => response.json()).then(status => {
+    if (status.provider === "ollama") {
+      const modelReady = (status.models || []).some(model => model === status.selectedModel || model.startsWith(status.selectedModel + ":"));
+      mediaNotice.textContent = status.localRuntimeAvailable
+        ? (modelReady ? "Local Ollama connected · " + status.selectedModel + ". Files stay on this device." : "Ollama is running, but " + status.selectedModel + " is not installed. Pull the model to enable semantic analysis.")
+        : "Local Ollama is not running. Fingerprinting is available; semantic analysis remains UNMEASURED until the local model runtime is started.";
+    } else {
+      mediaNotice.textContent = "Hosted analysis is explicitly enabled for this local workspace. Prepared evidence may leave this device.";
+    }
+  }).catch(() => {});
+}
+
 function formatBytes(bytes) {
   if (bytes < 1024) return bytes + " B";
   if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + " KB";
@@ -281,6 +294,22 @@ function renderMediaAssets(assets) {
       duration.textContent = "Duration: " + asset.metadata.durationSeconds.toFixed(2) + " seconds";
       card.append(duration);
     }
+    if (asset.analysis) {
+      const analysis = document.createElement("div");
+      analysis.className = "media-analysis";
+      const status = document.createElement("strong");
+      status.textContent = "AI analysis: " + asset.analysis.status + " · " + (asset.analysis.provider || "local");
+      analysis.append(status);
+      const summary = document.createElement("p");
+      summary.textContent = asset.analysis.analysis?.summary || asset.analysis.reason || "No model summary returned.";
+      analysis.append(summary);
+      for (const observation of (asset.analysis.analysis?.observations || []).slice(0, 5)) {
+        const item = document.createElement("p");
+        item.textContent = "• " + observation;
+        analysis.append(item);
+      }
+      card.append(analysis);
+    }
     mediaAssets.append(card);
   }
 }
@@ -315,8 +344,35 @@ async function processMediaFiles(fileList) {
         name: file.name, size: file.size, mime: file.type || "", modality: classification.modality,
         extension: classification.extension, sha256: digest, metadata
       };
+      let semanticAnalysis = null;
+      if (["localhost", "127.0.0.1", "[::1]"].includes(location.hostname)) {
+        try {
+          const response = await fetch("/api/analyze", {
+            method: "POST",
+            headers: {
+              "content-type": "application/octet-stream",
+              "x-veridex-filename": encodeURIComponent(file.name),
+              "x-veridex-mime": file.type || "",
+              "x-veridex-modality": classification.modality
+            },
+            body: file
+          });
+          const payload = await response.json().catch(() => ({}));
+          if (!response.ok) throw new Error(payload.error || "Local analyzer request failed.");
+          semanticAnalysis = payload.result;
+        } catch (error) {
+          semanticAnalysis = { status: "UNMEASURED", reason: error?.message || "Local analyzer did not respond." };
+        }
+      }
+      if (semanticAnalysis) asset.analysis = semanticAnalysis;
       assets.push(asset);
-      checks.push(...mediaEvidenceChecks({ name: String(index + 1) + "-" + file.name, classification, sha256: digest, metadata }));
+      const semanticDetail = semanticAnalysis?.analysis?.summary
+        ? semanticAnalysis.analysis.summary.slice(0, 1500) + " Provider: " + semanticAnalysis.provider + ". Model output is advisory."
+        : semanticAnalysis?.reason || "";
+      checks.push(...mediaEvidenceChecks({
+        name: String(index + 1) + "-" + file.name, classification, sha256: digest, metadata,
+        semanticStatus: semanticAnalysis?.status || "UNMEASURED", semanticDetail
+      }));
     } catch (error) {
       checks.push({
         id: "intake-" + (index + 1), status: "FAIL",
@@ -341,7 +397,12 @@ async function processMediaFiles(fileList) {
     receipts.unshift({ ...verified.receipt, aggregateMatch: verified.statusMatches, imported: false });
     render();
     renderMediaAssets(assets);
-    mediaNotice.textContent = assets.length + " asset(s) fingerprinted locally. Veridex generated a " + verified.receipt.status + " receipt. Semantic content checks remain UNMEASURED.";
+    const semanticChecks = checks.filter(check => check.id.startsWith("content-"));
+    const analyzed = semanticChecks.filter(check => check.status === "INCONCLUSIVE").length;
+    const unmeasured = semanticChecks.filter(check => check.status === "UNMEASURED").length;
+    const localMode = ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname);
+    mediaNotice.textContent = assets.length + " asset(s) fingerprinted locally. Veridex generated a " + verified.receipt.status + " receipt. " +
+      (localMode ? analyzed + " AI analysis result(s) are INCONCLUSIVE; " + unmeasured + " remain UNMEASURED. Model output is advisory." : "Open the local workspace to run private semantic analysis. No media was sent to a hosted analyzer.");
     if (!$("#download-media-receipt")) {
       const button = document.createElement("button");
       button.id = "download-media-receipt";

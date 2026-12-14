@@ -43,7 +43,7 @@ test("multimodal intake exposes all five media classes and local-only file handl
   assert.match(html, /id="media-intake"/);
   assert.match(html, /id="media-files" type="file" multiple/);
   assert.match(html, /Images · Audio · Video · Documents · 3D assets/);
-  assert.match(html, /Files are not uploaded to a server/);
+  assert.match(html, /files stay on this device by default/);
   assert.match(script, /crypto\.subtle\.digest\("SHA-256"/);
   assert.match(mediaModule, /Semantic content analysis is not connected/);
   assert.match(script, /operation: "inspect-receipt"/);

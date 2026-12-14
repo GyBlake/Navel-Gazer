@@ -20,7 +20,7 @@ export function classifyMediaFile(file) {
   const modality = Object.entries(FORMATS).find(([, extensions]) => extensions.has(extension))?.[0] ?? mimeMap[mime] ?? "unknown";
   return Object.freeze({ name, extension, mime, modality, recognized: modality !== "unknown" });
 }
-export function mediaEvidenceChecks({ name, classification, sha256, metadata = {} }) {
+export function mediaEvidenceChecks({ name, classification, sha256, metadata = {}, semanticStatus = 'UNMEASURED', semanticDetail = '' }) {
   if (!name || !classification || typeof sha256 !== "string" || !/^[a-f0-9]{64}$/i.test(sha256)) {
     throw new TypeError("A file name, classification, and SHA-256 digest are required.");
   }
@@ -28,7 +28,7 @@ export function mediaEvidenceChecks({ name, classification, sha256, metadata = {
   return [
     { id: "digest-" + safeId, status: "PASS", detail: "SHA-256 digest computed locally for the selected file. This fingerprint can detect later byte changes; it does not authenticate the source." },
     { id: "format-" + safeId, status: classification.recognized ? "PASS" : "INCONCLUSIVE", detail: classification.recognized ? "File type classified as " + classification.modality + " (" + (classification.extension || classification.mime || "recognized MIME") + "). This is format recognition, not content validation." : "The file type is not recognized by the current Veridex intake registry." },
-    { id: "content-" + safeId, status: "UNMEASURED", detail: "Semantic content analysis is not connected in this build. No OCR, transcription, scene understanding, document interpretation, or 3D geometry validation was performed." },
+    { id: "content-" + safeId, status: ["INCONCLUSIVE", "UNMEASURED"].includes(semanticStatus) ? semanticStatus : "UNMEASURED", detail: semanticDetail || "Semantic content analysis is not connected in this build. No OCR, transcription, scene understanding, document interpretation, or 3D geometry validation was performed." },
     ...(metadata.width && metadata.height ? [{ id: "dimensions-" + safeId, status: "PASS", detail: "Browser-reported image dimensions: " + metadata.width + " × " + metadata.height + " pixels." }] : []),
     ...(metadata.durationSeconds !== undefined ? [{ id: "duration-" + safeId, status: "PASS", detail: "Browser-reported media duration: " + metadata.durationSeconds.toFixed(2) + " seconds." }] : []),
     ...(metadata.textCharacters !== undefined ? [{ id: "text-length-" + safeId, status: "PASS", detail: "Plain-text character count: " + metadata.textCharacters + ". No semantic interpretation was performed." }] : [])
