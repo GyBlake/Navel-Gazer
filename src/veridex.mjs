@@ -11,6 +11,14 @@ export const VERIDEX_STATUS = Object.freeze({
 
 const allowedStatuses = new Set(Object.values(VERIDEX_STATUS));
 
+function validTimestamp(value) {
+  const match = typeof value === 'string' && /^(\\d{4})-(\\d{2})-(\\d{2})T([01]\\d|2[0-3]):([0-5]\\d):([0-5]\\d)(?:\\.\\d+)?(?:Z|[+-](?:0\\d|1[0-4]):[0-5]\\d)$/.exec(value);
+  if (!match || !Number.isFinite(Date.parse(value))) return false;
+  const year = Number(match[1]), month = Number(match[2]), day = Number(match[3]);
+  const daysInMonth = new Date(Date.UTC(year, month, 0)).getUTCDate();
+  return month >= 1 && month <= 12 && day >= 1 && day <= daysInMonth;
+}
+
 export function verifyEvidence(evidence) {
   const valid = isEvidence(evidence);
   return Object.freeze({
@@ -37,7 +45,7 @@ export function verifyTransition(state, to, evidence) {
 
 export function createVerificationReceipt({ subject, checks, observedAt = new Date().toISOString() } = {}) {
   if (typeof subject !== 'string' || !subject.trim()) throw new TypeError('subject must be non-empty');
-  if (!Number.isFinite(Date.parse(observedAt))) throw new TypeError('observedAt must be a valid timestamp');
+  if (!validTimestamp(observedAt)) throw new TypeError('observedAt must be a valid ISO-8601 timestamp');
   if (!Array.isArray(checks) || checks.length === 0) throw new TypeError('at least one verification check is required');
   const ids = new Set();
   const normalized = checks.map(check => {
