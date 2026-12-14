@@ -1,0 +1,39 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+
+const [html, script, css] = await Promise.all([
+  readFile(new URL('../index.html', import.meta.url), 'utf8'),
+  readFile(new URL('../veridex.mjs', import.meta.url), 'utf8'),
+  readFile(new URL('../veridex.css', import.meta.url), 'utf8')
+]);
+
+test('Veridex page provides skip navigation and stable section targets', () => {
+  assert.match(html, /class="skip-link" href="#main-content"/);
+  assert.match(html, /<main id="main-content">/);
+  assert.match(html, /id="overview"/);
+  for (const target of ['live-verification', 'receipts', 'method']) {
+    assert.match(html, new RegExp('id="' + target + '"'));
+  }
+});
+
+test('receipt import has keyboard-accessible controls and status announcements', () => {
+  assert.match(html, /id="choose-receipt" type="button"/);
+  assert.match(html, /id="receipt-file" type="file"/);
+  assert.match(html, /id="dropzone" tabindex="0" role="button"/);
+  assert.match(script, /event\.key === "Enter" \|\| event\.key === " "/);
+  assert.match(html, /role="status" aria-live="polite"/);
+  assert.match(html, /aria-live="polite" aria-atomic="true"/);
+});
+
+test('receipt imports are evaluated by the Veridex API, not a client-only validator', () => {
+  assert.match(script, /operation: "inspect-receipt"/);
+  assert.match(script, /Checking imported receipt with the Veridex engine/);
+  assert.doesNotMatch(script, /function inspectReceipt\(/);
+  assert.match(script, /128_000/);
+});
+
+test('interactive controls expose visible focus and reduced-motion behavior', () => {
+  assert.match(css, /:focus-visible/);
+  assert.match(css, /prefers-reduced-motion:reduce/);
+});

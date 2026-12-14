@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1115">
+<meta name="description" content="Veridex evidence review and verification receipts.">
+<title>Veridex | Evidence Intelligence</title>
+<link rel="stylesheet" href="/veridex.css">
+<script type="module" src="/veridex.mjs"></script>
+</head>
+<body>
+<div class="app-shell">
+  <aside class="rail">
+    <a class="identity" href="/" aria-label="Veridex home"><span class="sigil">V<span>·</span></span><span><b>VERIDEX</b><small>TRUST, MADE VISIBLE</small></span></a>
+    <div class="rail-label">WORKSPACE</div>
+    <nav aria-label="Main navigation">
+      <a class="nav active" href="#overview"><span>◈</span> Overview</a>
+      <a class="nav" href="#receipts"><span>▤</span> Evidence receipts</a>
+      <a class="nav" href="#method"><span>⌘</span> Verification method</a>
+    </nav>
+    <div class="rail-bottom"><span class="pulse"></span><span>LOCAL REVIEW MODE</span><p>Evidence first.<br>Conclusions with provenance.</p></div>
+  </aside>
+  <main id="overview">
+    <header class="topbar"><div><p class="kicker">VERIFICATION INTELLIGENCE / WORKSPACE</p><h1>See what holds up.</h1></div><div class="top-meta"><span class="mode"><i></i> RECEIPT INSPECTION</span><span class="version">V 1.0</span></div></header>
+    <section class="hero">
+      <div class="hero-copy"><p class="eyebrow">THE EVIDENCE LAYER</p><h2>Trust is not a feeling.<br><em>It is a trail you can inspect.</em></h2><p>Review verification receipts, examine their supporting checks, and see exactly where confidence is earned, blocked, or still unmeasured.</p><a class="text-link" href="#receipts">Explore evidence <span>↘</span></a></div>
+      <div class="orbital" aria-hidden="true"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="core">V</div><span class="node n1"></span><span class="node n2"></span><span class="node n3"></span><span class="orb-caption">EVIDENCE<br>→ VERIFICATION<br>→ DECISION</span></div>
+    </section>
+    <section class="metrics" aria-label="Receipt summary">
+      <article class="metric"><span>RECEIPTS LOADED</span><strong id="receipt-count">0</strong><small>Current review session</small></article>
+      <article class="metric"><span>CHECKS INSPECTED</span><strong id="check-count">0</strong><small>Across loaded receipts</small></article>
+      <article class="metric"><span>PASS RATE</span><strong id="pass-rate">—</strong><small>Of measured checks</small></article>
+      <article class="metric"><span>OPEN QUESTIONS</span><strong id="open-count">0</strong><small>Unmeasured or inconclusive</small></article>
+    </section>
+    <section class="workspace" id="receipts">
+      <div class="section-head"><div><p class="kicker">01 / EVIDENCE REGISTER</p><h2>Verification receipts</h2><p>Bring a Veridex receipt into this workspace. Your file stays in this browser session.</p></div><label class="upload" for="receipt-file"><span>＋</span> Import receipt<input id="receipt-file" type="file" accept=".json,application/json"></label></div>
+      <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Choose a verification receipt JSON file"><div class="drop-icon">⇧</div><div><strong>Drop a receipt JSON here</strong><p>or select a file to inspect its structure and verification checks.</p></div><span class="drop-hint">JSON · LOCAL ONLY</span></div>
+      <p class="notice" id="notice" role="status" aria-live="polite">No receipt loaded. Import a receipt to begin review. No sample or synthetic audit results are displayed.</p>
+      <div id="receipt-list" class="receipt-list"><div class="empty"><span>◌</span><strong>Your evidence register is clear.</strong><p>Imported receipts will appear here with their status, timestamp, and individual checks.</p></div></div>
+    </section>
+    <section class="method" id="method"><div><p class="kicker">02 / DECISION LANGUAGE</p><h2>Five states.<br><em>No false certainty.</em></h2><p>Veridex keeps missing evidence distinct from failed evidence. A blocked transition is not a pass, and an unknown is never silently promoted to certainty.</p></div><div class="status-grid">
+      <article><b class="tag pass">PASS</b><p>Requirements satisfied by the checks represented in the receipt.</p></article>
+      <article><b class="tag fail">FAIL</b><p>A required condition was evaluated and did not hold.</p></article>
+      <article><b class="tag unmeasured">UNMEASURED</b><p>The required condition has not been measured.</p></article>
+      <article><b class="tag blocked">BLOCKED</b><p>The action or transition is not permitted.</p></article>
+      <article><b class="tag inconclusive">INCONCLUSIVE</b><p>Available evidence does not support a clear determination.</p></article>
+    </div></section>
+    <footer><span>VERIDEX <i>·</i> EVIDENCE BEFORE ASSERTION</span><span>RECEIPT INSPECTION IS STRUCTURAL, NOT A CRYPTOGRAPHIC SIGNATURE CHECK.</span></footer>
+  </main>
+</div>
+<template id="receipt-template"><article class="receipt-card"><div class="receipt-top"><div><p class="receipt-subject"></p><small class="receipt-time"></small></div><b class="tag receipt-status"></b></div><div class="receipt-summary"></div><details><summary>Inspect verification checks <span class="check-total"></span></summary><div class="checks"></div></details></article></template>
+</body></html>
