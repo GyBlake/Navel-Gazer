@@ -68,7 +68,7 @@ function render() {
     }
     card.append(quests);
     const footer = el('div', 'goal-footer');
-    footer.append(el('small', '', goal.status === 'complete' ? 'DESTINATION REACHED · USER-CONFIRMED' : 'LOCAL PLAN · USER-LED'));
+    footer.append(el('small', '', goal.status === 'complete' ? 'DESTINATION REACHED · USER-CONFIRMED' : 'YOUR PLAN · USER-LED'));
     const remove = el('button', 'delete-goal', 'Delete goal');
     remove.type = 'button';
     remove.addEventListener('click', async () => {
@@ -80,13 +80,13 @@ function render() {
   }
 }
 async function load() {
-  $('#sync-label').textContent = 'SYNCING LOCAL STATE…';
+  $('#sync-label').textContent = 'UPDATING YOUR MAP…';
   try {
     const payload = await api('/api/life/goals');
     state.goals = payload.goals; state.summary = payload.summary; render();
-    $('#sync-label').textContent = 'LOCAL STATE · SAVED';
+    $('#sync-label').textContent = 'YOUR MAP IS SAVED';
   } catch (error) {
-    $('#sync-label').textContent = 'LOCAL STATE · UNAVAILABLE';
+    $('#sync-label').textContent = 'COULD NOT LOAD YOUR MAP';
     $('#goal-list').replaceChildren(el('p', 'muted', error.message));
   }
 }
