@@ -7,47 +7,57 @@
     {
       "id": "node-test-suite",
       "status": "PASS",
-      "detail": "142 tests passed, 0 failed on commit 8042c29b53a68ef58abc47f8a488439251218ab1. GitHub Actions run 49236298657."
+      "detail": "The CI test step completed successfully on current branch HEAD b5c837675b039937aea021f4fa98cf181a101b22. GitHub Actions run 49236441003, workflow run 504."
     },
     {
       "id": "mathematical-benchmarks",
       "status": "PASS",
-      "detail": "The repository mathematical microbenchmark workflow step completed successfully in run 49236298657."
+      "detail": "The mathematical microbenchmark step completed successfully on current branch HEAD in GitHub Actions run 49236441003."
     },
     {
       "id": "module-syntax",
       "status": "PASS",
-      "detail": "All src, bin, and tests .mjs syntax checks completed successfully in run 49236298657."
+      "detail": "The module syntax verification step completed successfully on current branch HEAD in GitHub Actions run 49236441003."
     },
     {
       "id": "desktop-wrapper-syntax",
       "status": "PASS",
-      "detail": "The desktop wrapper syntax check completed successfully in run 49236298657."
+      "detail": "The desktop wrapper syntax verification step completed successfully on current branch HEAD in GitHub Actions run 49236441003."
     },
     {
       "id": "public-boundary-regression",
       "status": "PASS",
-      "detail": "The public repository boundary test passed as part of the 142-test run."
+      "detail": "The public-boundary regression test is included in the passing test suite."
     },
     {
       "id": "navigation-source-review",
       "status": "PASS",
-      "detail": "Ordinary navigation exposes Conversations, Life Navigation, Memory, and Preferences. Tool administration and diagnostics are not linked from the user navigation."
+      "detail": "Ordinary navigation exposes Conversations, Life Navigation, Memory, and Preferences. Tool administration and diagnostics are not linked from ordinary user navigation."
+    },
+    {
+      "id": "accessibility-source-review",
+      "status": "PASS",
+      "detail": "Source inspection confirms named navigation landmarks, a main landmark, associated form labels, live status regions, visible keyboard focus styling, and reduced-motion CSS. This is a source review only, not a manual accessibility conformance result."
+    },
+    {
+      "id": "responsive-breakpoint-source-review",
+      "status": "PASS",
+      "detail": "Source inspection confirms responsive layout rules for narrow, tablet, and desktop ranges. This does not establish that the required viewport sizes render without overflow."
     },
     {
       "id": "browser-visual-review",
       "status": "UNMEASURED",
-      "detail": "No browser-rendered screenshot review was performed."
+      "detail": "No rendered screenshot review was completed. The connected browser could not be accessed because this conversation lacks its originating browser context."
     },
     {
       "id": "accessibility-manual-review",
       "status": "UNMEASURED",
-      "detail": "Keyboard-only, screen-reader, contrast, and focus behavior have not received a manual audit."
+      "detail": "Keyboard-only interaction, screen-reader behavior, measured contrast ratios, and manual focus-order review remain untested."
     },
     {
       "id": "responsive-viewport-review",
       "status": "UNMEASURED",
-      "detail": "320, 375, 768, and 1440 CSS-pixel viewport checks have not been performed."
+      "detail": "The required 320, 375, 768, and 1440 CSS-pixel viewport checks have not been executed in a browser."
     }
   ]
 }
