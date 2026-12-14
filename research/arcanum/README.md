@@ -17,7 +17,8 @@
 | [02 Jewish mysticism and Kabbalah](02-jewish-mysticism-kabbalah.md) | Sefer Yetzirah, Bahir, Zohar, ecstatic and theosophical Kabbalah | Compiled source dossier |
 | [03 Tarot and the Arcana](03-tarot-and-arcana.md) | Tarot's historical deck, Major/Minor Arcana, occult reception | Compiled source dossier |
 | [04 Alchemy](04-alchemy.md) | Graeco-Egyptian, Greek, Arabic, Latin, early modern alchemy | Initial source dossier |
-| [05 Renaissance occult philosophy](05-renaissance-occult-philosophy.md) | Agrippa, Ficino, Dee, learned magic and synthesis | Initial source dossier |\n| [06 Christian mystical traditions](06-christian-mystical-traditions.md) | Pseudo-Dionysius, Meister Eckhart, Hildegard of Bingen | Focused dossier; Dionysian Syriac transmission deepened |
+| [05 Renaissance occult philosophy](05-renaissance-occult-philosophy.md) | Agrippa, Ficino, Dee, learned magic and synthesis | Initial source dossier |
+| [06 Christian mystical traditions](06-christian-mystical-traditions.md) | Pseudo-Dionysius, Meister Eckhart, Hildegard of Bingen | Focused dossier; Dionysian Syriac transmission deepened |
 
 ## Evidence vocabulary
 
