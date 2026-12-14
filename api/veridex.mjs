@@ -17,7 +17,7 @@ export default async function handler(req, res) {
   res.setHeader('cache-control', 'no-store');
   if (req.method === 'GET') {
     const info = { available: true, engine: 'veridex', schema: 'veridex.receipt.v1', operations: ['verify-evidence', 'verify-transition', 'inspect-receipt'] };
-    if (req.query?.selftest === '1') {
+    if (new URL(req.url ?? '/', 'https://veridex.local').searchParams.get('selftest') === '1') {
       const observedAt = new Date().toISOString();
       const evidence = { schema: 'nexus.evidence.v1', source: 'veridex.self-test', observedAt, method: 'engine-self-test', data: { fixture: true } };
       const allowedTransition = verifyTransition({ stage: 'OBSERVED' }, 'PARSED', evidence);
