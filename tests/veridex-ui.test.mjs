@@ -37,3 +37,13 @@ test('interactive controls expose visible focus and reduced-motion behavior', ()
   assert.match(css, /:focus-visible/);
   assert.match(css, /prefers-reduced-motion:reduce/);
 });
+
+test("multimodal intake exposes all five media classes and local-only file handling", () => {
+  assert.match(html, /id="media-intake"/);
+  assert.match(html, /id="media-files" type="file" multiple/);
+  assert.match(html, /Images · Audio · Video · Documents · 3D assets/);
+  assert.match(html, /Files are not uploaded to a server/);
+  assert.match(script, /crypto\.subtle\.digest\("SHA-256"/);
+  assert.match(script, /Semantic content analysis is not connected/);
+  assert.match(script, /operation: "inspect-receipt"/);
+});
