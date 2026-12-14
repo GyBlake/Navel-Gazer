@@ -1,3 +1,5 @@
+import { isEvidence } from './evidence.mjs';
+
 export const STATE_STAGES = Object.freeze([
   'OBSERVED',
   'PARSED',
@@ -26,6 +28,9 @@ export function canAdvanceState(from, to) {
 
 export function createState(stage = 'OBSERVED', evidence = undefined) {
   if (!STATE_STAGES.includes(stage)) throw new Error(`Unknown state stage: ${stage}`);
+  if (evidence !== undefined && !isEvidence(evidence)) {
+    throw new TypeError('State evidence must be a valid Nexus evidence record');
+  }
   return Object.freeze({ stage, evidence });
 }
 
@@ -34,8 +39,8 @@ export function advanceState(state, to, evidence) {
   if (!canAdvanceState(state.stage, to)) {
     throw new Error(`Invalid state transition: ${state.stage} -> ${to}`);
   }
-  if (evidence === undefined || evidence === null) {
-    throw new Error(`Evidence required for state transition: ${state.stage} -> ${to}`);
+  if (!isEvidence(evidence)) {
+    throw new TypeError(`Valid Nexus evidence required for state transition: ${state.stage} -> ${to}`);
   }
   return createState(to, evidence);
 }
