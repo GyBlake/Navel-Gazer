@@ -227,17 +227,26 @@ async function readBrowserMetadata(file, modality) {
     try {
       return await new Promise(resolve => {
         const element = document.createElement(modality === "audio" ? "audio" : "video");
-        const finish = value => { element.removeAttribute("src"); element.load(); URL.revokeObjectURL(url); resolve(value); };
-        const timer = setTimeout(() => finish({}), 8000);
-        element.preload = "metadata";
-        element.onloadedmetadata = () => {
+        let settled = false;
+        let timer;
+        const finish = value => {
+          if (settled) return;
+          settled = true;
           clearTimeout(timer);
-          finish({
-            ...(Number.isFinite(element.duration) ? { durationSeconds: element.duration } : {}),
-            ...(element.videoWidth && element.videoHeight ? { width: element.videoWidth, height: element.videoHeight } : {})
-          });
+          element.onloadedmetadata = null;
+          element.onerror = null;
+          element.removeAttribute("src");
+          element.load();
+          URL.revokeObjectURL(url);
+          resolve(value);
         };
-        element.onerror = () => { clearTimeout(timer); finish({}); };
+        timer = setTimeout(() => finish({}), 8000);
+        element.preload = "metadata";
+        element.onloadedmetadata = () => finish({
+          ...(Number.isFinite(element.duration) ? { durationSeconds: element.duration } : {}),
+          ...(element.videoWidth && element.videoHeight ? { width: element.videoWidth, height: element.videoHeight } : {})
+        });
+        element.onerror = () => finish({});
         element.src = url;
       });
     } catch { URL.revokeObjectURL(url); return {}; }
@@ -360,13 +369,6 @@ $("#choose-media").addEventListener("click", () => mediaInput.click());
 mediaInput.addEventListener("change", () => {
   processMediaFiles(mediaInput.files);
   mediaInput.value = "";
-});
-mediaDrop.addEventListener("click", event => {
-  if (event.target.closest("button")) return;
-  mediaInput.click();
-});
-mediaDrop.addEventListener("keydown", event => {
-  if (event.key === "Enter" || event.key === " ") { event.preventDefault(); mediaInput.click(); }
 });
 for (const eventName of ["dragenter", "dragover"]) mediaDrop.addEventListener(eventName, event => {
   event.preventDefault(); mediaDrop.classList.add("is-dragging");
