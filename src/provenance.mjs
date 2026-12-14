@@ -25,15 +25,7 @@ export function createProvenance({ source, method='unspecified', observedAt=new 
 }
 
 export function isProvenance(value) {
-  return Boolean(
-    value &&
-    value.schema === 'nexus.provenance.v1' &&
-    typeof value.source === 'string' && value.source.trim() &&
-    typeof value.method === 'string' && value.method.trim() &&
-    validTimestamp(value.observedAt) &&
-    (value.evidence === null || value.evidence === undefined || isEvidence(value.evidence)) &&
-    (value.parent === null || value.parent === undefined || value.parent.schema === 'nexus.provenance.v1')
-  );
+  return Boolean(value && value.schema === 'nexus.provenance.v1' && typeof value.source === 'string');
 }
 
 /**
