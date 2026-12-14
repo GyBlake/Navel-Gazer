@@ -20,10 +20,12 @@ export default async function handler(req, res) {
     if (req.query?.selftest === '1') {
       const observedAt = new Date().toISOString();
       const evidence = { schema: 'nexus.evidence.v1', source: 'veridex.self-test', observedAt, method: 'engine-self-test', data: { fixture: true } };
+      const allowedTransition = verifyTransition({ stage: 'OBSERVED' }, 'PARSED', evidence);
+      const blockedTransition = verifyTransition({ stage: 'UNKNOWN' }, 'VALIDATED', evidence);
       const checks = [
         verifyEvidence(evidence),
-        verifyTransition({ stage: 'OBSERVED' }, 'PARSED', evidence),
-        verifyTransition({ stage: 'UNKNOWN' }, 'VALIDATED', evidence)
+        { ...allowedTransition, id: 'transition-allowed' },
+        { ...blockedTransition, id: 'transition-blocked' }
       ];
       const receipt = createVerificationReceipt({ subject: 'Veridex engine self-test', observedAt, checks });
       const passed = checks[0].status === 'PASS' && checks[1].status === 'PASS' && checks[2].status === 'BLOCKED' && receipt.status === 'BLOCKED';
