@@ -15,7 +15,22 @@ export default async function handler(req, res) {
   res.setHeader('x-content-type-options', 'nosniff');
   res.setHeader('referrer-policy', 'no-referrer');
   res.setHeader('cache-control', 'no-store');
-  if (req.method === 'GET') return send(res, 200, { available: true, engine: 'veridex', schema: 'veridex.receipt.v1', operations: ['verify-evidence', 'verify-transition', 'inspect-receipt'] });
+  if (req.method === 'GET') {
+    const info = { available: true, engine: 'veridex', schema: 'veridex.receipt.v1', operations: ['verify-evidence', 'verify-transition', 'inspect-receipt'] };
+    if (req.query?.selftest === '1') {
+      const observedAt = new Date().toISOString();
+      const evidence = { schema: 'nexus.evidence.v1', source: 'veridex.self-test', observedAt, method: 'engine-self-test', data: { fixture: true } };
+      const checks = [
+        verifyEvidence(evidence),
+        verifyTransition({ stage: 'OBSERVED' }, 'PARSED', evidence),
+        verifyTransition({ stage: 'UNKNOWN' }, 'VALIDATED', evidence)
+      ];
+      const receipt = createVerificationReceipt({ subject: 'Veridex engine self-test', observedAt, checks });
+      const passed = checks[0].status === 'PASS' && checks[1].status === 'PASS' && checks[2].status === 'BLOCKED' && receipt.status === 'BLOCKED';
+      return send(res, 200, { ...info, selfTest: { status: passed ? 'PASS' : 'FAIL', checks, receipt } });
+    }
+    return send(res, 200, info);
+  }
   if (req.method !== 'POST') {
     res.setHeader('allow', 'GET, POST');
     return bad(res, 405, 'Method not allowed.');
