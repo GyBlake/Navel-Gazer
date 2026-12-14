@@ -1,13 +1,19 @@
 import { isEvidence } from './evidence.mjs';
 
+function validTimestamp(value) {
+  return typeof value === 'string' && value.trim().length > 0 && Number.isFinite(Date.parse(value));
+}
+
 export function createProvenance({ source, method='unspecified', observedAt=new Date().toISOString(), evidence=null, parent=null } = {}) {
   if (typeof source !== 'string' || !source.trim()) throw new TypeError('source must be non-empty');
+  if (typeof method !== 'string' || !method.trim()) throw new TypeError('method must be non-empty');
+  if (!validTimestamp(observedAt)) throw new TypeError('observedAt must be a valid timestamp');
   if (evidence !== null && !isEvidence(evidence)) throw new TypeError('evidence must be Nexus evidence');
   if (parent !== null && !isProvenance(parent)) throw new TypeError('parent must be Nexus provenance');
   return Object.freeze({
     schema: 'nexus.provenance.v1',
     source: source.trim(),
-    method,
+    method: method.trim(),
     observedAt,
     evidence,
     parent
@@ -15,7 +21,15 @@ export function createProvenance({ source, method='unspecified', observedAt=new 
 }
 
 export function isProvenance(value) {
-  return Boolean(value && value.schema === 'nexus.provenance.v1' && typeof value.source === 'string');
+  return Boolean(
+    value &&
+    value.schema === 'nexus.provenance.v1' &&
+    typeof value.source === 'string' && value.source.trim() &&
+    typeof value.method === 'string' && value.method.trim() &&
+    validTimestamp(value.observedAt) &&
+    (value.evidence === null || value.evidence === undefined || isEvidence(value.evidence)) &&
+    (value.parent === null || value.parent === undefined || value.parent.schema === 'nexus.provenance.v1')
+  );
 }
 
 /**
