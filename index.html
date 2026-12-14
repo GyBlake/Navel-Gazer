@@ -17,6 +17,7 @@
     <nav aria-label="Main navigation">
       <a class="nav active" href="#overview"><span>◈</span> Overview</a>
       <a class="nav" href="#live-verification"><span>✓</span> Live verification</a>
+      <a class="nav" href="#media-intake"><span>◉</span> Media intake</a>
       <a class="nav" href="#receipts"><span>▤</span> Evidence receipts</a>
       <a class="nav" href="#method"><span>⌘</span> Verification method</a>
     </nav>
@@ -37,6 +38,14 @@
     <section class="live-lab" id="live-verification">
 <div class="section-head"><div><p class="kicker">00 / VERIDEX ENGINE</p><h2>Run a live verification</h2><p>Submit evidence to Veridex. Each result is checked against the verification rules and returned as a receipt.</p></div><span class="engine-pill"><i></i> LIVE CHECKS</span></div>
 <div class="lab-grid"><div class="lab-input"><label for="live-operation">Verification operation</label><select id="live-operation"><option value="verify-evidence">Verify evidence envelope</option><option value="verify-transition">Verify state transition</option></select><label for="live-payload">Input JSON</label><textarea id="live-payload" spellcheck="false" aria-describedby="payload-help" placeholder='For evidence: {"schema":"nexus.evidence.v1","source":"...","observedAt":"2026-12-14T12:00:00Z","method":"...","data":{}}&#10;&#10;For transition: {"state":{"stage":"OBSERVED"},"to":"PARSED","evidence":{...}}'></textarea><p class="field-help" id="payload-help">JSON request limit: 128 KB. Use an ISO-8601 timestamp with a timezone.</p><button id="run-verification" type="button">Run verification <span>↗</span></button></div><div class="lab-result" aria-live="polite" aria-atomic="true"><div class="result-placeholder" id="live-result"><span>◈</span><strong>Awaiting an engine request</strong><p>Submit a typed evidence envelope or state transition. The engine will return a receipt with its actual check result.</p></div></div></div>
+</section>
+<section class="media-intake" id="media-intake">
+<div class="section-head"><div><p class="kicker">00 / MULTIMODAL INTAKE</p><h2>Bring the evidence in.</h2><p>Inspect files across images, audio, video, documents, and 3D assets. Files are processed locally in this browser.</p></div><span class="engine-pill"><i></i> LOCAL FILE INTAKE</span></div>
+<div class="media-dropzone" id="media-dropzone" tabindex="0" role="button" aria-label="Choose multimedia evidence files"><div class="drop-icon">⇧</div><div><strong>Drop files here or browse your device</strong><p>Images · Audio · Video · Documents · 3D assets</p><small>Up to 20 files, 100 MB each. Files are not uploaded to a server.</small></div><button class="upload" id="choose-media" type="button">Choose files</button><input id="media-files" type="file" multiple accept="image/*,audio/*,video/*,.pdf,.txt,.md,.rtf,.doc,.docx,.odt,.csv,.tsv,.xls,.xlsx,.ods,.ppt,.pptx,.odp,.json,.xml,.glb,.gltf,.obj,.fbx,.stl,.ply,.usdz,.usd,.usda,.usdc,.dae,.3mf,.blend" hidden></div>
+<div class="media-capabilities"><span>IMAGE METADATA</span><span>AUDIO / VIDEO METADATA</span><span>DOCUMENT TYPE</span><span>3D FORMAT TYPE</span><span>SHA-256 FINGERPRINT</span></div>
+<div class="media-warning"><strong>Important boundary:</strong> this build identifies formats, computes file fingerprints, and reads available browser metadata. It does not yet perform OCR, image understanding, audio transcription, video scene analysis, document semantic extraction, or 3D geometry validation. Those checks remain <b>UNMEASURED</b>, never silently marked PASS.</div>
+<p class="notice" id="media-notice" role="status" aria-live="polite">No media assets selected.</p>
+<div id="media-assets" class="media-assets"></div>
 </section>
 <section class="workspace" id="receipts">
       <div class="section-head"><div><p class="kicker">01 / EVIDENCE REGISTER</p><h2>Verification receipts</h2><p>Import a receipt or review one produced by a live check. Submitted JSON is processed for verification and is not stored by Veridex.</p></div><div class="upload-control"><button class="upload" id="choose-receipt" type="button">＋ Import receipt</button><input class="visually-hidden" id="receipt-file" type="file" accept=".json,application/json" aria-label="Choose a verification receipt JSON file" tabindex="-1"></div></div>
