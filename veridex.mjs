@@ -1,3 +1,4 @@
+import { classifyMediaFile, mediaEvidenceChecks, VERIDEX_MEDIA_LIMITS } from "./src/veridex-media.mjs";
 const $ = (selector) => document.querySelector(selector);
 const statuses = new Set(["PASS", "FAIL", "UNMEASURED", "BLOCKED", "INCONCLUSIVE"]);
 const receipts = [];
@@ -194,3 +195,246 @@ fetch("/api/veridex?selftest=1")
   });
 
 render();
+
+
+// Multimodal intake is deliberately local-first. The browser computes fingerprints
+// and extracts only metadata exposed by native browser APIs; semantic analysis stays UNMEASURED.
+const mediaInput = $("#media-files");
+const mediaDrop = $("#media-dropzone");
+const mediaAssets = $("#media-assets");
+const mediaNotice = $("#media-notice");
+let latestMediaReceipt = null;
+
+if (["localhost", "127.0.0.1", "[::1]"].includes(location.hostname)) {
+  fetch("/api/analyzer-status").then(response => response.json()).then(status => {
+    if (status.provider === "ollama") {
+      const modelReady = (status.models || []).some(model => model === status.selectedModel || model.startsWith(status.selectedModel + ":"));
+      mediaNotice.textContent = status.localRuntimeAvailable
+        ? (modelReady ? "Local Ollama connected · " + status.selectedModel + ". Files stay on this device." : "Ollama is running, but " + status.selectedModel + " is not installed. Pull the model to enable semantic analysis.")
+        : "Local Ollama is not running. Fingerprinting is available; semantic analysis remains UNMEASURED until the local model runtime is started.";
+    } else {
+      mediaNotice.textContent = "Hosted analysis is explicitly enabled for this local workspace. Prepared evidence may leave this device.";
+    }
+  }).catch(() => {});
+}
+
+function formatBytes(bytes) {
+  if (bytes < 1024) return bytes + " B";
+  if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + " KB";
+  return (bytes / (1024 * 1024)).toFixed(1) + " MB";
+}
+function hexDigest(buffer) {
+  return [...new Uint8Array(buffer)].map(value => value.toString(16).padStart(2, "0")).join("");
+}
+async function readBrowserMetadata(file, modality) {
+  if (modality === "image" && typeof createImageBitmap === "function") {
+    try {
+      const bitmap = await createImageBitmap(file);
+      const metadata = { width: bitmap.width, height: bitmap.height };
+      bitmap.close();
+      return metadata;
+    } catch { return {}; }
+  }
+  if ((modality === "audio" || modality === "video") && typeof document.createElement("video").canPlayType === "function") {
+    const url = URL.createObjectURL(file);
+    try {
+      return await new Promise(resolve => {
+        const element = document.createElement(modality === "audio" ? "audio" : "video");
+        let settled = false;
+        let timer;
+        const finish = value => {
+          if (settled) return;
+          settled = true;
+          clearTimeout(timer);
+          element.onloadedmetadata = null;
+          element.onerror = null;
+          element.removeAttribute("src");
+          element.load();
+          URL.revokeObjectURL(url);
+          resolve(value);
+        };
+        timer = setTimeout(() => finish({}), 8000);
+        element.preload = "metadata";
+        element.onloadedmetadata = () => finish({
+          ...(Number.isFinite(element.duration) ? { durationSeconds: element.duration } : {}),
+          ...(element.videoWidth && element.videoHeight ? { width: element.videoWidth, height: element.videoHeight } : {})
+        });
+        element.onerror = () => finish({});
+        element.src = url;
+      });
+    } catch { URL.revokeObjectURL(url); return {}; }
+  }
+  if (modality === "document" && /\.(txt|md|csv|tsv|json|xml)$/i.test(file.name) && file.size <= 5 * 1024 * 1024) {
+    try { return { textCharacters: (await file.text()).length }; } catch { return {}; }
+  }
+  return {};
+}
+function renderMediaAssets(assets) {
+  mediaAssets.replaceChildren();
+  for (const asset of assets) {
+    const card = document.createElement("article");
+    card.className = "media-asset";
+    const heading = document.createElement("div");
+    heading.className = "media-asset-head";
+    const name = document.createElement("strong");
+    name.textContent = asset.name;
+    const kind = document.createElement("span");
+    kind.textContent = asset.modality.toUpperCase();
+    heading.append(name, kind);
+    const facts = document.createElement("p");
+    facts.textContent = [formatBytes(asset.size), asset.mime || "MIME unavailable", asset.sha256.slice(0, 16) + "…"].join(" · ");
+    card.append(heading, facts);
+    if (asset.metadata.width && asset.metadata.height) {
+      const dimensions = document.createElement("p");
+      dimensions.textContent = "Dimensions: " + asset.metadata.width + " × " + asset.metadata.height + " px";
+      card.append(dimensions);
+    }
+    if (asset.metadata.durationSeconds !== undefined) {
+      const duration = document.createElement("p");
+      duration.textContent = "Duration: " + asset.metadata.durationSeconds.toFixed(2) + " seconds";
+      card.append(duration);
+    }
+    if (asset.analysis) {
+      const analysis = document.createElement("div");
+      analysis.className = "media-analysis";
+      const status = document.createElement("strong");
+      status.textContent = "AI analysis: " + asset.analysis.status + " · " + (asset.analysis.provider || "local");
+      analysis.append(status);
+      const summary = document.createElement("p");
+      summary.textContent = asset.analysis.analysis?.summary || asset.analysis.reason || "No model summary returned.";
+      analysis.append(summary);
+      for (const observation of (asset.analysis.analysis?.observations || []).slice(0, 5)) {
+        const item = document.createElement("p");
+        item.textContent = "• " + observation;
+        analysis.append(item);
+      }
+      card.append(analysis);
+    }
+    mediaAssets.append(card);
+  }
+}
+async function processMediaFiles(fileList) {
+  const files = [...fileList];
+  if (!files.length) return;
+  if (files.length > VERIDEX_MEDIA_LIMITS.maxFiles) {
+    mediaNotice.textContent = "Selection rejected: choose no more than " + VERIDEX_MEDIA_LIMITS.maxFiles + " files at a time.";
+    return;
+  }
+  const tooLarge = files.find(file => file.size > VERIDEX_MEDIA_LIMITS.maxFileBytes);
+  if (tooLarge) {
+    mediaNotice.textContent = "Selection rejected: " + tooLarge.name + " exceeds the 100 MB per-file limit.";
+    return;
+  }
+  if (!globalThis.crypto?.subtle) {
+    mediaNotice.textContent = "Secure browser hashing is unavailable. Open Veridex in a secure browser context and try again.";
+    return;
+  }
+  const assets = [];
+  const checks = [];
+  for (let index = 0; index < files.length; index++) {
+    const file = files[index];
+    mediaNotice.textContent = "Inspecting file " + (index + 1) + " of " + files.length + ": " + file.name;
+    try {
+      const classification = classifyMediaFile(file);
+      const [digest, metadata] = await Promise.all([
+        file.arrayBuffer().then(buffer => crypto.subtle.digest("SHA-256", buffer)).then(hexDigest),
+        readBrowserMetadata(file, classification.modality)
+      ]);
+      const asset = {
+        name: file.name, size: file.size, mime: file.type || "", modality: classification.modality,
+        extension: classification.extension, sha256: digest, metadata
+      };
+      let semanticAnalysis = null;
+      if (["localhost", "127.0.0.1", "[::1]"].includes(location.hostname)) {
+        try {
+          const response = await fetch("/api/analyze", {
+            method: "POST",
+            headers: {
+              "content-type": "application/octet-stream",
+              "x-veridex-filename": encodeURIComponent(file.name),
+              "x-veridex-mime": file.type || "",
+              "x-veridex-modality": classification.modality
+            },
+            body: file
+          });
+          const payload = await response.json().catch(() => ({}));
+          if (!response.ok) throw new Error(payload.error || "Local analyzer request failed.");
+          semanticAnalysis = payload.result;
+        } catch (error) {
+          semanticAnalysis = { status: "UNMEASURED", reason: error?.message || "Local analyzer did not respond." };
+        }
+      }
+      if (semanticAnalysis) asset.analysis = semanticAnalysis;
+      assets.push(asset);
+      const semanticDetail = semanticAnalysis?.analysis?.summary
+        ? semanticAnalysis.analysis.summary.slice(0, 1500) + " Provider: " + semanticAnalysis.provider + ". Model output is advisory."
+        : semanticAnalysis?.reason || "";
+      checks.push(...mediaEvidenceChecks({
+        name: String(index + 1) + "-" + file.name, classification, sha256: digest, metadata,
+        semanticStatus: semanticAnalysis?.status || "UNMEASURED", semanticDetail
+      }));
+    } catch (error) {
+      checks.push({
+        id: "intake-" + (index + 1), status: "FAIL",
+        detail: "Browser intake failed for " + file.name + ": " + (error?.message || "unknown error")
+      });
+    }
+  }
+  if (!checks.length) {
+    mediaNotice.textContent = "No file could be inspected.";
+    return;
+  }
+  const precedence = ["FAIL", "BLOCKED", "INCONCLUSIVE", "UNMEASURED"];
+  const status = precedence.find(value => checks.some(check => check.status === value)) || "PASS";
+  const receipt = {
+    schema: "veridex.receipt.v1",
+    subject: "Multimedia intake · " + assets.length + " asset" + (assets.length === 1 ? "" : "s"),
+    observedAt: new Date().toISOString(), status, checks
+  };
+  try {
+    const verified = await apiRequest({ operation: "inspect-receipt", input: receipt });
+    latestMediaReceipt = verified.receipt;
+    receipts.unshift({ ...verified.receipt, aggregateMatch: verified.statusMatches, imported: false });
+    render();
+    renderMediaAssets(assets);
+    const semanticChecks = checks.filter(check => check.id.startsWith("content-"));
+    const analyzed = semanticChecks.filter(check => check.status === "INCONCLUSIVE").length;
+    const unmeasured = semanticChecks.filter(check => check.status === "UNMEASURED").length;
+    const localMode = ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname);
+    mediaNotice.textContent = assets.length + " asset(s) fingerprinted locally. Veridex generated a " + verified.receipt.status + " receipt. " +
+      (localMode ? analyzed + " AI analysis result(s) are INCONCLUSIVE; " + unmeasured + " remain UNMEASURED. Model output is advisory." : "Open the local workspace to run private semantic analysis. No media was sent to a hosted analyzer.");
+    if (!$("#download-media-receipt")) {
+      const button = document.createElement("button");
+      button.id = "download-media-receipt";
+      button.className = "upload media-export";
+      button.type = "button";
+      button.textContent = "Export intake receipt";
+      button.addEventListener("click", () => {
+        if (!latestMediaReceipt) return;
+        const blob = new Blob([JSON.stringify(latestMediaReceipt, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = "veridex-media-intake-receipt.json";
+        link.click();
+        URL.revokeObjectURL(url);
+      });
+      mediaNotice.insertAdjacentElement("afterend", button);
+    }
+  } catch (error) {
+    mediaNotice.textContent = "Files were fingerprinted locally, but the Veridex receipt engine could not validate the intake receipt: " + error.message;
+    renderMediaAssets(assets);
+  }
+}
+$("#choose-media").addEventListener("click", () => mediaInput.click());
+mediaInput.addEventListener("change", () => {
+  processMediaFiles(mediaInput.files);
+  mediaInput.value = "";
+});
+for (const eventName of ["dragenter", "dragover"]) mediaDrop.addEventListener(eventName, event => {
+  event.preventDefault(); mediaDrop.classList.add("is-dragging");
+});
+for (const eventName of ["dragleave", "drop"]) mediaDrop.addEventListener(eventName, event => {
+  event.preventDefault(); mediaDrop.classList.remove("is-dragging");
+});
+mediaDrop.addEventListener("drop", event => processMediaFiles(event.dataTransfer.files));

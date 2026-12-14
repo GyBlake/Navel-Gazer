@@ -2,10 +2,11 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 
-const [html, script, css] = await Promise.all([
+const [html, script, css, mediaModule] = await Promise.all([
   readFile(new URL('../index.html', import.meta.url), 'utf8'),
   readFile(new URL('../veridex.mjs', import.meta.url), 'utf8'),
-  readFile(new URL('../veridex.css', import.meta.url), 'utf8')
+  readFile(new URL('../veridex.css', import.meta.url), 'utf8'),
+  readFile(new URL('../src/veridex-media.mjs', import.meta.url), 'utf8')
 ]);
 
 test('Veridex page provides skip navigation and stable section targets', () => {
@@ -36,4 +37,14 @@ test('receipt imports are evaluated by the Veridex API, not a client-only valida
 test('interactive controls expose visible focus and reduced-motion behavior', () => {
   assert.match(css, /:focus-visible/);
   assert.match(css, /prefers-reduced-motion:reduce/);
+});
+
+test("multimodal intake exposes all five media classes and local-only file handling", () => {
+  assert.match(html, /id="media-intake"/);
+  assert.match(html, /id="media-files" type="file" multiple/);
+  assert.match(html, /Images · Audio · Video · Documents · 3D assets/);
+  assert.match(html, /files stay on this device by default/);
+  assert.match(script, /crypto\.subtle\.digest\("SHA-256"/);
+  assert.match(mediaModule, /Semantic content analysis is not connected/);
+  assert.match(script, /operation: "inspect-receipt"/);
 });
