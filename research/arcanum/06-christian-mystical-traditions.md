@@ -31,6 +31,26 @@
 
 These are chapter-level anchors, not substitutes for verified Greek text and edition-specific line references. Exact line/page collation remains UNMEASURED in this pass.
 
+### Textual transmission: a material correction and witness hierarchy
+
+The earlier shorthand that the earliest surviving witness and stemmatic relationships remain wholly unestablished needs qualification. Specialist work identifies **Sinai, Saint Catherine's Monastery, Syriac MS 52** as the sole manuscript transmitting Sergius of Resh‘ayna's early-sixth-century Syriac translation, and as the earliest surviving witness to the Dionysian writings overall. This is a Syriac translation witness, not a Greek codex; do not describe it as the earliest Greek manuscript.
+
+- **Witness:** Saint Catherine's Monastery, Sinai Syriac 52. The exact folio-by-folio contents, codicological description, and current catalogue record still require direct verification; shelfmark and witness significance are ATTESTED in the specialist account below.
+- **Translator / date:** Sergius of Resh‘ayna, priest and chief physician, translated the corpus in the early sixth century. The translation is an early witness to a textual form predating the edition accompanied by John of Scythopolis' prologue and scholia.
+- **Critical issue:** the earliest Syriac evidence and sixth-century Greek reception cannot be collapsed into one stable archetype. The Oxford Handbook chapter on the earliest Greco-Syriac reception compares early citations with Sergius' version and argues for an earlier Greek redaction and a subsequent revision associated with John. This is a specialist textual-historical argument, not an uncontested stemma; retain the proposed redactional reconstruction as INTERPRETIVE / DISPUTED pending direct collation.
+- **John of Scythopolis:** John supplied a prologue and scholia in the sixth century. His apologetic purpose included defending the corpus' apostolic authenticity and doctrinal orthodoxy. The commentary's attribution history is complicated because John's scholia became intermingled with material by later commentators. Beate Regina Suchla's work and the Greek manuscript evidence help isolate John's contribution.
+- **Later Syriac transmission:** Phocas bar Sargis' Syriac translation of the scholia is dated 708 in the specialist discussion cited below. Keep it distinct from Sergius' earlier translation of the corpus itself.
+- **Arabic reception:** the Arabic version of *Mystical Theology* 1 studied by Alexander Treiger is a later translation witness. The cited study concerns a specific chapter and two Sinai Arabic manuscripts (ar. 268 and 314); it does not establish a complete Arabic stemma for the whole corpus.
+
+### Edition and passage citation discipline
+
+- Greek critical editions: Suchla, *Corpus Dionysiacum I: De divinis nominibus* (1990); Heil and Ritter, *Corpus Dionysiacum II* (1991). Cite the Greek work, chapter/section, edition, and page/line. Do not cite Migne's *Patrologia Graeca* as though it were a modern critical edition.
+- A searchable presentation of *De mystica theologia* at PG 3, cols. 997–1048 is useful as a locator and for checking the conventional column divisions, but its text and apparatus must be checked against the critical edition. Chapter I begins at PG 3, 997A; the key instruction to Timothy continues through the chapter's numbered sections. Translation wording varies.
+- For a modern English translation and commentary, cite Pseudo-Dionysius, *The Complete Works*, trans. Colm Luibheid, with introduction and notes by Paul Rorem (Paulist Press, 1987), *Mystical Theology* I, pp. 133–141. Translation pagination is not a substitute for Greek edition references.
+- John of Scythopolis' commentary is a textual witness to early reception and editorial framing, not part of the anonymous author's original treatises.
+
+**Evidence update:** Sinai Syr. 52 and Sergius' early Syriac translation = ATTESTED in current specialist scholarship; the exact codex description and folio map = UNMEASURED here. The proposed pre-John Greek redaction and its relation to the surviving Greek and Syriac forms = INTERPRETIVE / DISPUTED. John's prologue and scholia as a formative stage in Greek transmission = ATTESTED. The claim that any one surviving form reproduces the author's autograph = UNMEASURED.
+
 ## 2. Meister Eckhart
 
 ### Source record ARC-CHR-ECK-01
@@ -73,9 +93,9 @@ These are chapter-level anchors, not substitutes for verified Greek text and edi
 
 | Item | Status | Required evidence |
 |---|---|---|
-| Earliest Greek Dionysian manuscript witnesses by treatise | UNMEASURED | Manuscript catalogue and stemmatic studies |
-| Full Greek chapter/line collation | UNMEASURED | Collate Suchla and Heil/Ritter editions |
-| Syriac translation witness inventory and dates | UNMEASURED | Specialist Syriac manuscript catalogues |
+| Earliest Greek Dionysian manuscript witnesses by treatise | UNMEASURED | Identify and collate Greek codices individually; Sinai Syr. 52 is an early Syriac translation witness, not a Greek codex |
+| Greek/Syriac passage-level collation and proposed redaction history | UNMEASURED / DISPUTED | Collate the critical Greek editions against Sergius' Syriac text and earliest citations |
+| Sergius' Syriac witness, Sinai Syr. 52: folio map and codicological catalogue | UNMEASURED | Inspect Sinai catalogue, codex description, and full manuscript images where accessible |
 | Arabic translation witness collation | UNMEASURED | Study Sinai MSS ar. 268 and 314 |
 | Eckhart work-by-work dating and manuscript census | UNMEASURED | LW/DW introductions and Steer's study |
 | Authoritative Latin text and article mapping for In agro dominico | UNMEASURED | Critical papal-document edition |
@@ -92,7 +112,7 @@ These are chapter-level anchors, not substitutes for verified Greek text and edi
 7. Amber L. Griffioen, “Meister Eckhart,” Stanford Encyclopedia of Philosophy, Summer 2026 edition.
 8. Georg Steer, “Die Schriften Meister Eckharts in den Handschriften des Mittelalters” (2002), 209–302.
 9. Margot Fassler, “Hildegard of Bingen and Her Scribes,” Cambridge Companion to Hildegard of Bingen (2021), 280–299. DOI: 10.1017/9781108573832.014.
-10. Sara S. Poor, “Transmission,” Cambridge Companion to Christian Mysticism (2012).
+10. Sara S. Poor, “Transmission,” Cambridge Companion to Christian Mysticism (2012).\n11. Emiliano Fiori, “Dionysius the Areopagite in Syriac: The Translation of Sergius of Resh‘ayna (Sixth Century),” Oxford Handbook of Dionysius the Areopagite (2022), 155–171. DOI: 10.1093/oxfordhb/9780198810797.013.11.\n12. “Notes on the Earliest Greco-Syriac Reception of the Dionysian Corpus,” Oxford Handbook of Dionysius the Areopagite (2022), 172–204. DOI: 10.1093/oxfordhb/9780198810797.013.12.\n13. István Perczel, “The Earliest Syriac Reception of Dionysius,” Modern Theology 24, no. 4 (2008): 557–571. DOI: 10.1111/j.1468-0025.2008.00485.x.\n14. Andrew Louth, “The Reception of Dionysius up to Maximus the Confessor,” Modern Theology 24, no. 4 (2008): 573–583. DOI: 10.1111/j.1468-0025.2008.00486.x.\n15. Paul Rorem and John C. Lamoreaux, *John of Scythopolis and the Dionysian Corpus: Annotating the Areopagite* (Oxford University Press, 1998), especially ch. 1, pp. 8–22. DOI: 10.1093/acprof:oso/9780198269700.001.0001.\n16. Carlo Maria Mazzucchi, “John of Scythopolis’ marginal commentary on the Corpus Dionysiacum,” *Trends in Classics* 6, no. 1 (2014): 170–175. DOI: 10.1515/tc-2014-0009.
 
 ## 7. Audit note
 
