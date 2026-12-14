@@ -1,3 +1,4 @@
+import { classifyMediaFile, mediaEvidenceChecks, VERIDEX_MEDIA_LIMITS } from "./src/veridex-media.mjs";
 const $ = (selector) => document.querySelector(selector);
 const statuses = new Set(["PASS", "FAIL", "UNMEASURED", "BLOCKED", "INCONCLUSIVE"]);
 const receipts = [];
@@ -194,3 +195,183 @@ fetch("/api/veridex?selftest=1")
   });
 
 render();
+
+
+// Multimodal intake is deliberately local-first. The browser computes fingerprints
+// and extracts only metadata exposed by native browser APIs; semantic analysis stays UNMEASURED.
+const mediaInput = $("#media-files");
+const mediaDrop = $("#media-dropzone");
+const mediaAssets = $("#media-assets");
+const mediaNotice = $("#media-notice");
+let latestMediaReceipt = null;
+
+function formatBytes(bytes) {
+  if (bytes < 1024) return bytes + " B";
+  if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + " KB";
+  return (bytes / (1024 * 1024)).toFixed(1) + " MB";
+}
+function hexDigest(buffer) {
+  return [...new Uint8Array(buffer)].map(value => value.toString(16).padStart(2, "0")).join("");
+}
+async function readBrowserMetadata(file, modality) {
+  if (modality === "image" && typeof createImageBitmap === "function") {
+    try {
+      const bitmap = await createImageBitmap(file);
+      const metadata = { width: bitmap.width, height: bitmap.height };
+      bitmap.close();
+      return metadata;
+    } catch { return {}; }
+  }
+  if ((modality === "audio" || modality === "video") && typeof document.createElement("video").canPlayType === "function") {
+    const url = URL.createObjectURL(file);
+    try {
+      return await new Promise(resolve => {
+        const element = document.createElement(modality === "audio" ? "audio" : "video");
+        const finish = value => { element.removeAttribute("src"); element.load(); URL.revokeObjectURL(url); resolve(value); };
+        const timer = setTimeout(() => finish({}), 8000);
+        element.preload = "metadata";
+        element.onloadedmetadata = () => {
+          clearTimeout(timer);
+          finish({
+            ...(Number.isFinite(element.duration) ? { durationSeconds: element.duration } : {}),
+            ...(element.videoWidth && element.videoHeight ? { width: element.videoWidth, height: element.videoHeight } : {})
+          });
+        };
+        element.onerror = () => { clearTimeout(timer); finish({}); };
+        element.src = url;
+      });
+    } catch { URL.revokeObjectURL(url); return {}; }
+  }
+  if (modality === "document" && /\.(txt|md|csv|tsv|json|xml)$/i.test(file.name) && file.size <= 5 * 1024 * 1024) {
+    try { return { textCharacters: (await file.text()).length }; } catch { return {}; }
+  }
+  return {};
+}
+function renderMediaAssets(assets) {
+  mediaAssets.replaceChildren();
+  for (const asset of assets) {
+    const card = document.createElement("article");
+    card.className = "media-asset";
+    const heading = document.createElement("div");
+    heading.className = "media-asset-head";
+    const name = document.createElement("strong");
+    name.textContent = asset.name;
+    const kind = document.createElement("span");
+    kind.textContent = asset.modality.toUpperCase();
+    heading.append(name, kind);
+    const facts = document.createElement("p");
+    facts.textContent = [formatBytes(asset.size), asset.mime || "MIME unavailable", asset.sha256.slice(0, 16) + "…"].join(" · ");
+    card.append(heading, facts);
+    if (asset.metadata.width && asset.metadata.height) {
+      const dimensions = document.createElement("p");
+      dimensions.textContent = "Dimensions: " + asset.metadata.width + " × " + asset.metadata.height + " px";
+      card.append(dimensions);
+    }
+    if (asset.metadata.durationSeconds !== undefined) {
+      const duration = document.createElement("p");
+      duration.textContent = "Duration: " + asset.metadata.durationSeconds.toFixed(2) + " seconds";
+      card.append(duration);
+    }
+    mediaAssets.append(card);
+  }
+}
+async function processMediaFiles(fileList) {
+  const files = [...fileList];
+  if (!files.length) return;
+  if (files.length > VERIDEX_MEDIA_LIMITS.maxFiles) {
+    mediaNotice.textContent = "Selection rejected: choose no more than " + VERIDEX_MEDIA_LIMITS.maxFiles + " files at a time.";
+    return;
+  }
+  const tooLarge = files.find(file => file.size > VERIDEX_MEDIA_LIMITS.maxFileBytes);
+  if (tooLarge) {
+    mediaNotice.textContent = "Selection rejected: " + tooLarge.name + " exceeds the 100 MB per-file limit.";
+    return;
+  }
+  if (!globalThis.crypto?.subtle) {
+    mediaNotice.textContent = "Secure browser hashing is unavailable. Open Veridex in a secure browser context and try again.";
+    return;
+  }
+  const assets = [];
+  const checks = [];
+  for (let index = 0; index < files.length; index++) {
+    const file = files[index];
+    mediaNotice.textContent = "Inspecting file " + (index + 1) + " of " + files.length + ": " + file.name;
+    try {
+      const classification = classifyMediaFile(file);
+      const [digest, metadata] = await Promise.all([
+        file.arrayBuffer().then(buffer => crypto.subtle.digest("SHA-256", buffer)).then(hexDigest),
+        readBrowserMetadata(file, classification.modality)
+      ]);
+      const asset = {
+        name: file.name, size: file.size, mime: file.type || "", modality: classification.modality,
+        extension: classification.extension, sha256: digest, metadata
+      };
+      assets.push(asset);
+      checks.push(...mediaEvidenceChecks({ name: String(index + 1) + "-" + file.name, classification, sha256: digest, metadata }));
+    } catch (error) {
+      checks.push({
+        id: "intake-" + (index + 1), status: "FAIL",
+        detail: "Browser intake failed for " + file.name + ": " + (error?.message || "unknown error")
+      });
+    }
+  }
+  if (!checks.length) {
+    mediaNotice.textContent = "No file could be inspected.";
+    return;
+  }
+  const precedence = ["FAIL", "BLOCKED", "INCONCLUSIVE", "UNMEASURED"];
+  const status = precedence.find(value => checks.some(check => check.status === value)) || "PASS";
+  const receipt = {
+    schema: "veridex.receipt.v1",
+    subject: "Multimedia intake · " + assets.length + " asset" + (assets.length === 1 ? "" : "s"),
+    observedAt: new Date().toISOString(), status, checks
+  };
+  try {
+    const verified = await apiRequest({ operation: "inspect-receipt", input: receipt });
+    latestMediaReceipt = verified.receipt;
+    receipts.unshift({ ...verified.receipt, aggregateMatch: verified.statusMatches, imported: false });
+    render();
+    renderMediaAssets(assets);
+    mediaNotice.textContent = assets.length + " asset(s) fingerprinted locally. Veridex generated a " + verified.receipt.status + " receipt. Semantic content checks remain UNMEASURED.";
+    if (!$("#download-media-receipt")) {
+      const button = document.createElement("button");
+      button.id = "download-media-receipt";
+      button.className = "upload media-export";
+      button.type = "button";
+      button.textContent = "Export intake receipt";
+      button.addEventListener("click", () => {
+        if (!latestMediaReceipt) return;
+        const blob = new Blob([JSON.stringify(latestMediaReceipt, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = "veridex-media-intake-receipt.json";
+        link.click();
+        URL.revokeObjectURL(url);
+      });
+      mediaNotice.insertAdjacentElement("afterend", button);
+    }
+  } catch (error) {
+    mediaNotice.textContent = "Files were fingerprinted locally, but the Veridex receipt engine could not validate the intake receipt: " + error.message;
+    renderMediaAssets(assets);
+  }
+}
+$("#choose-media").addEventListener("click", () => mediaInput.click());
+mediaInput.addEventListener("change", () => {
+  processMediaFiles(mediaInput.files);
+  mediaInput.value = "";
+});
+mediaDrop.addEventListener("click", event => {
+  if (event.target.closest("button")) return;
+  mediaInput.click();
+});
+mediaDrop.addEventListener("keydown", event => {
+  if (event.key === "Enter" || event.key === " ") { event.preventDefault(); mediaInput.click(); }
+});
+for (const eventName of ["dragenter", "dragover"]) mediaDrop.addEventListener(eventName, event => {
+  event.preventDefault(); mediaDrop.classList.add("is-dragging");
+});
+for (const eventName of ["dragleave", "drop"]) mediaDrop.addEventListener(eventName, event => {
+  event.preventDefault(); mediaDrop.classList.remove("is-dragging");
+});
+mediaDrop.addEventListener("drop", event => processMediaFiles(event.dataTransfer.files));
