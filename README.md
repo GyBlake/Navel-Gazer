@@ -65,4 +65,4 @@ The user-facing interface follows the [Origin / Orbit / Clarity design system](d
 
 ## Verification
 
-The Veridex evidence and state-transition contract is documented in [Veridex Verification Layer](docs/veridex.md). Veridex receipts distinguish PASS, FAIL, UNMEASURED, BLOCKED, and INCONCLUSIVE outcomes.
+The evidence and state-transition contract is documented in [Verification Contract](docs/verification-contract.md). Verification receipts distinguish PASS, FAIL, UNMEASURED, BLOCKED, and INCONCLUSIVE outcomes.
