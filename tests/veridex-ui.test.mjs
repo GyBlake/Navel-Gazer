@@ -2,10 +2,11 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 
-const [html, script, css] = await Promise.all([
+const [html, script, css, mediaModule] = await Promise.all([
   readFile(new URL('../index.html', import.meta.url), 'utf8'),
   readFile(new URL('../veridex.mjs', import.meta.url), 'utf8'),
-  readFile(new URL('../veridex.css', import.meta.url), 'utf8')
+  readFile(new URL('../veridex.css', import.meta.url), 'utf8'),
+  readFile(new URL('../src/veridex-media.mjs', import.meta.url), 'utf8')
 ]);
 
 test('Veridex page provides skip navigation and stable section targets', () => {
@@ -44,6 +45,6 @@ test("multimodal intake exposes all five media classes and local-only file handl
   assert.match(html, /Images · Audio · Video · Documents · 3D assets/);
   assert.match(html, /Files are not uploaded to a server/);
   assert.match(script, /crypto\.subtle\.digest\("SHA-256"/);
-  assert.match(script, /Semantic content analysis is not connected/);
+  assert.match(mediaModule, /Semantic content analysis is not connected/);
   assert.match(script, /operation: "inspect-receipt"/);
 });
