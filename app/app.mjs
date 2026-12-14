@@ -2,9 +2,23 @@ const $=selector=>document.querySelector(selector);
 const state={view:'chat',conversationId:null,conversations:[],records:[],busy:false,settings:{model:'qwen3:8b',endpoint:'http://127.0.0.1:11434',profile:{}},models:[],status:null,toastTimer:null};
 
 async function api(path,options={}) {
-  const response=await fetch(path,{...options,headers:{...(options.body?{'content-type':'application/json'}:{}),...(options.headers??{})}});
-  const payload=await response.json().catch(()=>({error:'The local app returned an invalid response'}));
-  if(!response.ok){const error=new Error(payload.error||'Request failed ('+response.status+')');error.executed=payload.executed===true;throw error;}
+  let response;
+  try {
+    response=await fetch(path,{...options,headers:{...(options.body?{'content-type':'application/json'}:{}),...(options.headers??{})}});
+  } catch {
+    throw new Error('Your workspace could not be reached. Check that the app is open, then try again.');
+  }
+  const payload=await response.json().catch(()=>({}));
+  if(!response.ok) {
+    const message=response.status===400
+      ? 'Please review the information and try again.'
+      : response.status===404
+        ? 'That item may no longer be available. Refresh and try again.'
+        : 'That request could not be completed. Please try again in a moment.';
+    const error=new Error(message);
+    error.executed=payload.executed===true;
+    throw error;
+  }
   return payload;
 }
 function toast(message) {
