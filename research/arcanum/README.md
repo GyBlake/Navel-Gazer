@@ -19,6 +19,7 @@
 | [04 Alchemy](04-alchemy.md) | Graeco-Egyptian, Greek, Arabic, Latin, early modern alchemy | Initial source dossier |
 | [05 Renaissance occult philosophy](05-renaissance-occult-philosophy.md) | Agrippa, Ficino, Dee, learned magic and synthesis | Initial source dossier |
 | [06 Christian mystical traditions](06-christian-mystical-traditions.md) | Pseudo-Dionysius, Meister Eckhart, Hildegard of Bingen | Focused dossier; Dionysian Syriac transmission deepened |
+| [07 Chaldean Oracles](07-chaldean-oracles.md) | Greek oracular fragments, late-antique Platonist transmission, Byzantine reception | Focused dossier; concordance and manuscript audit open |
 
 ## Evidence vocabulary
 
@@ -41,7 +42,7 @@
 
 1. Expand each dossier with chapter-level primary-text extracts and edition-specific citations.
 2. Add manuscript witnesses, textual variants, and translation comparisons. The Dionysian record now identifies Sinai Syr. 52 as the early Syriac witness while leaving codex-level collation open.
-3. Add source dossiers for Neoplatonism, the Chaldean Oracles, ritual magic, astrology, grimoires, Sufism, and other traditions in their own contexts. Christian mysticism now has a first focused dossier; expand it through manuscript and primary-text collation.
+3. Add source dossiers for Neoplatonism, ritual magic, astrology, grimoires, Sufism, and other traditions in their own contexts. Christian mysticism and the Chaldean Oracles now have focused dossiers; expand them through manuscript and primary-text collation.
 4. Build a concept index only after the source-level records exist.
 5. Build a chronology and transmission graph with evidence attached to every edge.
 6. Compare historical materials with the Nexus mandala ontology only in a separate correspondence layer.
