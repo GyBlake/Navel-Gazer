@@ -21,6 +21,8 @@
 | [06 Christian mystical traditions](06-christian-mystical-traditions.md) | Pseudo-Dionysius, Meister Eckhart, Hildegard of Bingen | Focused dossier; Dionysian Syriac transmission deepened |
 | [07 Chaldean Oracles](07-chaldean-oracles.md) | Greek oracular fragments, late-antique Platonist transmission, Byzantine reception | Focused dossier; concordance and manuscript audit open |
 
+| [08 Plotinus and the Enneads](08-plotinus-enneads.md) | Plotinus' Greek treatises; Porphyry's editorial formation and later textual transmission | Focused dossier; manuscript and chronology audit open |
+
 ## Evidence vocabulary
 
 - `ATTESTED`: supported by primary evidence or reliable scholarship.
