@@ -22,6 +22,7 @@
 | [07 Chaldean Oracles](07-chaldean-oracles.md) | Greek oracular fragments, late-antique Platonist transmission, Byzantine reception | Focused dossier; concordance and manuscript audit open |
 
 | [08 Plotinus and the Enneads](08-plotinus-enneads.md) | Plotinus' Greek treatises; Porphyry's editorial formation and later textual transmission | Focused dossier; manuscript and chronology audit open |
+| [09 Iamblichus and De mysteriis](09-iamblichus-de-mysteriis.md) | Iamblichus' reply to Porphyry; theurgy, divination, ritual theology, Greek manuscript transmission | Focused dossier; manuscript census and passage collation open |
 
 ## Evidence vocabulary
 
@@ -39,6 +40,12 @@
 - **Formal analogy:** structural resemblance without a transmission claim.
 - **Later synthesis:** deliberate combination by a later author or movement.
 - **Speculative correspondence:** proposed relationship without adequate evidence.
+
+## Linked research infrastructure
+
+- **Chronology hooks:** dated source and transmission events are recorded within each dossier; a normalized cross-dossier chronology remains UNMEASURED.
+- **Controlled vocabulary:** the evidence and relationship vocabularies below govern all dossiers; source-language terms remain local to their traditions.
+- **Transmission graph:** explicit edges are recorded in dossier relationship registers. A corpus-wide graph with evidence citations on every edge remains UNMEASURED.
 
 ## Next compilation passes
 
