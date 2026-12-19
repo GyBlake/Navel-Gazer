@@ -45,7 +45,7 @@
 
 - **Chronology hooks:** dated source and transmission events are recorded within each dossier; a normalized cross-dossier chronology remains UNMEASURED.
 - **Controlled vocabulary:** the evidence and relationship vocabularies below govern all dossiers; source-language terms remain local to their traditions.
-- **Transmission graph:** explicit edges are recorded in dossier relationship registers. A corpus-wide graph with evidence citations on every edge remains UNMEASURED. The Iamblichus dossier now records *De mysteriis* I.2 as an explicit mention of Chaldaean sages, while the identification with the Chaldaean Oracles is separately labeled INTERPRETIVE (Clarke–Dillon–Hershbell 2003, note 9).
+- **Transmission graph:** explicit edges are recorded in dossier relationship registers. A corpus-wide graph with evidence citations on every edge remains UNMEASURED. The Iamblichus dossier records the explicit phrase “sages of the Chaldaeans” at *De mysteriis* I.1, p. 7; I.2, p. 8 refers to the ancestral doctrines of the Assyrians, which the editors explain as Chaldaean in note 12. The identification of I.1's sages specifically with the Chaldaean Oracles is separately labeled INTERPRETIVE (Clarke–Dillon–Hershbell 2003, note 9).
 
 ## Next compilation passes
 
