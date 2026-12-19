@@ -105,38 +105,44 @@ Theurgy (θεουργία); synthemata (συνθήματα); symbola (σύμβο
 Use these as source-language terms with contextual definitions, not universal equivalents across cultures.
 
 
-## 10. Chaldean reference in the opening argument: a bounded concordance
+## 10. Chaldaean references in Book I: corrected locus concordance
 
-A passage-level connection can now be registered without overstating the evidence.
+A fresh collation against the Greek text and notes in Clarke, Dillon, and Hershbell (2003) corrects the earlier locus assignment in this dossier. The explicit phrase “the sages of the Chaldaeans” occurs in **I.1**, not I.2. Book I.2 then speaks of “the ancestral doctrines of the Assyrians”; the editors' note 12 explains that “Assyrians” and “Chaldaeans” are synonymous in this work. These are related but textually distinct pieces of evidence.
 
-### Primary locus
+### Primary loci and edition locators
 
-In *De mysteriis* I.2, Iamblichus says that some questions require answers “on the basis of the traditions of the sages of Chaldaea” (Greek wording in the des Places / Clarke–Dillon–Hershbell text; cite *De mysteriis* I.2, with the page/line locator of the edition consulted). The sentence occurs in a methodological account of how different questions draw on different bodies of knowledge: Chaldaean sages, Egyptian prophets, philosophical speculation, and common opinions.
+1. **I.1, print p. 7:** In the Greek paragraph classifying the sources from which Porphyry's questions derive, Iamblichus writes: “Τὰ μὲν γὰρ ἀφ’ ὧν οἱ Χαλδαίων σοφοὶ παραδεδώκασι…” (“Some [questions] he brings forward from what the sages of the Chaldaeans have handed down…”). See Clarke–Dillon–Hershbell 2003, *De mysteriis* I.1, p. 7; the Greek is also reproduced in the edition's text at the corresponding locus.
+2. **I.2, print p. 8:** Iamblichus says he will transmit the ancestral doctrines of the Assyrians and disclose his own views. See *De mysteriis* I.2, p. 8.
+3. **I.2, note 12:** Clarke–Dillon–Hershbell explain that “Assyrians” here means the Chaldaeans, citing Cremer (1969, 8 n. 8, 9–10), Herodotus 1.181–185, and the use of “Chaldaean” for astrologer in Aristotle, fragment 35. This is an editorial-historical gloss, not an additional phrase in Iamblichus' Greek sentence.
 
-- **Primary evidence — ATTESTED:** Iamblichus explicitly names Chaldaean sages as one authority stream within his response. This is evidence for his stated source framework.
-- **Editorial identification — INTERPRETIVE:** Clarke, Dillon, and Hershbell's note 9 to I.2 identifies “the sages of Chaldaea” with the Chaldaean Oracles. That is a specialist editorial identification, not wording supplied by Iamblichus in the sentence itself.
-- **Limit — UNMEASURED:** I.2 alone does not identify a particular Oracle verse, quote a recoverable fragment, or prove that every later theurgical proposition in *De mysteriis* derives from that corpus.
-- **Historical relationship:** Iamblichus' invocation of Chaldaean authority is direct evidence of an acknowledged Chaldaean wisdom tradition in his argumentative environment. The narrower claim that the phrase denotes the extant fragmentary collection conventionally called the Chaldaean Oracles is an INTERPRETIVE identification supported by the modern edition's note.
+### Evidence register
+
+- **ATTESTED:** Iamblichus explicitly names “the sages of the Chaldaeans” in I.1.
+- **ATTESTED:** I.2 refers to “the ancestral doctrines of the Assyrians.”
+- **INTERPRETIVE:** The editors' note 12 explains the I.2 “Assyrian” label as Chaldaean in this work's terminology.
+- **INTERPRETIVE:** Clarke–Dillon–Hershbell note 9 identifies the I.1 reference to Chaldaean sages with the Chaldaean Oracles. That identification is a specialist editorial interpretation, not an explicit title supplied by Iamblichus at the locus.
+- **UNMEASURED:** Neither I.1 nor I.2 quotes an identifiable verse of the surviving Chaldaean Oracle fragments. No specific fragment can be assigned from these lines alone.
+- **UNMEASURED:** The full range of Chaldaean materials meant by Iamblichus, and whether the reference denotes precisely the collection reconstructed by modern editors, requires further comparison with the ancient testimonia.
 
 ### Concordance entry
 
-| Iamblichean locus | Evidence | Chaldaean comparison | Relationship classification |
+| Iamblichean locus | Primary wording / evidence | Editorial or scholarly interpretation | Relationship classification |
 |---|---|---|---|
-| *De mysteriis* I.2; Clarke–Dillon–Hershbell 2003, note 9 | Iamblichus names “traditions of the sages of Chaldaea”; editors identify the reference with the Chaldaean Oracles | Compare the source-history dossier's discussion of Proclus and Damascius as principal transmitters of Oracle fragments. No individual fragment is quoted at this locus. | SHARED HISTORICAL ENVIRONMENT; editorial identification INTERPRETIVE |
-| *De mysteriis* II and the account of divine symbols / tokens | A possible thematic comparison with Chaldaean fragment 108 is made in modern theurgy scholarship | The proposed relation is mediated by specialist interpretation; do not mark it as a verbatim Iamblichean quotation without Greek collation and exact citation. | INTERPRETIVE; direct borrowing UNMEASURED |
-| *De mysteriis* III–IV and the distinction between divine action and human compulsion | Compare specialist discussions of theurgy and the Chaldaean tradition | Similar theological positions do not by themselves establish a line-by-line textual dependency. | FORMAL ANALOGY / SHARED HISTORICAL ENVIRONMENT unless a specific citation is established |
+| *De mysteriis* I.1, p. 7 | “οἱ Χαλδαίων σοφοὶ” (“the sages of the Chaldaeans”) | Clarke–Dillon–Hershbell note 9 identifies the sages with the Chaldaean Oracles | Explicit Chaldaean reference ATTESTED; identification with the extant Oracle collection INTERPRETIVE |
+| *De mysteriis* I.2, p. 8 | “τὰ … Ἀσσυρίων πάτρια δόγματα” (“the ancestral doctrines of the Assyrians”) | Note 12 treats “Assyrians” as synonymous with Chaldaeans in this work | Primary wording ATTESTED; historical terminology explained by editors |
+| *De mysteriis* II and proposed comparison with Chaldaean fragment 108 | Thematic comparison only; no fragment quotation established here | Requires checking the exact argument and modern scholarship against Greek text | FORMAL ANALOGY / INTERPRETIVE; direct borrowing UNMEASURED |
+| *De mysteriis* III–IV and Chaldaean theurgical material | Compare doctrines only after identifying exact textual loci | Similar theological positions do not establish line-by-line dependence | SHARED HISTORICAL ENVIRONMENT or FORMAL ANALOGY unless direct evidence is produced |
 
 ### Source controls
 
-1. **Primary text:** Iamblichus, *De mysteriis* I.2. Use Édouard des Places, ed., *Jamblique: Les mystères* (1966), and Clarke, Dillon, and Hershbell, *Iamblichus: On the Mysteries* (2003). The latter's note 9 is the explicit modern identification discussed above.
-2. **Oracle corpus:** Édouard des Places, ed., *Oracles chaldaïques* (Paris: Les Belles Lettres, 1971; later printings), fragment numbering; Ruth Majercik, *The Chaldean Oracles: Text, Translation, and Commentary* (Leiden: Brill, 1989), using the same fragment numeration.
-3. **Specialist context:** *Proclus and the Chaldean Oracles: A Study on Proclean Exegesis* (Routledge, 2020), introduction, especially its account of the fragmentary state of the Oracles and the predominance of Proclus and Damascius as transmitters. This source is used for transmission context, not as direct evidence for Iamblichus' wording.
-4. **Further locator:** the SHWEP bibliography for Chaldaean Oracles and theurgy lists Iamblichus, *De mysteriis* I.12, I.14, II.6, III.1, III.10, III.18, and IV.2 for theurgy versus goēteia. Treat this as a research concordance to check against the critical Greek text, not as a substitute for that text.
+1. **Primary edition and translation:** Édouard des Places, ed. and trans., *Jamblique: Les mystères* (Paris: Les Belles Lettres, 1966); Emma C. Clarke, John M. Dillon, and Jackson P. Hershbell, *Iamblichus: On the Mysteries* (Atlanta: Society of Biblical Literature, 2003), I.1–2, pp. 7–9 and notes 9, 12.
+2. **Accessible Greek and apparatus:** SBL's 2003 edition reproduces the Greek text and critical apparatus. The Perseus/CTS transcription is based on Parthey 1857 and is an older access text, not the controlling modern edition.
+3. **Oracle corpus:** Édouard des Places, ed., *Oracles chaldaïques* (Paris: Les Belles Lettres, 1971); Ruth Majercik, ed. and trans., *The Chaldean Oracles: Text, Translation, and Commentary* (Leiden: Brill, 1989). Fragment numbers must always identify the edition.
+4. **Transmission context:** Proclus and Damascius are major transmitters of the surviving Oracle fragments. Their quotations and interpretations must be kept distinct from Iamblichus' own wording.
 
 ### Open checks
 
-- **UNMEASURED:** collate the Greek at *De mysteriis* I.2 against des Places and the SBL text, recording page and line numbers.
-- **UNMEASURED:** test the editors' identification of “sages of Chaldaea” against Proclus' terminology and the Oracle testimonia; do not assume a one-to-one referent.
-- **UNMEASURED:** inspect the proposed fragment 108 comparison in the cited modern theurgy scholarship and determine whether the connection is explicit in Iamblichus or reconstructed from parallel doctrines.
-- **UNMEASURED:** create a fragment-by-fragment concordance only where an ancient transmitter preserves a quotation or an identifiable paraphrase; mark uncertain verbal parallels separately.
-
+- **UNMEASURED:** collate I.1's Chaldaean phrase against des Places' Greek text and record its exact apparatus variants.
+- **UNMEASURED:** test the editors' note 9 identification against Proclus, Damascius, and the fragment collections, without assuming that every Chaldaean reference means the extant Oracles.
+- **UNMEASURED:** examine the proposed fragment 108 comparison in its named modern scholarship and determine whether any direct Iamblichean quotation exists.
+- **UNMEASURED:** build a fragment-by-fragment concordance only where an ancient transmitter preserves a quotation or securely identifiable paraphrase.
