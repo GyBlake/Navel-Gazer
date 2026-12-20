@@ -23,6 +23,7 @@
 
 | [08 Plotinus and the Enneads](08-plotinus-enneads.md) | Plotinus' Greek treatises; Porphyry's editorial formation and later textual transmission | Focused dossier; manuscript and chronology audit open |
 | [09 Iamblichus and De mysteriis](09-iamblichus-de-mysteriis.md) | Iamblichus' reply to Porphyry; theurgy, divination, ritual theology, Greek manuscript transmission | Focused dossier; bounded Chaldaean reference concordance added; manuscript census and Greek collation open |
+| [10 Porphyry: Life of Plotinus and arrangement of his books](10-porphyry-vita-plotini.md) | Porphyry's philosophical biography, catalogue, and posthumous editorial formation of the Enneads | Focused dossier; Greek text, chronology, manuscript and episode-level audit open |
 
 ## Evidence vocabulary
 
