@@ -84,7 +84,7 @@ The codex's material and editorial history further complicates the idea of a “
 ### Primary texts and editions
 - Preisendanz, Karl, ed. *Papyri Graecae Magicae: Die griechischen Zauberpapyri*. 2 vols. Leipzig/Berlin, 1928–1931; revised edition, 1972–1974.
 - Betz, Hans Dieter, ed. *The Greek Magical Papyri in Translation, Including the Demotic Spells*. 2nd ed. Chicago: University of Chicago Press, 1992. https://doi.org/10.7208/chicago/9780226826950
-- Faraone, Christopher A., and Sofía Torallas-Tovar, eds. *Greek and Egyptian Magical Formularies: Text and Translation*. Vol. 1. California Classical Studies 9. Berkeley, 2022. https://escholarship.org/uc/item/9v84p4j6
+- Faraone, Christopher A., and Sofía Torallas-Tovar, eds. *Greek and Egyptian Magical Formularies: Text and Translation*. Vol. 1. California Classical Studies 9. Berkeley, 2022. https://escholarship.org/uc/item/9650x69r
 - Faraone, Christopher A., and Sofía Torallas-Tovar, eds. *New Approaches to the Great Paris Magical Codex: From PGM IV to GEMF 57*. De Gruyter, 2026. https://doi.org/10.1515/9783111237169
 
 ### Specialist scholarship and catalogs
