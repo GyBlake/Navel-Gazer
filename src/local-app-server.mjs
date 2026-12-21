@@ -39,7 +39,11 @@ const STATIC_FILES = new Map([
   ['/app.mjs','app.mjs'],
   ['/life.html','life.html'],
   ['/life.css','life.css'],
-  ['/life.mjs','life.mjs']
+  ['/life.mjs','life.mjs'],
+  ['/world.html','world.html'],
+  ['/world.css','world.css'],
+  ['/world.mjs','world.mjs'],
+  ['/world-runtime.mjs','world-runtime.mjs']
 ]);
 
 function sendJson(response, status, value) {
