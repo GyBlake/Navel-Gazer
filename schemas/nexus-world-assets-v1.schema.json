@@ -183,6 +183,20 @@
           "minimum": 0
         }
       }
+    },
+    "scene": {
+      "type": "object",
+      "properties": {
+        "assembly": {
+          "type": "string"
+        },
+        "visualCanon": {
+          "type": "string"
+        },
+        "fallbackModule": {
+          "type": "string"
+        }
+      }
     }
   },
   "$defs": {
