@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {REGIONS,createWorldState,shortestSemanticPath,appraiseContribution,submitContribution,verifyContribution,addDiscovery} from '../app/world-runtime.mjs';
+import {REGIONS,MARKET_OFFERS,createWorldState,shortestSemanticPath,appraiseContribution,submitContribution,verifyContribution,addDiscovery,purchaseMarketAsset} from '../app/world-runtime.mjs';
 
 test('world genome exposes connected semantic regions',()=>{
  assert.equal(REGIONS.length,9);
@@ -26,4 +26,12 @@ test('discoveries are persistent, unique and increase knowledge',()=>{
  const state=createWorldState(),fragment={id:'f1',name:'Origin Fragment',regionId:'gate',description:'A first trace.'};
  assert.equal(addDiscovery(state,fragment),true);assert.equal(addDiscovery(state,fragment),false);
  assert.equal(state.player.knowledge,10);assert.deepEqual(state.player.inventory,['f1']);
+});
+
+test('market purchases exchange tokens for persistent owned assets',()=>{
+ const state=createWorldState({now:'2026-12-20T00:00:00.000Z'}),offer=MARKET_OFFERS[0];
+ const result=purchaseMarketAsset(state,offer.id,'2026-12-20T00:01:00.000Z');
+ assert.equal(result.ok,true);assert.equal(state.player.tokens,25-offer.cost);assert.ok(state.player.inventory.includes(offer.id));
+ assert.equal(purchaseMarketAsset(state,offer.id).reason,'already-owned');
+ assert.throws(()=>purchaseMarketAsset(state,'missing'),/Market asset not found/);
 });
