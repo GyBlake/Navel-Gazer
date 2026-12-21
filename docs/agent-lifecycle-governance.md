@@ -27,7 +27,7 @@ A permission grant is exact-match on:
 - `resource`
 - `action`
 
-A grant may expire and may be revoked. Authorization is denied unless the agent is ACTIVE and a matching, unexpired, unrevoked grant exists. Wildcards and implicit inheritance are intentionally absent in this first version.
+A grant may expire and may be revoked. Authorization is denied unless the agent is ACTIVE and a matching, unexpired, unrevoked grant exists. Leaving ACTIVE automatically revokes all currently active grants, so suspension, dormancy, or review cannot silently restore stale authority after reactivation. Wildcards and implicit inheritance are intentionally absent in this first version.
 
 The permission request workflow is:
 
