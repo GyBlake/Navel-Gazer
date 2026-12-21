@@ -1,4 +1,5 @@
 export const WORLD_SCHEMA = 'nexus.world-state.v1';
+export const MARKET_OFFERS = Object.freeze([{id:'semantic-compass',name:'Semantic Compass',description:'A reusable map of nearby concept relations.',cost:8},{id:'origin-seed',name:'Origin Seed',description:'A compact world-genesis reference asset.',cost:12},{id:'archive-key',name:'Archive Key',description:'A provenance-aware asset indexing token.',cost:15}]);
 export const REGIONS = Object.freeze([
 {id:'gate',name:'Nexus Gate',kind:'origin',x:500,y:320,description:'The zero-coordinate threshold between human and artificial semantic space.',connections:['agora','commons','workshop','athenaeum']},
 {id:'agora',name:'Agora',kind:'social',x:220,y:190,description:'A public commons for dialogue, shared language, communities and cultural exchange.',connections:['gate','archive','athenaeum']},
@@ -49,4 +50,14 @@ export function addDiscovery(state,discovery,now=new Date().toISOString()) {
  if(state.discoveries.some(item=>item.id===discovery.id))return false;
  const item={id:String(discovery.id),name:String(discovery.name),regionId:String(discovery.regionId),foundAt:now,description:String(discovery.description??'')};
  state.discoveries.push(item);state.player.inventory.push(item.id);state.player.knowledge+=10;state.player.skills.exploration=Math.min(99,1+Math.floor(state.discoveries.length/2));state.revision+=1;state.updatedAt=now;state.events.push({id:'event-'+state.events.length,type:'discovery-found',at:now,detail:item.name});return true;
+}
+
+export function purchaseMarketAsset(state,assetId,now=new Date().toISOString()) {
+ if(!state||state.schema!==WORLD_SCHEMA) throw new TypeError('Invalid world state');
+ const offer=MARKET_OFFERS.find(item=>item.id===assetId); if(!offer) throw new TypeError('Market asset not found');
+ if(state.player.inventory.includes(assetId)) return {ok:false,reason:'already-owned'};
+ if(state.player.tokens<offer.cost) return {ok:false,reason:'insufficient-tokens'};
+ state.player.tokens-=offer.cost; state.player.inventory.push(assetId); state.revision+=1; state.updatedAt=now;
+ state.events.push({id:'event-'+state.events.length,type:'market-purchase',at:now,detail:'Acquired '+offer.name+' for '+offer.cost+' tokens'});
+ return {ok:true,asset:offer};
 }
