@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/GyBlake/Navel-Gazer/blob/main/specs/world-genome.v1.schema.json",
+  "title": "Nexus World Genome",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "genomeId", "revision", "semanticLanguageVersion", "identity", "modules", "initialConditions", "scalePolicy", "observation", "provenance", "verification"],
+  "properties": {
+    "schema": {"const": "nexus.world-genome.v1"},
+    "genomeId": {"type": "string", "minLength": 1},
+    "revision": {"type": "integer", "minimum": 1},
+    "semanticLanguageVersion": {"const": "nexus.semantic-space-envelope.v1"},
+    "identity": {"type": "object", "required": ["name", "worldClass"], "properties": {
+      "name": {"type": "string"}, "worldClass": {"type": "string"},
+      "description": {"type": "string"}, "parentGenome": {"type": "string"}
+    }},
+    "modules": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/module"}},
+    "initialConditions": {"type": "array", "items": {"$ref": "#/$defs/parameter"}},
+    "scalePolicy": {"type": "array", "items": {"$ref": "#/$defs/scale"}},
+    "materialization": {"type": "array", "items": {"type": "object", "required": ["id", "process"], "properties": {
+      "id": {"type": "string"}, "process": {"type": "string"},
+      "inputs": {"type": "array", "items": {"type": "string"}},
+      "outputs": {"type": "array", "items": {"type": "string"}},
+      "trigger": {"type": "string"}, "evidenceClass": {"$ref": "#/$defs/evidenceClass"}
+    }}},
+    "observation": {"type": "object", "required": ["projectionPolicy"], "properties": {
+      "projectionPolicy": {"type": "string"},
+      "playerKnowledgeSeparated": {"type": "boolean", "const": true},
+      "characterKnowledgeSeparated": {"type": "boolean", "const": true},
+      "hiddenStateAuthoritative": {"type": "boolean", "const": true}
+    }},
+    "randomness": {"type": "object", "properties": {
+      "seed": {"type": ["string", "integer"]}, "algorithm": {"type": "string"},
+      "deterministicReplay": {"type": "boolean"}
+    }},
+    "provenance": {"$ref": "#/$defs/provenance"},
+    "verification": {"$ref": "#/$defs/verification"},
+    "extensions": {"type": "object"}
+  },
+  "$defs": {
+    "evidenceClass": {"enum": ["established-result", "validated-model", "engineering-assumption", "hypothesis", "symbolic-mapping", "fictional-rule", "unclassified"]},
+    "status": {"enum": ["PASS", "FAIL", "UNMEASURED", "BLOCKED", "INCONCLUSIVE"]},
+    "parameter": {"type": "object", "required": ["id", "value", "evidenceClass"], "properties": {
+      "id": {"type": "string"}, "value": {}, "unit": {"type": "string"},
+      "validRange": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2},
+      "evidenceClass": {"$ref": "#/$defs/evidenceClass"},
+      "sourceRefs": {"type": "array", "items": {"type": "string"}}
+    }},
+    "module": {"type": "object", "additionalProperties": false,
+      "required": ["id", "domain", "modelClass", "variables", "rules", "evidenceClass"],
+      "properties": {
+        "id": {"type": "string"},
+        "domain": {"enum": ["geometry", "physics", "kymatics", "neural-cognition", "morphogenesis", "biology", "ecology", "agents", "time-causality", "probability", "narrative", "other"]},
+        "modelClass": {"type": "string"}, "description": {"type": "string"},
+        "dependsOn": {"type": "array", "items": {"type": "string"}},
+        "variables": {"type": "array", "items": {"$ref": "#/$defs/parameter"}},
+        "rules": {"type": "array", "items": {"type": "object", "required": ["id", "kind", "expression", "assumptions"], "properties": {
+          "id": {"type": "string"}, "kind": {"enum": ["equation", "transition", "constraint", "stochastic", "mapping", "heuristic"]},
+          "expression": {"type": "object"}, "variables": {"type": "array", "items": {"type": "string"}},
+          "units": {"type": "object"}, "assumptions": {"type": "array", "items": {"type": "string"}},
+          "solver": {"type": "string"}, "validity": {"type": "string"},
+          "evidenceClass": {"$ref": "#/$defs/evidenceClass"}
+        }}},
+        "boundaryConditions": {"type": "array", "items": {"type": "object", "required": ["id", "description"], "properties": {
+          "id": {"type": "string"}, "description": {"type": "string"}, "value": {}, "unit": {"type": "string"}
+        }}},
+        "couplings": {"type": "array", "items": {"type": "object", "required": ["from", "to", "mechanism"], "properties": {
+          "from": {"type": "string"}, "to": {"type": "string"}, "mechanism": {"type": "string"},
+          "variables": {"type": "array", "items": {"type": "string"}}
+        }}},
+        "invariants": {"type": "array", "items": {"type": "object", "required": ["id", "statement"], "properties": {
+          "id": {"type": "string"}, "statement": {"type": "string"}, "testRef": {"type": "string"}
+        }}},
+        "fidelityTarget": {"type": "string"}, "errorTolerance": {"type": "number", "minimum": 0},
+        "computeBudget": {"type": "object", "properties": {
+          "memoryBytes": {"type": "integer", "minimum": 0}, "timeMs": {"type": "number", "minimum": 0}
+        }},
+        "evidenceClass": {"$ref": "#/$defs/evidenceClass"}
+      }
+    },
+    "scale": {"type": "object", "additionalProperties": false,
+      "required": ["id", "domain", "resolution", "refinementTrigger", "approximationPolicy"],
+      "properties": {
+        "id": {"type": "string"}, "domain": {"type": "string"}, "resolution": {"type": "string"},
+        "refinementTrigger": {"type": "string"}, "approximationPolicy": {"type": "string"},
+        "coupledScales": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "provenance": {"type": "object", "additionalProperties": false,
+      "required": ["origin", "createdAt"], "properties": {
+        "origin": {"type": "string"}, "createdAt": {"type": "string", "format": "date-time"},
+        "sourceRefs": {"type": "array", "items": {"type": "string"}},
+        "transformHistory": {"type": "array", "items": {"type": "object"}}
+      }
+    },
+    "verification": {"type": "object", "additionalProperties": false, "required": ["status"], "properties": {
+      "status": {"$ref": "#/$defs/status"},
+      "checks": {"type": "array", "items": {"type": "object", "required": ["id", "status"], "properties": {
+        "id": {"type": "string"}, "status": {"$ref": "#/$defs/status"}, "detail": {"type": "string"}
+      }}}
+    }}
+  }
+}

@@ -20,9 +20,11 @@ The adapter rejects duplicate record IDs, non-finite numbers, undefined values, 
 
 A seed is data, not executable authority. The adapter does not run scripts, resolve external references, launch agents, authorize tools, or grant a CinemaSwarm runtime permission to act. Any downstream importer must validate its own schema, preserve provenance, and route consequential operations through its own authorization controls.
 
-## Integration status
+## World Genome and SSL relationship
 
-This is a local interchange contract and serializer, not a live CinemaSwarm API connection. The CinemaSwarm importer must map this versioned envelope to its canonical world/character/scene schema and confirm a successful import before the integration is described as end-to-end. Keep cinematic canon and game-specific rules in the downstream project, not in the Nexus kernel.
+The existing v1 envelope remains backward-compatible as the transport container. The mathematical World Genome can be carried as a typed object inside `world` or as a separately referenced, content-addressed artifact. Preserve genome ID/revision, schema version, provenance, evidence classes, and verification report. Generator-to-generator transformations use Semantic Space Language records rather than prose-only paraphrases. A successful serialization is not proof of successful CinemaSwarm import or execution.
+
+See [World Genome](world-genome.md), [Semantic Space Language](semantic-space-language.md), and [specs/world-genome.v1.schema.json](../specs/world-genome.v1.schema.json).
 
 ## Validation
 

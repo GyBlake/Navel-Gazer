@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/GyBlake/Navel-Gazer/blob/main/specs/semantic-space-envelope.v1.schema.json",
+  "title": "Nexus Semantic Space Language Envelope",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "messageId", "revision", "source", "destination", "intent", "concepts", "relations", "constraints", "provenance", "verification"],
+  "properties": {
+    "schema": {"const": "nexus.semantic-space-envelope.v1"},
+    "messageId": {"type": "string", "minLength": 1},
+    "correlationId": {"type": "string", "minLength": 1},
+    "revision": {"type": "integer", "minimum": 1},
+    "source": {"$ref": "#/$defs/endpoint"},
+    "destination": {"$ref": "#/$defs/endpoint"},
+    "intent": {"type": "string", "minLength": 1},
+    "operation": {"enum": ["declare", "request", "transform", "result", "acknowledge", "reject", "reconcile"]},
+    "concepts": {"type": "array", "items": {"$ref": "#/$defs/concept"}},
+    "relations": {"type": "array", "items": {"$ref": "#/$defs/relation"}},
+    "constraints": {"type": "array", "items": {"$ref": "#/$defs/constraint"}},
+    "dependencies": {"type": "array", "items": {"type": "string"}},
+    "provenance": {"$ref": "#/$defs/provenance"},
+    "verification": {"$ref": "#/$defs/verification"},
+    "lossReport": {"type": "array", "items": {"type": "string"}},
+    "extensions": {"type": "object"}
+  },
+  "$defs": {
+    "endpoint": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "domain"],
+      "properties": {"id": {"type": "string"}, "domain": {"type": "string"}, "version": {"type": "string"}}
+    },
+    "concept": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "type", "domain", "evidenceClass"],
+      "properties": {
+        "id": {"type": "string"}, "type": {"type": "string"}, "domain": {"type": "string"},
+        "label": {"type": "string"}, "value": {}, "unit": {"type": "string"},
+        "coordinateFrame": {"type": "string"}, "assumptions": {"type": "array", "items": {"type": "string"}},
+        "sourceRefs": {"type": "array", "items": {"type": "string"}},
+        "evidenceClass": {"$ref": "#/$defs/evidenceClass"}, "required": {"type": "boolean"}
+      }
+    },
+    "relation": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "from", "to", "type"],
+      "properties": {
+        "id": {"type": "string"}, "from": {"type": "string"}, "to": {"type": "string"},
+        "type": {"type": "string"}, "direction": {"enum": ["directed", "undirected"]},
+        "weight": {"type": "number"}, "unit": {"type": "string"}, "metadata": {"type": "object"}
+      }
+    },
+    "constraint": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "kind", "statement"],
+      "properties": {
+        "id": {"type": "string"},
+        "kind": {"enum": ["invariant", "boundary", "range", "dependency", "conservation", "policy", "other"]},
+        "statement": {"type": "string"}, "expression": {"type": "object"},
+        "severity": {"enum": ["required", "preferred", "informational"]}
+      }
+    },
+    "evidenceClass": {
+      "enum": ["established-result", "validated-model", "engineering-assumption", "hypothesis", "symbolic-mapping", "fictional-rule", "unclassified"]
+    },
+    "provenance": {
+      "type": "object", "additionalProperties": false,
+      "required": ["createdAt", "origin"],
+      "properties": {
+        "createdAt": {"type": "string", "format": "date-time"}, "origin": {"type": "string"},
+        "transforms": {"type": "array", "items": {"type": "object", "required": ["operation"], "properties": {
+          "operation": {"type": "string"}, "agent": {"type": "string"},
+          "timestamp": {"type": "string", "format": "date-time"},
+          "sourceRevision": {"type": "integer"}, "targetRevision": {"type": "integer"}
+        }}}
+      }
+    },
+    "verification": {
+      "type": "object", "additionalProperties": false, "required": ["status"],
+      "properties": {
+        "status": {"$ref": "#/$defs/status"},
+        "checks": {"type": "array", "items": {"type": "object", "required": ["id", "status"], "properties": {
+          "id": {"type": "string"}, "status": {"$ref": "#/$defs/status"}, "detail": {"type": "string"}
+        }}}
+      }
+    },
+    "status": {"enum": ["PASS", "FAIL", "UNMEASURED", "BLOCKED", "INCONCLUSIVE"]}
+  }
+}
