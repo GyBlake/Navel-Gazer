@@ -18,26 +18,24 @@
       <div class="side-label">YOUR CONVERSATIONS</div>
       <nav id="conversation-list" class="conversation-list" aria-label="Conversations"><p class="muted small">Loading conversations…</p></nav>
       <div class="sidebar-bottom">
-        <div class="connection-line"><span id="connection-dot" class="dot"></span><span id="connection-label">Checking local model…</span></div>
-        <button class="nav-item" data-view="memory"><span>◉</span> Memory controls</button>
-        <button class="nav-item" data-view="settings"><span>⚙</span> Model & settings</button>
-        <button class="nav-item" data-view="mcp"><span>⇄</span> Tools & MCP</button>
-        <a class="nav-item" href="/life.html"><span>✦</span> Life quests</a>
-        <button class="nav-item" data-view="diagnostics"><span>⌁</span> Diagnostics</button>
-        <p class="privacy-note">LOCAL FIRST <span>·</span> NO ANALYTICS</p>
+        <div class="connection-line" hidden><span id="connection-dot" class="dot"></span><span id="connection-label">Checking workspace…</span></div>
+        <button class="nav-item" data-view="memory"><span>◉</span> Memory</button>
+        <button class="nav-item" data-view="settings"><span>✧</span> Preferences</button>
+        <a class="nav-item" href="/life.html"><span>✦</span> Life Navigation</a>
+        <p class="privacy-note">YOUR SPACE <span>·</span> YOUR CHOICES</p>
       </div>
     </aside>
     <main class="main">
       <header class="topbar">
         <div><p class="eyebrow">YOUR PRIVATE WORKSPACE</p><h1 id="view-title">A little more room to think.</h1></div>
-        <div class="topbar-status"><span class="status-chip"><span class="dot"></span> Local mode</span><button id="clear-chat" class="icon-button" title="Clear current conversation" aria-label="Clear current conversation">⌫</button></div>
+        <div class="topbar-status"><span class="status-chip"><span class="dot"></span> Private workspace</span><button id="clear-chat" class="icon-button" title="Clear current conversation" aria-label="Clear current conversation">⌫</button></div>
       </header>
       <section id="chat-view" class="view chat-view">
         <div id="welcome" class="welcome">
           <div class="welcome-orbit"><span>◎</span></div>
           <p class="eyebrow">A PERSONAL ASSISTANT, ON YOUR TERMS</p>
           <h2>What would you like<br><em>to work through?</em></h2>
-          <p class="welcome-copy">Your messages go to the local model configured below. Nothing is sent to a cloud AI provider by this app.</p>
+          <p class="welcome-copy">A quiet place to think, make plans, and keep what matters. You decide what to save and what happens next.</p>
           <div class="suggestions">
             <button class="suggestion" data-prompt="Help me organize my day into a realistic plan."><span>↗</span><strong>Plan my day</strong><small>Make space for what matters</small></button>
             <button class="suggestion" data-prompt="Help me untangle a problem by asking one question at a time."><span>⌁</span><strong>Untangle a problem</strong><small>Think in smaller steps</small></button>
@@ -47,7 +45,7 @@
         <div id="messages" class="messages" aria-live="polite"></div>
         <form id="chat-form" class="composer">
           <label class="sr-only" for="message-input">Your message</label>
-          <textarea id="message-input" rows="1" maxlength="20000" placeholder="Message your local assistant…" required></textarea>
+          <textarea id="message-input" rows="1" maxlength="20000" placeholder="Message your assistant…" required></textarea>
           <div class="composer-footer"><span id="composer-hint">Enter to send · Shift + Enter for a new line</span><button id="send-button" class="send-button" type="submit">Send <span>↑</span></button></div>
         </form>
         <p class="fineprint">AI can make mistakes. Review important information and confirm actions yourself.</p>
@@ -63,14 +61,14 @@
         <div id="memory-list" class="memory-list"></div>
       </section>
       <section id="settings-view" class="view panel-view" hidden>
-        <div class="panel-intro"><p class="eyebrow">PERSONAL AI PROFILE</p><h2>Your model. <em>Your machine.</em></h2><p>Tell Navel Gazer what matters to you. Recommendations are estimates, and you always retain the final choice.</p></div>
+        <div class="panel-intro"><p class="eyebrow">MAKE THIS SPACE YOURS</p><h2>Your rhythm. <em>Your priorities.</em></h2><p>Shape the experience around your device, your work, and the way you like to think.</p></div>
         <form id="settings-form" class="settings-form">
           <h3>Device and priorities</h3>
           <div class="profile-grid">
             <label>Platform<select id="profile-platform"><option value="detect">Detect / not sure</option><option value="mac-intel">macOS · Intel</option><option value="mac-apple">macOS · Apple silicon</option><option value="windows">Windows</option><option value="linux">Linux</option></select></label>
             <label>System memory<select id="profile-ram"><option value="unknown">Not sure</option><option value="8">8 GB or less</option><option value="16">16 GB</option><option value="32">32 GB</option><option value="64">64 GB or more</option></select></label>
             <label>Optimize for<select id="profile-priority"><option value="balanced">Balanced</option><option value="efficient">Efficiency / lower memory</option><option value="fast">Speed</option><option value="capable">Capability / reasoning</option></select></label>
-            <label>Tool integration<select id="profile-tools"><option value="none">Chat only</option><option value="mcp">MCP-compatible tools, individually authorized</option><option value="custom-tools">Custom integrations</option></select></label>
+            <input id="profile-tools" type="hidden" value="none">
           </div>
           <fieldset class="profile-fieldset"><legend>Primary tasks</legend>
             <div class="profile-checks">
@@ -82,17 +80,19 @@
               <label><input type="checkbox" name="profile-task" value="automation"> Tool workflows</label>
             </div>
           </fieldset>
-          <label for="endpoint">Local Ollama endpoint</label><input id="endpoint" type="url" value="http://127.0.0.1:11434" required>
-          <label for="model-picker">Installed models</label><select id="model-picker"><option value="">Check installed models first</option></select>
-          <div class="form-row"><button id="refresh-models" class="secondary-button" type="button">Refresh installed models</button><button id="recommend-model" class="secondary-button" type="button">Recommend a fit</button></div>
-          <label for="model">Selected model name</label><input id="model" type="text" value="qwen3:8b" maxlength="128" required>
-          <p id="recommendation-message" class="inline-message" role="status">Recommendations use installed-model metadata and your stated preferences. They are guidance, not benchmark results.</p>
-          <div class="form-row"><button class="primary-button" type="submit">Save profile and model</button></div>
+          <details class="advanced-engine" hidden><summary>Advanced engine configuration</summary>
+          <label for="endpoint">Local inference endpoint</label><input id="endpoint" type="url" value="http://127.0.0.1:11434" required>
+          <label for="model-picker">Installed engine profiles</label><select id="model-picker"><option value="">Check installed profiles first</option></select>
+          <div class="form-row"><button id="refresh-models" class="secondary-button" type="button">Refresh profiles</button><button id="recommend-model" class="secondary-button" type="button">Recommend a fit</button></div>
+          <label for="model">Engine profile identifier</label><input id="model" type="text" value="qwen3:8b" maxlength="128" required>
+          <p id="recommendation-message" class="inline-message" role="status">Recommendations are estimates, not benchmark results.</p>
+          </details>
+          <div class="form-row"><button class="primary-button" type="submit">Save preferences</button></div>
           <p id="settings-message" class="inline-message" role="status"></p>
         </form>
-        <div class="privacy-card"><span>◉</span><div><h3>Local-only mode is enforced</h3><p>This release only sends inference to a loopback Ollama endpoint. Remote providers and MCP server connections are not enabled by these preferences. MCP selection records your preference only; connections must be implemented and individually authorized before use.</p></div></div>
+        <div class="privacy-card"><span>✧</span><div><h3>Your choices stay in your hands</h3><p>Memory is opt-in. You can review, change, or delete saved information at any time. Important actions ask before they happen.</p></div></div>
       </section>
-      <section id="mcp-view" class="view panel-view" hidden>
+      <section id="mcp-view" class="view panel-view" hidden aria-hidden="true">
         <div class="panel-intro"><p class="eyebrow">GOVERNED TOOL ACCESS</p><h2>Tools on <em>your terms.</em></h2><p>MCP servers run only after you explicitly connect. Each tool starts denied and requires its own approval. Tool descriptions and results are untrusted data.</p></div>
         <form id="mcp-proposal-form" class="settings-form">
           <h3>Ask the local model to propose a tool</h3>
@@ -115,7 +115,7 @@
         <div class="list-heading"><h3>Execution audit</h3><button id="refresh-mcp-audit" class="text-button" type="button">Refresh audit</button></div>
         <div id="mcp-audit-list" class="memory-list"><p class="muted">Tool execution metadata will appear here.</p></div>
       </section>
-      <section id="diagnostics-view" class="view panel-view" hidden>
+      <section id="diagnostics-view" class="view panel-view" hidden aria-hidden="true">
         <div class="panel-intro"><p class="eyebrow">SYSTEM STATUS</p><h2>Know what’s <em>running.</em></h2><p>Local diagnostics to help understand the current configuration and data footprint.</p></div>
         <div id="diagnostics" class="diagnostics-grid"></div>
         <div class="privacy-card"><span>!</span><div><h3>Storage note</h3><p>Conversation and memory files are local but not encrypted by this prototype. Keep your device account protected. Export or delete data when you no longer need it.</p></div></div>
