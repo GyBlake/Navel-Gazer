@@ -90,7 +90,29 @@ Research references:
 - Wellcome Collection, *Three Books of Occult Philosophy* (1651 English edition; first published in Latin in 1533): https://wellcomecollection.org/works/ftahuupv
 - Library of Congress digitized edition: https://tile.loc.gov/storage-services/public/gdcmassbookdig/threebooksofoccu00agri/threebooksofoccu00agri.pdf
 
-## 7. Comparative research rules
+## 7. Greco-Egyptian magical formularies
+
+The PGM / GEMF materials are a family of distinct artifacts and texts, not one ancient book or a unified school. Their surviving witnesses include Greek, Demotic, and Coptic materials from Greco-Roman Egypt and related settings. The modern PGM numbering originates in Preisendanz's editions; the *Transmission of Magical Knowledge* project has introduced the GEMF designation and new artifact-level editions.
+
+Focused source record:
+- **Great Paris Magical Codex:** Bibliothèque nationale de France, *Supplément grec 574*; GEMF 57, formerly PGM IV; papyrus codex associated with Upper Egypt and dated to the fourth century CE by the 2026 re-edition. Its exact archaeological find context and original ownership remain UNMEASURED.
+- **Corpus reassessment:** Christopher A. Faraone and Sofía Torallas-Tovar, eds., *New Approaches to the Great Paris Magical Codex: From PGM IV to GEMF 57* (De Gruyter, 2026), https://doi.org/10.1515/9783111237169. The editors describe the codex as an outlier and propose that it may have been intended for reading and imaginative engagement rather than routine preparation of everyday spells; record this as INTERPRETIVE, not settled fact.
+- **Earlier editions:** Karl Preisendanz, ed., *Papyri Graecae Magicae* (1928–1931; revised 1972–1974); Hans Dieter Betz, ed., *The Greek Magical Papyri in Translation, Including the Demotic Spells*, 2nd ed. (1992), https://doi.org/10.7208/chicago/9780226826950.
+- **Newer corpus edition:** Christopher A. Faraone and Sofía Torallas-Tovar, eds., *Greek and Egyptian Magical Formularies: Text and Translation*, vol. 1 (California Classical Studies 9, 2022), https://escholarship.org/uc/item/9650x69r.
+- **Specialist review:** Sofia Bianchi Mancini, *Bryn Mawr Classical Review* 2023.02.49, https://bmcr.brynmawr.edu/2023/2023.02.49/.
+- **Catalog anchor:** Trismegistos TM 64343 / 4CARE artefact 1693, https://4care-skos.mf.no/4care-artefacts/1693/.
+
+Chronology hooks:
+- **Second century BCE–fifth century CE:** broad conventional range represented across surviving magical formularies; individual artifacts require their own dates and confidence labels.
+- **Fourth century CE:** dating assigned to the Great Paris Codex / GEMF 57 in the 2026 reassessment.
+- **1928–1931; revised 1972–1974:** Preisendanz's PGM editions establish the influential modern corpus numbering.
+- **1992:** Betz's second edition of the English translation corpus.
+- **2022:** GEMF vol. 1 publishes a materially and textually updated edition of fifty-four formularies.
+- **2026:** GEMF 57 receives a dedicated codicological, linguistic, and interpretive reassessment.
+
+Agency research rule: a recipe's instructions attest a represented procedure, not necessarily actual performance or efficacy. Track the material, verbal, bodily, temporal, and relational components stated in each recipe separately. Do not infer that every formulary shares one theory of agency, and do not treat a ritual's promised result as independently verified.
+
+## 8. Comparative research rules
 
 A shared symbol, number, geometric form, or vocabulary term is not by itself proof of historical transmission or common origin. Every proposed relationship must be classified as one of:
 - **Direct transmission:** documentary evidence of contact, borrowing, translation, or citation.
@@ -99,7 +121,7 @@ A shared symbol, number, geometric form, or vocabulary term is not by itself pro
 - **Later synthesis:** an author or movement deliberately combined earlier materials.
 - **Speculative correspondence:** an interpretive proposal lacking sufficient historical evidence.
 
-## 8. Evidence labels
+## 9. Evidence labels
 
 Use these labels on every claim:
 - `ATTESTED`: supported by primary evidence or reliable scholarship.
@@ -109,9 +131,9 @@ Use these labels on every claim:
 - `DISPUTED`: credible disagreement or unresolved textual/history question.
 - `UNMEASURED`: evidence not yet retrieved or assessed.
 
-## 9. Open compilation queue
+## 10. Open compilation queue
 
-1. Establish a controlled bibliography with editions, translators, publication dates, manuscript witnesses, and stable catalog records.
+1. Establish a controlled bibliography with editions, translators, publication dates, manuscript witnesses, and stable catalog records; reconcile PGM, GEMF, and PDM numbering with the published concordances.
 2. Retrieve primary texts in reliable editions and create per-work records.
 3. Build a chronology of authors, manuscripts, translations, and movements.
 4. Extract concepts and symbols with exact work/chapter/page references.
