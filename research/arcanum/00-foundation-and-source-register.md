@@ -112,7 +112,31 @@ Chronology hooks:
 
 Agency research rule: a recipe's instructions attest a represented procedure, not necessarily actual performance or efficacy. Track the material, verbal, bodily, temporal, and relational components stated in each recipe separately. Do not infer that every formulary shares one theory of agency, and do not treat a ritual's promised result as independently verified.
 
-## 8. Comparative research rules
+## 8. Ancient Greco-Roman astrology
+
+The ancient astrology source family is internally diverse and must be separated into technical calculation, natal interpretation, electional/katarchic practice, mundane prediction, omen traditions, and philosophical argument about celestial causation, signs, fate, and providence. Ancient Greek and Latin usage did not consistently observe the modern astronomy/astrology distinction.
+
+Focused source anchors:
+- **Claudius Ptolemy, *Tetrabiblos* / *Apotelesmatika*:** Greek four-book treatise, second century CE; F. E. Robbins, ed. and trans., Loeb Classical Library 435 (1940), Greek text and English translation. Online access to Robbins translation and Greek text pointer: https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Ptolemy/Tetrabiblos/home.html.
+- **Textual variant:** Cristian Tolsa, “The Table of Ptolemy’s Terms (*Tetr.* 1.21),” *Philologus* 162.2 (2018), 247–264, https://doi.org/10.1515/phil-2017-0023. Tolsa argues that *Tetr.* 1.21.28–29 is a Byzantine-period addition, probably entering the direct transmission through Laurentianus 28.34 in the eleventh century; mark this INTERPRETIVE / DISPUTED, not settled.
+- **Greek documentary horoscope:** BKT X 29 (P. 11831), Berlin Papyrus Database; positions date the five-line reused papyrus to 4 or 5 June 29 BCE. The preserved text is astronomical in form and does not record the astrological interpretation. https://berlpap.smb.museum/horoskop/?lang=en.
+- **Demotic manual:** P. 8345, from Soknopaiou Nesos in the Fayum; Roman-period witness with red rubrics and natal forecasts organized by planetary positions and twelve places. Earlier Ptolemaic composition is only a possibility. Marius Gerhardt, Andreas Winkler, and Michael Zellmann-Rohrer, “An Astrologer’s Manual,” Berlin Papyrus Database (1 October 2025), https://berlpap.smb.museum/ein-handbuch-fuer-astrologen/?lang=en.
+- **Specialist synthesis:** Nicholas Campion, “Astrology in Ancient Greek and Roman Culture,” *Oxford Research Encyclopedia of Planetary Science* (23 May 2019), https://doi.org/10.1093/acrefore/9780190647926.013.46; Roger Beck, “Astrology,” *Oxford Classical Dictionary* (2015; revised 2020), https://doi.org/10.1093/acrefore/9780199381135.013.885.
+- **Documentary collection:** Otto Neugebauer and H. B. van Hoesen, *Greek Horoscopes*, Memoirs of the American Philosophical Society 48 (1959); foundational but not exhaustive after subsequent papyrus discoveries.
+
+Chronology hooks:
+- **Sixth–fifth centuries BCE:** Mesopotamian technical foundations relevant to later horoscopic astrology are attested; do not reduce the diverse astral omen corpus to natal astrology.
+- **Early fourth century BCE onward:** Mesopotamian techniques enter Hellenistic settings and interact with Greek philosophical and Egyptian temple contexts.
+- **4/5 June 29 BCE:** date assigned to BKT X 29 (P. 11831).
+- **First century BCE onward:** personal horoscopes become visible in surviving documentary evidence.
+- **Second century CE:** Ptolemy's *Tetrabiblos* belongs to the mature Greco-Roman technical tradition.
+- **Roman period:** P. 8345 Demotic manual copied; its underlying composition may be older but is not securely dated to the Ptolemaic era.
+- **Eleventh century CE (proposed):** Tolsa's textual argument for the entry of the Ptolemaic terms table into direct transmission.
+- **1940, 1959, 2018, 2019, 2025:** Robbins edition; Neugebauer/van Hoesen horoscope collection; Tolsa textual study; Campion historical synthesis; Berlin Papyrus Database P. 8345 entry.
+
+Agency rule: a horoscope's calculated positions, an astrologer's interpretive judgment, a client's consultation, and a later claim of fulfilled prediction are different evidence classes. Preserve each separately. Ancient authors differ over celestial causes, signs, timing, and human intervention; do not project one modern model of free will or manifestation across them.
+
+## 9. Comparative research rules
 
 A shared symbol, number, geometric form, or vocabulary term is not by itself proof of historical transmission or common origin. Every proposed relationship must be classified as one of:
 - **Direct transmission:** documentary evidence of contact, borrowing, translation, or citation.
@@ -121,7 +145,7 @@ A shared symbol, number, geometric form, or vocabulary term is not by itself pro
 - **Later synthesis:** an author or movement deliberately combined earlier materials.
 - **Speculative correspondence:** an interpretive proposal lacking sufficient historical evidence.
 
-## 9. Evidence labels
+## 10. Evidence labels
 
 Use these labels on every claim:
 - `ATTESTED`: supported by primary evidence or reliable scholarship.
@@ -131,7 +155,7 @@ Use these labels on every claim:
 - `DISPUTED`: credible disagreement or unresolved textual/history question.
 - `UNMEASURED`: evidence not yet retrieved or assessed.
 
-## 10. Open compilation queue
+## 11. Open compilation queue
 
 1. Establish a controlled bibliography with editions, translators, publication dates, manuscript witnesses, and stable catalog records; reconcile PGM, GEMF, and PDM numbering with the published concordances.
 2. Retrieve primary texts in reliable editions and create per-work records.
