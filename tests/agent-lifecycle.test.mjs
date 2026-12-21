@@ -76,3 +76,19 @@ test('permission requests reject duplicate pending requests and denied requests 
   agent=decideAgentPermissionRequest(agent,requestId,{decision:'DENY',decidedBy:'human.operator',reason:'Not needed',now:t2});
   assert.throws(()=>decideAgentPermissionRequest(agent,requestId,{decision:'APPROVE',decidedBy:'human.operator',approvalRef:'late',reason:'Too late',now:'2026-12-20T12:03:00.000Z'}),/already been decided/);
 });
+
+test('leaving ACTIVE revokes existing grants so reactivation cannot silently restore authority',()=>{
+  let agent=createAgentLifecycleRecord({agentId:'agent.5',displayName:'Agent Five',primaryDomain:'workshop',now:t0});
+  agent=activate(review(incubate(agent)));
+  agent=requestAgentPermission(agent,{domainId:'workshop',resource:'builds',action:'create',purpose:'Create a bounded build artifact'},{now:t1});
+  agent=decideAgentPermissionRequest(agent,agent.permissionRequests[0].requestId,{decision:'APPROVE',decidedBy:'human.operator',approvalRef:'approval:build-create',reason:'Approved',now:t2});
+  const grantId=agent.permissions[0].grantId;
+  assert.equal(evaluateAgentPermission(agent,{domainId:'workshop',resource:'builds',action:'create',now:'2026-12-20T12:03:00.000Z'}).allowed,true);
+  agent=transitionAgentLifecycle(agent,'SUSPENDED',{actorId:'human.operator',reason:'Pause for review',now:'2026-12-20T12:04:00.000Z'});
+  assert.equal(agent.permissions[0].revokedAt,'2026-12-20T12:04:00.000Z');
+  assert.equal(agent.events.at(-1).metadata.revokedPermissions,1);
+  agent=transitionAgentLifecycle(agent,'REVIEW',{actorId:'human.operator',reason:'Review complete',now:'2026-12-20T12:05:00.000Z'});
+  agent=transitionAgentLifecycle(agent,'ACTIVE',{actorId:'human.operator',reason:'Reactivated after review',approvalRef:'approval:reactivate',now:'2026-12-20T12:06:00.000Z'});
+  assert.equal(evaluateAgentPermission(agent,{domainId:'workshop',resource:'builds',action:'create',now:'2026-12-20T12:07:00.000Z'}).reason,'NO_MATCHING_GRANT');
+  assert.equal(agent.permissions.find(item=>item.grantId===grantId).revokedBy,'human.operator');
+});
