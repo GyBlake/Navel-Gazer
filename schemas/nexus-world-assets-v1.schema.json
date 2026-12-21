@@ -1,0 +1,199 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/GyBlake/Navel-Gazer/blob/main/schemas/nexus-world-assets-v1.schema.json",
+  "title": "Nexus World Asset Manifest v1",
+  "type": "object",
+  "required": [
+    "schema",
+    "worldId",
+    "revision",
+    "units",
+    "coordinateSystem",
+    "assets",
+    "budgets"
+  ],
+  "properties": {
+    "schema": {
+      "const": "nexus.world-assets.v1"
+    },
+    "worldId": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "units": {
+      "const": "meters"
+    },
+    "coordinateSystem": {
+      "const": "right-handed-y-up"
+    },
+    "assets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "kind",
+          "uri",
+          "format",
+          "license",
+          "provenance",
+          "transform",
+          "quality"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+          },
+          "kind": {
+            "enum": [
+              "character",
+              "creature",
+              "environment",
+              "prop",
+              "vegetation",
+              "vehicle",
+              "effect"
+            ]
+          },
+          "uri": {
+            "type": "string",
+            "pattern": "^/assets/worlds/[A-Za-z0-9][A-Za-z0-9._:-]{0,127}/[^?#]+\\\\.(glb|gltf)$"
+          },
+          "format": {
+            "enum": [
+              "glb",
+              "gltf"
+            ]
+          },
+          "license": {
+            "type": "object",
+            "required": [
+              "spdx",
+              "source",
+              "author",
+              "attribution"
+            ],
+            "properties": {
+              "spdx": {
+                "enum": [
+                  "CC0-1.0",
+                  "CC-BY-4.0",
+                  "CC-BY-SA-4.0",
+                  "LicenseRef-Proprietary",
+                  "LicenseRef-User-Provided"
+                ]
+              },
+              "source": {
+                "type": "string",
+                "minLength": 1
+              },
+              "author": {
+                "type": "string",
+                "minLength": 1
+              },
+              "attribution": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "provenance": {
+            "type": "object",
+            "required": [
+              "origin",
+              "createdAt",
+              "sha256"
+            ],
+            "properties": {
+              "origin": {
+                "type": "string",
+                "minLength": 1
+              },
+              "createdAt": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[a-fA-F0-9]{64}$"
+              }
+            }
+          },
+          "transform": {
+            "type": "object",
+            "required": [
+              "position",
+              "rotation",
+              "scale"
+            ],
+            "properties": {
+              "position": {
+                "$ref": "#/$defs/vector3"
+              },
+              "rotation": {
+                "$ref": "#/$defs/vector3"
+              },
+              "scale": {
+                "$ref": "#/$defs/vector3"
+              }
+            }
+          },
+          "quality": {
+            "type": "object",
+            "required": [
+              "triangles",
+              "maxTextureDimension"
+            ],
+            "properties": {
+              "triangles": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "maxTextureDimension": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          },
+          "order": {
+            "type": "integer"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "budgets": {
+      "type": "object",
+      "properties": {
+        "maxTriangles": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "maxTextureDimension": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "maxAssets": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    }
+  },
+  "$defs": {
+    "vector3": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "number"
+      }
+    }
+  },
+  "additionalProperties": false
+}
