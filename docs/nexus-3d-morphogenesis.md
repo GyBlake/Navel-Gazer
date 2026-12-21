@@ -9,3 +9,5 @@ Boundaries: the browser creates a local seed preview matching the repository's n
 Controls: WASD/arrows move; mouse drag orbits; scroll zooms; E enters a nearby gate; M opens the domain atlas; click a gate to travel; WORLD SEED inspects and copies the handoff JSON.
 
 Verify with node --test tests/world3d-runtime.test.mjs and npm test.
+
+The seed panel supports both clipboard export and downloading a standalone JSON handoff file for a later CinemaSwarm importer.
