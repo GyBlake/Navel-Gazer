@@ -24,6 +24,7 @@
 | [09 Iamblichus and De mysteriis](09-iamblichus-de-mysteriis.md) | Iamblichus' reply to Porphyry; theurgy, divination, ritual theology, Greek manuscript transmission | Focused dossier; bounded Chaldaean reference concordance added; manuscript census and Greek collation open |
 | [10 Porphyry: Life of Plotinus and arrangement of his books](10-porphyry-vita-plotini.md) | Porphyry's philosophical biography, catalogue, and posthumous editorial formation of the Enneads | Focused dossier; Greek text, chronology, manuscript and episode-level audit open |
 | [11 Greco-Egyptian magical formularies](11-greek-egyptian-magical-formularies.md) | PGM / GEMF corpora; Great Paris Magical Codex (GEMF 57, formerly PGM IV); textual procedures and represented agency | Focused source-family dossier; codex reassessment and ritual-use questions recorded |
+| [12 Ancient Greco-Roman astrology](12-ancient-greco-roman-astrology.md) | Ptolemy's Tetrabiblos / Apotelesmatika; documentary Greek horoscopes; Demotic natal-astrology manual | Focused source-family dossier; manuscript and cross-cultural transmission audits open |
 
 ## Evidence vocabulary
 
