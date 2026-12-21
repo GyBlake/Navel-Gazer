@@ -4,7 +4,7 @@
 
 The Nexus World is a browser-first, persistent, explorable representation of Nexus semantic space. The Nexus Gate is the coordinate-zero entry point. Regions correspond to semantic subsystems rather than decorative game zones.
 
-This first vertical slice provides a local playable 2D world, semantic region navigation, persistent visitor state, collectible knowledge assets, contribution submission, weighted appraisal, and an explicit verification gate.
+This first vertical slice provides a local playable 2D world, semantic region navigation, persistent visitor state, collectible knowledge assets, contribution submission, weighted appraisal, local asset exchange, and an explicit verification gate.
 
 ## Semantic regions
 
