@@ -62,7 +62,7 @@
           },
           "uri": {
             "type": "string",
-            "pattern": "^/assets/worlds/[A-Za-z0-9][A-Za-z0-9._:-]{0,127}/[^?#]+\\\\.(glb|gltf)$"
+            "pattern": "^/assets/worlds/[A-Za-z0-9][A-Za-z0-9._:-]{0,127}/[^?#]+\\.(glb|gltf)$"
           },
           "format": {
             "enum": [
