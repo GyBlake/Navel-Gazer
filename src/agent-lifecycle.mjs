@@ -79,11 +79,12 @@ export function transitionAgentLifecycle(record, nextStatus, {
     error.code='INVALID_LIFECYCLE_TRANSITION';
     throw error;
   }
-  if (nextStatus==='ACTIVE' && !required(approvalRef,'approvalRef')) {
+  if (nextStatus==='ACTIVE' && (typeof approvalRef!=='string' || !approvalRef.trim())) {
     const error=new Error('Activation requires an external approval reference');
     error.code='ACTIVATION_APPROVAL_REQUIRED';
     throw error;
   }
+  if (approvalRef!==null && approvalRef!==undefined) approvalRef=required(approvalRef,'approvalRef');
   const audit=event('LIFECYCLE_TRANSITION',actorId,reason,now,{from:record.status,to:nextStatus,approvalRef});
   return nextRecord(record,{status:nextStatus},audit);
 }
