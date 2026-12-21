@@ -85,8 +85,12 @@ export function transitionAgentLifecycle(record, nextStatus, {
     throw error;
   }
   if (approvalRef!==null && approvalRef!==undefined) approvalRef=required(approvalRef,'approvalRef');
-  const audit=event('LIFECYCLE_TRANSITION',actorId,reason,now,{from:record.status,to:nextStatus,approvalRef});
-  return nextRecord(record,{status:nextStatus},audit);
+  const permissions=record.status==='ACTIVE' && nextStatus!=='ACTIVE'
+    ? Object.freeze(record.permissions.map(grant=>grant.revokedAt?grant:Object.freeze({...grant,revokedAt:now,revokedBy:actorId})))
+    : record.permissions;
+  const revokedPermissions=permissions.filter((grant,index)=>grant.revokedAt && !record.permissions[index].revokedAt).length;
+  const audit=event('LIFECYCLE_TRANSITION',actorId,reason,now,{from:record.status,to:nextStatus,approvalRef,revokedPermissions});
+  return nextRecord(record,{status:nextStatus,permissions},audit);
 }
 
 export function requestAgentPermission(record, {
