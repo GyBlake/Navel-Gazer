@@ -24,6 +24,7 @@
 | [08 Plotinus and the Enneads](08-plotinus-enneads.md) | Plotinus' Greek treatises; Porphyry's editorial formation and later textual transmission | Focused dossier; manuscript and chronology audit open |
 | [09 Iamblichus and De mysteriis](09-iamblichus-de-mysteriis.md) | Iamblichus' reply to Porphyry; theurgy, divination, ritual theology, Greek manuscript transmission | Focused dossier; bounded Chaldaean reference concordance added; manuscript census and Greek collation open |
 | [10 Porphyry: Life of Plotinus and arrangement of his books](10-porphyry-vita-plotini.md) | Porphyry's philosophical biography, catalogue, and posthumous editorial formation of the Enneads | Focused dossier; Greek text, chronology, manuscript and episode-level audit open |
+| [11 Greco-Egyptian magical formularies](11-greek-egyptian-magical-formularies.md) | PGM / GEMF corpora; Great Paris Magical Codex (GEMF 57, formerly PGM IV); textual procedures and represented agency | Focused source-family dossier; codex reassessment and ritual-use questions recorded |
 
 ## Evidence vocabulary
 
@@ -52,7 +53,7 @@
 
 1. Expand each dossier with chapter-level primary-text extracts and edition-specific citations.
 2. Add manuscript witnesses, textual variants, and translation comparisons. The Dionysian record now identifies Sinai Syr. 52 as the early Syriac witness while leaving codex-level collation open.
-3. Add source dossiers for Neoplatonism, ritual magic, astrology, grimoires, Sufism, and other traditions in their own contexts. Christian mysticism and the Chaldean Oracles now have focused dossiers; expand them through manuscript and primary-text collation.
+3. Add source dossiers for astrology, grimoires, Sufism, and other traditions in their own contexts. The Greco-Egyptian magical formularies now have a focused source-family dossier; expand it through papyrus-level collation and the PGM/GEMF/PDM concordance. Expand existing dossiers through manuscript and primary-text collation.
 4. Build a concept index only after the source-level records exist.
 5. Build a chronology and transmission graph with evidence attached to every edge.
 6. Compare historical materials with the Nexus mandala ontology only in a separate correspondence layer.
