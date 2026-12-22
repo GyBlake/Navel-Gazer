@@ -136,6 +136,34 @@ Chronology hooks:
 
 Agency rule: a horoscope's calculated positions, an astrologer's interpretive judgment, a client's consultation, and a later claim of fulfilled prediction are different evidence classes. Preserve each separately. Ancient authors differ over celestial causes, signs, timing, and human intervention; do not project one modern model of free will or manifestation across them.
 
+## 8. Vettius Valens and the *Anthologies*
+
+The *Anthologies* (Ἀνθολογίαι) of Vettius Valens of Antioch are a layered Greek astrological compilation. Its main body belongs to the middle decades of the second century CE; the received nine-book text includes late antique additions and passed through a narrow Byzantine manuscript tradition. Do not date the entire received text to one moment or treat it as a complete account of ancient astrology.
+
+Primary-source and manuscript anchors:
+- **Vaticanus graecus 191 (V):** fourteenth-century witness, mutilated; one of the two principal Greek manuscript branches.
+- **Marcianus graecus 314 (M):** fourteenth-century witness preserving much of Books I–II and the beginning of Book I missing in V.
+- **Arch. Selden B. 19 (S):** sixteenth-century copy of V, preserving readings for quires later lost from V; not an independent branch.
+- **Lost archetype:** V and M descend from a common Byzantine archetype, reconstructed as fifth-century by Mark T. Riley's survey; the archetype itself does not survive.
+- **Greek editions:** Wilhelm Kroll, ed., *Vettii Valentis Anthologiarum libri* (1908); David Pingree, ed., *Vettii Valentis Antiocheni Anthologiarum libri novem* (1986). Cite book/chapter plus edition-specific page/line references.
+- **Accessible translation:** Mark T. Riley, trans., *The Anthology* (2022), based on Kroll and Pingree. Riley notes that medieval Arabic fragments were not fully integrated into the translation.
+- **Manuscript catalog:** Pinakes, *Anthologiarum libri I–II*, https://pinakes.irht.cnrs.fr/notices/oeuvre/598/; Marcianus gr. Z. 314, https://pinakes-dev.irht.cnrs.fr/notices/cote/69785/.
+- **Specialist scholarship:** Neugebauer, “The Chronology of Vettius Valens' Anthologiae,” *Harvard Theological Review* 47.1 (1954), 65–67, https://doi.org/10.1017/S001781600002650X; Bara, “Vettius Valens d'Antioche, Anthologies, Livre I,” *Annuaire de l'EPHE* (1977–1978), 1287–1293, https://doi.org/10.3406/ephe.1978.6495; Greenbaum, “Vettius Valens” (2019), https://doi.org/10.1002/9781444338386.wbeah21338.pub2; Gansten, “Platikos and moirikos” (2023), https://doi.org/10.1163/25899201-12340029.
+
+Chronology hooks:
+- **Middle second century CE:** principal composition period of the *Anthologies*.
+- **163/164 and 169 CE:** passages discussed by Riley as dated horoscopes or student references; use these as internal textual evidence, not independently confirmed biography.
+- **173 CE:** latest horoscope in the main compilation according to Riley's survey.
+- **Fifth century CE:** appended sections and horoscopes (including 419 and 431 CE) entered the received textual tradition; the fifth-century archetype is a reconstruction.
+- **Fourteenth century CE:** principal extant Greek witnesses V and M copied.
+- **c. 1520 CE:** S copied from V and preserves readings for quires later lost from its exemplar.
+- **1908 and 1986:** Kroll and Pingree Greek editions.
+- **2022:** first complete English translation by Mark T. Riley.
+
+Agency research rule: distinguish calculation, selection of technical rules, interpretive judgment, client counsel, and claims about fate. A text's forecast is evidence of a prognostic procedure and the author's claims, not evidence that the prediction came true. Valens' philosophical and religious language is his own situated presentation and must not be generalized to all ancient astrologers.
+
+Transmission caution: Arabic sources preserve material and traditions associated with Wālīs, but the identity between all Arabic Wālīs references and the Greek author of the *Anthologies* is not established. The Arabic textual tradition requires independent primary-source and specialist collation before a direct-transmission graph edge is treated as secure.
+
 ## 9. Comparative research rules
 
 A shared symbol, number, geometric form, or vocabulary term is not by itself proof of historical transmission or common origin. Every proposed relationship must be classified as one of:
@@ -159,7 +187,7 @@ Use these labels on every claim:
 
 1. Establish a controlled bibliography with editions, translators, publication dates, manuscript witnesses, and stable catalog records; reconcile PGM, GEMF, and PDM numbering with the published concordances.
 2. Retrieve primary texts in reliable editions and create per-work records.
-3. Build a chronology of authors, manuscripts, translations, and movements.
+3. Build a normalized chronology of authors, manuscripts, translations, and movements; include the Valens second-century core, fifth-century additions, Byzantine witnesses, and Arabic reception as distinct events.
 4. Extract concepts and symbols with exact work/chapter/page references.
 5. Map historical transmission separately from formal analogy.
 6. Add non-Western esoteric and initiatory traditions only through their own primary sources, specialist scholarship, and cultural context; do not absorb them into a Western "occult" umbrella.
