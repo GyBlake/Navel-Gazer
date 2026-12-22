@@ -25,6 +25,7 @@
 | [10 Porphyry: Life of Plotinus and arrangement of his books](10-porphyry-vita-plotini.md) | Porphyry's philosophical biography, catalogue, and posthumous editorial formation of the Enneads | Focused dossier; Greek text, chronology, manuscript and episode-level audit open |
 | [11 Greco-Egyptian magical formularies](11-greek-egyptian-magical-formularies.md) | PGM / GEMF corpora; Great Paris Magical Codex (GEMF 57, formerly PGM IV); textual procedures and represented agency | Focused source-family dossier; codex reassessment and ritual-use questions recorded |
 | [12 Ancient Greco-Roman astrology](12-ancient-greco-roman-astrology.md) | Ptolemy's Tetrabiblos / Apotelesmatika; documentary Greek horoscopes; Demotic natal-astrology manual | Focused source-family dossier; manuscript and cross-cultural transmission audits open |
+| [13 Vettius Valens: Anthologies](13-vettius-valens-anthologies.md) | Second-century Greek astrological compilation; Byzantine manuscript tradition; Arabic reception; practitioner methods | Focused author-and-work dossier; Greek collation and Arabic transmission audit open |
 
 ## Evidence vocabulary
 
