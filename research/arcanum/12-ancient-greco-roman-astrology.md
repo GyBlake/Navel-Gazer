@@ -109,7 +109,7 @@ These are distinct activities. A horoscope that lists positions does not itself 
 - **OPEN:** full manuscript census and stemmatic history for the Greek *Tetrabiblos*; this dossier does not claim to establish the earliest Greek witness.
 - **DISPUTED:** originality and transmission history of *Tetr.* 1.21.28–29, following Tolsa's 2018 argument.
 - **OPEN:** compare the Greek text and Arabic/Latin translations passage by passage, including variant readings and technical vocabulary.
-- **OPEN:** integrate Vettius Valens, Manilius, Dorotheus of Sidon, Hephaistio, Firmicus Maternus, and later compilers as separate source records, not merely names in a survey.
+- **PARTIALLY COMPLETED:** Vettius Valens now has a dedicated author-and-work dossier at [13. Vettius Valens: Anthologies](13-vettius-valens-anthologies.md), including the core Greek manuscript tradition, late antique additions, editions, and a bounded account of Arabic reception. **OPEN:** continue with Manilius, Dorotheus of Sidon, Hephaistio, Firmicus Maternus, and later compilers as separate source records, not merely names in a survey.
 - **OPEN:** build a papyrus/ostracon horoscope register with stable catalog identifiers and distinguish computed dates from dates written in the source.
 - **OPEN:** source-specific history of Babylonian techniques and Egyptian decanic/temple astronomy; this dossier only records broad context.
 - **UNMEASURED:** actual consultation frequency, client identity for anonymous charts, and the fulfillment or efficacy of individual predictions unless independent evidence exists.
