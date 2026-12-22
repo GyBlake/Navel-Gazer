@@ -1,0 +1,186 @@
+{
+  "schema": "nexus.world-manifest.v1",
+  "world": {
+    "id": "nexus-world:commons",
+    "name": "Shamayim Harbor",
+    "domainId": "commons",
+    "revision": 2,
+    "units": "meters",
+    "coordinateSystem": "right-handed-y-up",
+    "spawn": {
+      "x": 0,
+      "y": 0,
+      "z": 13
+    }
+  },
+  "assets": [],
+  "placements": [
+    {
+      "id": "harbor-water",
+      "kind": "environment",
+      "procedural": {
+        "factory": "harbor-water",
+        "parameters": {
+          "palette": "moonlit-turquoise",
+          "waveProfile": "layered-fresnel"
+        }
+      },
+      "transform": {
+        "position": {
+          "x": 0,
+          "y": 0,
+          "z": -35
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "scale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        }
+      },
+      "quality": {
+        "triangleBudget": 18000
+      }
+    },
+    {
+      "id": "limestone-city",
+      "kind": "architecture",
+      "procedural": {
+        "factory": "limestone-city",
+        "parameters": {
+          "palette": "warm-limestone",
+          "style": "caribbean-harbor"
+        }
+      },
+      "transform": {
+        "position": {
+          "x": 0,
+          "y": 0,
+          "z": -57
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "scale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        }
+      },
+      "quality": {
+        "triangleBudget": 12000
+      }
+    },
+    {
+      "id": "palace-arcade",
+      "kind": "architecture",
+      "procedural": {
+        "factory": "palace-arcade",
+        "parameters": {
+          "stone": "pale-limestone",
+          "accent": "antique-gold"
+        }
+      },
+      "transform": {
+        "position": {
+          "x": 0,
+          "y": 0,
+          "z": -43
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "scale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        }
+      },
+      "quality": {
+        "triangleBudget": 5000
+      }
+    },
+    {
+      "id": "crystalline-dolphin",
+      "kind": "companion",
+      "procedural": {
+        "factory": "crystalline-dolphin",
+        "parameters": {
+          "body": "cyan-crystal",
+          "filigree": "gold",
+          "rig": "tail-fins"
+        }
+      },
+      "transform": {
+        "position": {
+          "x": 11,
+          "y": 4,
+          "z": -14
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "scale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        }
+      },
+      "quality": {
+        "triangleBudget": 9000
+      }
+    },
+    {
+      "id": "waterfront-palms",
+      "kind": "foliage",
+      "procedural": {
+        "factory": "waterfront-palms",
+        "parameters": {
+          "count": 7,
+          "lanterns": true
+        }
+      },
+      "transform": {
+        "position": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "scale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        }
+      },
+      "quality": {
+        "triangleBudget": 6000
+      }
+    }
+  ],
+  "qualityBudgets": {
+    "maxDrawCalls": 450,
+    "maxTriangles": 180000,
+    "maxTextureBytes": 134217728,
+    "maxFrameTimeMs": 33.3
+  },
+  "provenance": {
+    "source": "Navel-Gazer Shamayim Harbor scene",
+    "createdAt": "2026-12-21T00:00:00.000Z",
+    "visualCanon": "moonlit-Caribbean-harbor-crystalline-dolphin-gold-filigree"
+  }
+}\n
