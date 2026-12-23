@@ -136,7 +136,7 @@ Chronology hooks:
 
 Agency rule: a horoscope's calculated positions, an astrologer's interpretive judgment, a client's consultation, and a later claim of fulfilled prediction are different evidence classes. Preserve each separately. Ancient authors differ over celestial causes, signs, timing, and human intervention; do not project one modern model of free will or manifestation across them.
 
-## 8. Vettius Valens and the *Anthologies*
+## 9. Vettius Valens and the *Anthologies*
 
 The *Anthologies* (Ἀνθολογίαι) of Vettius Valens of Antioch are a layered Greek astrological compilation. Its main body belongs to the middle decades of the second century CE; the received nine-book text includes late antique additions and passed through a narrow Byzantine manuscript tradition. Do not date the entire received text to one moment or treat it as a complete account of ancient astrology.
 
@@ -164,7 +164,7 @@ Agency research rule: distinguish calculation, selection of technical rules, int
 
 Transmission caution: Arabic sources preserve material and traditions associated with Wālīs, but the identity between all Arabic Wālīs references and the Greek author of the *Anthologies* is not established. The Arabic textual tradition requires independent primary-source and specialist collation before a direct-transmission graph edge is treated as secure.
 
-## 9. Dorotheus of Sidon and the Pentateuchos
+## 10. Dorotheus of Sidon and the Pentateuchos
 
 Dorotheus' lost Greek five-book astrological poem is conventionally titled Pentateuchos; Carmen astrologicum is its modern Latin editorial title. J. L. Lightfoot dates composition to approximately the third quarter of the first century CE. The continuous Greek work is lost; its contents are reconstructed from an Arabic version translated through a Middle Persian (Pahlavi) intermediary and Greek/Latin fragments preserved by later authors.
 
@@ -188,7 +188,7 @@ Agency rule: separate calculation, natal judgment, counsel, election or inceptio
 
 Evidence status: ATTESTED for the 1976 edition and catalog records; INTERPRETIVE for precise first-century dating; DISPUTED / OPEN for reconstruction of Greek wording and attribution of individual rules; UNMEASURED for the full Pahlavi intermediary and predictive efficacy. The Arabic Wālīs textual history and later Arabic reception need their own source-level dossier.
 
-## 10. Comparative research rules
+## 11. Comparative research rules
 
 A shared symbol, number, geometric form, or vocabulary term is not by itself proof of historical transmission or common origin. Every proposed relationship must be classified as one of:
 - **Direct transmission:** documentary evidence of contact, borrowing, translation, or citation.
@@ -197,7 +197,7 @@ A shared symbol, number, geometric form, or vocabulary term is not by itself pro
 - **Later synthesis:** an author or movement deliberately combined earlier materials.
 - **Speculative correspondence:** an interpretive proposal lacking sufficient historical evidence.
 
-## 11. Evidence labels
+## 12. Evidence labels
 
 Use these labels on every claim:
 - `ATTESTED`: supported by primary evidence or reliable scholarship.
@@ -207,7 +207,7 @@ Use these labels on every claim:
 - `DISPUTED`: credible disagreement or unresolved textual/history question.
 - `UNMEASURED`: evidence not yet retrieved or assessed.
 
-## 12. Open compilation queue
+## 13. Open compilation queue
 
 1. Establish a controlled bibliography with editions, translators, publication dates, manuscript witnesses, and stable catalog records; reconcile PGM, GEMF, and PDM numbering with the published concordances.
 2. Retrieve primary texts in reliable editions and create per-work records.
