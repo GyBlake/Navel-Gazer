@@ -164,7 +164,31 @@ Agency research rule: distinguish calculation, selection of technical rules, int
 
 Transmission caution: Arabic sources preserve material and traditions associated with Wālīs, but the identity between all Arabic Wālīs references and the Greek author of the *Anthologies* is not established. The Arabic textual tradition requires independent primary-source and specialist collation before a direct-transmission graph edge is treated as secure.
 
-## 9. Comparative research rules
+## 9. Dorotheus of Sidon and the Pentateuchos
+
+Dorotheus' lost Greek five-book astrological poem is conventionally titled Pentateuchos; Carmen astrologicum is its modern Latin editorial title. J. L. Lightfoot dates composition to approximately the third quarter of the first century CE. The continuous Greek work is lost; its contents are reconstructed from an Arabic version translated through a Middle Persian (Pahlavi) intermediary and Greek/Latin fragments preserved by later authors.
+
+Source and transmission anchors:
+- **Critical edition:** David Pingree, ed., *Dorothei Sidonii Carmen astrologicum* (Leipzig: BSB Teubner, 1976), xx + 444 pp.; Arabic text, English translation, Greek and Latin fragments.
+- **Transmission:** Greek poem → Pahlavi intermediary → Arabic translation by ʿUmar ibn al-Farrukhān al-Ṭabarī → surviving Arabic manuscripts. The Arabic text is not a direct Greek translation.
+- **Arabic witnesses:** Pingree used two manuscripts; Albert Lejeune's 1979 review reports that one was an incomplete copy of the other. Recheck the edition apparatus before asserting a full stemma.
+- **Greek fragments:** later quotations, including material preserved by Hephaistio of Thebes; passage-level host-text citations remain necessary.
+- **Specialist reassessment:** J. L. Lightfoot, “A poem in leaden hexameters: On rehabilitating Dorotheus' *Carmen Astrologicum*” (Oxford Research Archive, 2022), https://ora.ox.ac.uk/objects/uuid:78e08a0f-f944-4611-b76f-fc21cb7974e0.
+- **Reviews:** Albert Lejeune, *Revue belge de Philologie et d'Histoire* 57.1 (1979), 171, https://www.persee.fr/doc/rbph_0035-0818_1979_num_57_1_5563_t1_0171_0000_2; Simon Byl, *L'Antiquité Classique* 46.1 (1977), 264, https://www.persee.fr/doc/antiq_0770-2817_1977_num_46_1_1861_t1_0264_0000_2.
+- **Catalog anchors:** Perseus Catalog work URN urn:cts:greekLit:tlg1337.tlg001 and Pingree Arabic edition urn:cts:greekLit:tlg1337.tlg001.opp-ara1; Wellcome Collection ed6qj79x; BnF ark:/12148/cb373945649.
+
+Chronology hooks:
+- **Third quarter of first century CE (proposed):** Lightfoot's composition dating.
+- **c. 25–75 CE (inferred):** activity window proposed from horoscopes in the transmitted text; not an authorial date.
+- **Late eighth / early ninth century (conventional):** Pahlavi-mediated Arabic translation by ʿUmar ibn al-Farrukhān al-Ṭabarī; refine with specialist source.
+- **1976:** Pingree's critical edition.
+- **2022:** Lightfoot's study of the Greek poem's poetic and didactic design.
+
+Agency rule: separate calculation, natal judgment, counsel, election or inception, and claims of outcome. The work's transmission itself is a historical agency pathway: Greek technical knowledge was translated through Middle Persian into Arabic and adapted in new scholarly settings.
+
+Evidence status: ATTESTED for the 1976 edition and catalog records; INTERPRETIVE for precise first-century dating; DISPUTED / OPEN for reconstruction of Greek wording and attribution of individual rules; UNMEASURED for the full Pahlavi intermediary and predictive efficacy. The Arabic Wālīs textual history and later Arabic reception need their own source-level dossier.
+
+## 10. Comparative research rules
 
 A shared symbol, number, geometric form, or vocabulary term is not by itself proof of historical transmission or common origin. Every proposed relationship must be classified as one of:
 - **Direct transmission:** documentary evidence of contact, borrowing, translation, or citation.
@@ -173,7 +197,7 @@ A shared symbol, number, geometric form, or vocabulary term is not by itself pro
 - **Later synthesis:** an author or movement deliberately combined earlier materials.
 - **Speculative correspondence:** an interpretive proposal lacking sufficient historical evidence.
 
-## 10. Evidence labels
+## 11. Evidence labels
 
 Use these labels on every claim:
 - `ATTESTED`: supported by primary evidence or reliable scholarship.
@@ -183,7 +207,7 @@ Use these labels on every claim:
 - `DISPUTED`: credible disagreement or unresolved textual/history question.
 - `UNMEASURED`: evidence not yet retrieved or assessed.
 
-## 11. Open compilation queue
+## 12. Open compilation queue
 
 1. Establish a controlled bibliography with editions, translators, publication dates, manuscript witnesses, and stable catalog records; reconcile PGM, GEMF, and PDM numbering with the published concordances.
 2. Retrieve primary texts in reliable editions and create per-work records.
