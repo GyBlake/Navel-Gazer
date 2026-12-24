@@ -188,7 +188,29 @@ Agency rule: separate calculation, natal judgment, counsel, election or inceptio
 
 Evidence status: ATTESTED for the 1976 edition and catalog records; INTERPRETIVE for precise first-century dating; DISPUTED / OPEN for reconstruction of Greek wording and attribution of individual rules; UNMEASURED for the full Pahlavi intermediary and predictive efficacy. The Arabic Wālīs textual history and later Arabic reception need their own source-level dossier.
 
-## 11. Comparative research rules
+## 11. Hephaestion of Thebes and the *Apotelesmatika*
+
+Hephaestion's Greek *Apotelesmatika* (Ἀποτελεσματικά) is a late-antique compendium conventionally assigned to the fifth century CE. The exact year and the author's biography remain UNMEASURED. Pingree's edition presents three books: general astrology, natal astrology, and elections (*katarchai*).
+
+Textual and bibliographic anchors:
+- **Critical edition, vol. I:** Hephaestion of Thebes, *Hephaestionis Thebani Apotelesmaticorum libri tres*, ed. David Pingree (Leipzig: B. G. Teubner, 1973), https://doi.org/10.1515/9783110957204. The contents identify Book I as general, Book II as genethlialogical, and Book III as concerning beginnings/elections.
+- **Critical edition, vol. II:** *Apotelesmaticorum epitomae quattuor* (Leipzig: B. G. Teubner, 1974), containing four epitomes and additional excerpts; do not conflate these witnesses with the three-book text.
+- **Manuscript evidence:** Jean Irigoin's 1974 review reports the two principal Paris manuscripts as BnF grec 2841 and grec 2417, both ninth century. He notes that the main transmitted text is a reworking and that epitomes preserve partial, potentially earlier forms; this judgment requires locus-by-locus testing.
+- **Specialist review:** Jean Irigoin, review of Pingree's vol. I, *Bulletin de l'Association Guillaume Budé* (1974), https://www.persee.fr/doc/bude_0004-5527_1974_num_1_1_3258_t1_0116_0000_2?pageId=T1_117.
+- **Catalog anchors:** Indiana University Libraries, IUCAT 1964293, https://iucat.iu.edu/lilly/1964293; Bibliotheca Alexandrina OPAC, https://balis.bibalex.org/AR/OPAC/RecordDetails/RecordDetails?bibid=621299139.
+- **Dorotheus relationship:** Hephaestion preserves Greek material attributed to Dorotheus. Create a direct-transmission edge only for an identified passage with book/chapter and Pingree page, cross-checked against Dorotheus' Greek fragments and Arabic witnesses; otherwise label the relationship INTERPRETIVE or shared technical environment.
+
+Chronology hooks:
+- **Late antiquity, conventionally fifth century CE:** composition of the *Apotelesmatika*; exact date UNMEASURED.
+- **Ninth century CE:** date of the two principal Paris manuscripts as reported by Irigoin (1974).
+- **1973:** Pingree's edition of the three books.
+- **1974:** Pingree's edition of four epitomes and additional excerpts; Irigoin's review of the first volume.
+
+Agency rule: distinguish general doctrine, natal judgment, and election of beginnings. A technical chapter on *katarchai* attests a literary system for evaluating beginnings, not the frequency of its use or the efficacy of an election. The compilation's selection and reorganization of earlier authorities are themselves evidence of learned mediation, but not proof of every proposed source relationship.
+
+Evidence status: ATTESTED for the three-book structure, editions, and catalog records; ATTESTED AS REPORTED for the ninth-century dating of the two principal Paris manuscripts; INTERPRETIVE / DISPUTED BY LOCUS for the relative fidelity of the main text and epitomes; UNMEASURED for exact biography, precise composition year, and predictive efficacy.
+
+## 12. Comparative research rules
 
 A shared symbol, number, geometric form, or vocabulary term is not by itself proof of historical transmission or common origin. Every proposed relationship must be classified as one of:
 - **Direct transmission:** documentary evidence of contact, borrowing, translation, or citation.
@@ -197,7 +219,7 @@ A shared symbol, number, geometric form, or vocabulary term is not by itself pro
 - **Later synthesis:** an author or movement deliberately combined earlier materials.
 - **Speculative correspondence:** an interpretive proposal lacking sufficient historical evidence.
 
-## 12. Evidence labels
+## 13. Evidence labels
 
 Use these labels on every claim:
 - `ATTESTED`: supported by primary evidence or reliable scholarship.
@@ -207,11 +229,11 @@ Use these labels on every claim:
 - `DISPUTED`: credible disagreement or unresolved textual/history question.
 - `UNMEASURED`: evidence not yet retrieved or assessed.
 
-## 13. Open compilation queue
+## 14. Open compilation queue
 
 1. Establish a controlled bibliography with editions, translators, publication dates, manuscript witnesses, and stable catalog records; reconcile PGM, GEMF, and PDM numbering with the published concordances.
 2. Retrieve primary texts in reliable editions and create per-work records.
-3. Build a normalized chronology of authors, manuscripts, translations, and movements; include the Valens second-century core, fifth-century additions, Byzantine witnesses, and Arabic reception as distinct events.
+3. Build a normalized chronology of authors, manuscripts, translations, and movements; include the Valens second-century core, fifth-century additions, Hephaestion's late-antique compilation, ninth-century Paris witnesses, Byzantine epitomes, and Arabic reception as distinct events.
 4. Extract concepts and symbols with exact work/chapter/page references.
 5. Map historical transmission separately from formal analogy.
 6. Add non-Western esoteric and initiatory traditions only through their own primary sources, specialist scholarship, and cultural context; do not absorb them into a Western "occult" umbrella.
