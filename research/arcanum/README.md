@@ -28,6 +28,7 @@
 | [13 Vettius Valens: Anthologies](13-vettius-valens-anthologies.md) | Second-century Greek astrological compilation; Byzantine manuscript tradition; Arabic reception; practitioner methods | Focused author-and-work dossier; Greek collation and Arabic transmission audit open |
 | [14 Dorotheus of Sidon: Pentateuchos / Carmen astrologicum](14-dorotheus-sidon-pentateuchos.md) | Lost Greek five-book astrological poem; Pahlavi-mediated Arabic transmission and Greek/Latin fragments | Focused dossier; textual reconstruction and manuscript census open |
 | [15 Hephaestion of Thebes: Apotelesmatika](15-hephaistio-apotelesmatika.md) | Late-antique Greek compendium; general, natal, and electional astrology; Byzantine epitomes and manuscript transmission | Focused author-and-work dossier; manuscript collation and source mapping open |
+| [16 Marcus Manilius: Astronomica](16-manilius-astronomica.md) | Early imperial Latin didactic astrology; cosmology, zodiac, fate, medieval reception, and Renaissance print transmission | Focused author-and-work dossier; manuscript census and chronology disputed/open |
 
 ## Evidence vocabulary
 
