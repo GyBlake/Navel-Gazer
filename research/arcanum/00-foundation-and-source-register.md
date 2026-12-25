@@ -210,7 +210,34 @@ Agency rule: distinguish general doctrine, natal judgment, and election of begin
 
 Evidence status: ATTESTED for the three-book structure, editions, and catalog records; ATTESTED AS REPORTED for the ninth-century dating of the two principal Paris manuscripts; INTERPRETIVE / DISPUTED BY LOCUS for the relative fidelity of the main text and epitomes; UNMEASURED for exact biography, precise composition year, and predictive efficacy.
 
-## 12. Comparative research rules
+## 12. Marcus Manilius and the *Astronomica*
+
+The five-book Latin didactic poem is an early imperial witness to Roman astrological cosmology. Its author is conventionally Marcus Manilius, but biography is almost entirely UNMEASURED. The composition date is inferred from internal evidence and remains disputed at the level of exact year and book sequence.
+
+Source and transmission anchors:
+- **Primary text:** *Astronomica* I–V; cite book and line, using A. E. Housman, ed., *M. Manilii Astronomicon*, 5 vols. (1903–1930), or George P. Goold, ed. and trans., Loeb Classical Library 469 (1977).
+- **Internal dating:** *Astronomica* I.898–900 refers to Varus' defeat in 9 CE; Augustan and possible Tiberian references complicate the exact date. Early first-century composition is INTERPRETIVE; precise dating is DISPUTED.
+- **Medieval reading:** Matteo Rossetti, “Lettori degli *Astronomica* di Manilio tra X e XII secolo,” *Interfaces* 12 (2024), 55–76, https://doi.org/10.54103/interfaces-12-05. Examines Gerbert of Aurillac's possible knowledge and glosses in Leipzig UB 1465.
+- **Germanicus relationship:** Robert Colborn, “Solving Problems with Acrostics: Manilius Dates Germanicus,” *Classical Quarterly* 63.1 (2013), 450–452, https://doi.org/10.1017/S0009838812000572. Record as a specific DISPUTED argument, not a settled chronology.
+- **Nuremberg incunable:** Regiomontanus, [1473–1474], Keio University Library Incunabula 035, shelfmark 120X@917@1, ISTC im00202000; catalog record https://dcollections.lib.keio.ac.jp/en/incunabula/035. Morgan Library PML 24771 independently records the edition and its independent exemplar relative to Bologna 1474: https://www.themorgan.org/incunables/134895.
+- **Bologna incunable:** Ugo Rugerius, 1474, Goff M203; the relationship to the Nuremberg print must be distinguished from the ancient manuscript tradition.
+- **Specialist synthesis:** Anna M. Wilson and Katharina Volk, “Manilius, Marcus, Roman Poet,” Oxford Research Encyclopedia of Classics (7 March 2016), https://doi.org/10.1093/acrefore/9780199381135.013.3918.
+
+Chronology hooks:
+- **9 CE:** Varus' defeat, cited at *Astronomica* I.898–900.
+- **Early first century CE:** conventional composition window; exact chronology DISPUTED.
+- **Late tenth–eleventh centuries:** possible medieval revival and reading evidence; assess Rossetti 2024.
+- **1416/1417:** conventional date for Poggio Bracciolini's recovery of a manuscript.
+- **[1473–1474]:** Nuremberg incunable printed by Regiomontanus.
+- **1474:** Bologna incunable printed by Ugo Rugerius.
+- **1579:** Scaliger edition.
+- **1903–1930:** Housman critical edition.
+- **1977:** Goold Loeb edition.
+- **2013, 2016, 2024:** Colborn, Wilson–Volk, and Rossetti studies.
+
+Agency rule: the poem's representation of celestial order and human fate is evidence for a literary and intellectual position, not a surviving client consultation, routine practice record, or proof of predictive efficacy. Distinguish cosmological proposition, astrological rule, individual judgment, and documented decision.
+
+## 13. Comparative research rules
 
 A shared symbol, number, geometric form, or vocabulary term is not by itself proof of historical transmission or common origin. Every proposed relationship must be classified as one of:
 - **Direct transmission:** documentary evidence of contact, borrowing, translation, or citation.
@@ -219,7 +246,7 @@ A shared symbol, number, geometric form, or vocabulary term is not by itself pro
 - **Later synthesis:** an author or movement deliberately combined earlier materials.
 - **Speculative correspondence:** an interpretive proposal lacking sufficient historical evidence.
 
-## 13. Evidence labels
+## 14. Evidence labels
 
 Use these labels on every claim:
 - `ATTESTED`: supported by primary evidence or reliable scholarship.
@@ -229,7 +256,7 @@ Use these labels on every claim:
 - `DISPUTED`: credible disagreement or unresolved textual/history question.
 - `UNMEASURED`: evidence not yet retrieved or assessed.
 
-## 14. Open compilation queue
+## 15. Open compilation queue
 
 1. Establish a controlled bibliography with editions, translators, publication dates, manuscript witnesses, and stable catalog records; reconcile PGM, GEMF, and PDM numbering with the published concordances.
 2. Retrieve primary texts in reliable editions and create per-work records.
