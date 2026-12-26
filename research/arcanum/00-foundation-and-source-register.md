@@ -237,7 +237,33 @@ Chronology hooks:
 
 Agency rule: the poem's representation of celestial order and human fate is evidence for a literary and intellectual position, not a surviving client consultation, routine practice record, or proof of predictive efficacy. Distinguish cosmological proposition, astrological rule, individual judgment, and documented decision.
 
-## 13. Comparative research rules
+## 13. Mesopotamian celestial omen series: *Enūma Anu Enlil*
+
+*Enūma Anu Enlil* (EAE; “When Anu and Enlil”) is a cumulative Akkadian cuneiform omen series, not a single-author book and not simply an early form of Greek horoscopic astrology. Old Babylonian celestial-omen materials precede the received series; canonical redaction is conventionally placed in the second half of the second millennium BCE, but its exact chronology and stages remain DISPUTED.
+
+Source dossier: [17-enuma-anu-enlil-celestial-omens.md](17-enuma-anu-enlil-celestial-omens.md).
+
+Primary and documentary anchors:
+- Yale Cuneiform Commentaries Project, EAE 1 commentary, CCP 3.1.1.C / P461268, DOI 10079/5mkkww1: https://ccp.yale.edu/P461268. The record discusses the bilingual opening and a proposed combination of distinct Sumerian and Akkadian prologues.
+- Yale Cuneiform Commentaries Project, EAE 16–19 commentary, P461229, DOI 10079/zs7h4hh: https://ccp.yale.edu/P461229. The tablet comments mainly on lunar-eclipse omens in EAE 16 and also EAE 19.
+- Yale Babylonian Collection NBC 7843, CCP 3.1.5.E / CDLI P299300: https://ccp.yale.edu/P299300. Catalogued Achaemenid-period commentary witness on EAE 5 and 16, with colophon.
+- Hermann Hunger, ed., *Astrological Reports to Assyrian Kings*, State Archives of Assyria 8 (Helsinki, 1992): https://oracc.museum.upenn.edu/saao/knpp/. These royal reports quote EAE and document observation, interpretation, counsel, and in some cases ritual response; they are distinct documents, not EAE tablets.
+- Francesca Rochberg, *Aspects of Babylonian Celestial Divination*, AfO Beiheft 22 (1988); and *The Heavenly Writing* (Cambridge, 2004), especially chapter 3.
+- Eckart Frahm, *Babylonian and Assyrian Text Commentaries: Origins of Interpretation* (2011).
+- Zackary Wainer and John Steele, “The Commentary to Enūma Anu Enlil 14 and Šumma Sîn ina Tāmartišu,” in *Mathematical Commentaries in the Ancient World* (2022), pp. 199–277, DOI: https://doi.org/10.1017/9781108884488.005.
+
+Chronology hooks:
+- Old Babylonian period: earlier celestial omen materials and non-standard antecedents.
+- Second half of second millennium BCE: conventional placement of received-series formation; precise redaction history DISPUTED.
+- Seventh century BCE: dated Neo-Assyrian royal reports document observation, EAE citation, scholarly counsel, and some apotropaic measures.
+- Fifth century BCE–331 BCE: Yale NBC 7843 commentary witness, catalogued as Achaemenid period.
+- Seleucid period: continued copying and commentary, with tablet-specific chronology still requiring audit.
+
+Controlled terminology and agency rule: *iškaru* denotes an organized scholarly series; *ṭupšar Enūma Anu Enlil* is the professional designation “scribe of Enūma Anu Enlil.” Treat “protasis/apodosis” as modern analytical labels for conditional omen structure. Separate celestial sign, scribal interpretation, royal decision, and ritual response. The textual tradition's account of signs as divine communication is TRADITIONAL; its historical existence as a scribal framework is ATTESTED. Predictive efficacy and social reach beyond documented settings remain UNMEASURED.
+
+Relationship rule: EAE-to-royal-report citation and EAE-to-commentary exegesis are direct transmission where explicit quotations or source-text references are recorded. EAE and MUL.APIN belong to a shared scholarly environment but are distinct genres. Any broad EAE-to-Greek-astrology pathway remains UNMEASURED until specific intermediaries and technical transfers are demonstrated.
+
+## 14. Comparative research rules
 
 A shared symbol, number, geometric form, or vocabulary term is not by itself proof of historical transmission or common origin. Every proposed relationship must be classified as one of:
 - **Direct transmission:** documentary evidence of contact, borrowing, translation, or citation.
@@ -246,7 +272,7 @@ A shared symbol, number, geometric form, or vocabulary term is not by itself pro
 - **Later synthesis:** an author or movement deliberately combined earlier materials.
 - **Speculative correspondence:** an interpretive proposal lacking sufficient historical evidence.
 
-## 14. Evidence labels
+## 15. Evidence labels
 
 Use these labels on every claim:
 - `ATTESTED`: supported by primary evidence or reliable scholarship.
@@ -256,7 +282,7 @@ Use these labels on every claim:
 - `DISPUTED`: credible disagreement or unresolved textual/history question.
 - `UNMEASURED`: evidence not yet retrieved or assessed.
 
-## 15. Open compilation queue
+## 16. Open compilation queue
 
 1. Establish a controlled bibliography with editions, translators, publication dates, manuscript witnesses, and stable catalog records; reconcile PGM, GEMF, and PDM numbering with the published concordances.
 2. Retrieve primary texts in reliable editions and create per-work records.
