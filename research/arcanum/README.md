@@ -29,6 +29,7 @@
 | [14 Dorotheus of Sidon: Pentateuchos / Carmen astrologicum](14-dorotheus-sidon-pentateuchos.md) | Lost Greek five-book astrological poem; Pahlavi-mediated Arabic transmission and Greek/Latin fragments | Focused dossier; textual reconstruction and manuscript census open |
 | [15 Hephaestion of Thebes: Apotelesmatika](15-hephaistio-apotelesmatika.md) | Late-antique Greek compendium; general, natal, and electional astrology; Byzantine epitomes and manuscript transmission | Focused author-and-work dossier; manuscript collation and source mapping open |
 | [16 Marcus Manilius: Astronomica](16-manilius-astronomica.md) | Early imperial Latin didactic astrology; cosmology, zodiac, fate, medieval reception, and Renaissance print transmission | Focused author-and-work dossier; manuscript census and chronology disputed/open |
+| [17 Enūma Anu Enlil: Mesopotamian celestial omen series](17-enuma-anu-enlil-celestial-omens.md) | Akkadian celestial omen series; cuneiform witnesses, Neo-Assyrian royal reports, commentaries, and redaction history | Focused source-family dossier; tablet census and redaction chronology open |
 
 ## Evidence vocabulary
 
