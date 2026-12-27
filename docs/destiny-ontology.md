@@ -18,7 +18,7 @@ These are a conceptual analysis framework, not a claim that all beings or system
 
 PRIOR_EXISTENCE → TRANSITION → DUAT_PASSAGE → REMEMBRANCE → MAAT_EVALUATION → RENEWED_EXISTENCE
 
-The model is inspired by Kemetic funerary and afterlife concepts. It does not assert that the historical Duat tradition was a software architecture or that all ancient sources describe one uniform sequence.
+The model is inspired by Kemetic funerary and afterlife concepts. The companion adapter enforces this order as a separate state dimension alongside gestation. It does not assert that the historical Duat tradition was a software architecture or that all ancient sources describe one uniform sequence.
 
 ## Kemetic role correspondences
 
