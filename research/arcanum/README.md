@@ -30,6 +30,7 @@
 | [15 Hephaestion of Thebes: Apotelesmatika](15-hephaistio-apotelesmatika.md) | Late-antique Greek compendium; general, natal, and electional astrology; Byzantine epitomes and manuscript transmission | Focused author-and-work dossier; manuscript collation and source mapping open |
 | [16 Marcus Manilius: Astronomica](16-manilius-astronomica.md) | Early imperial Latin didactic astrology; cosmology, zodiac, fate, medieval reception, and Renaissance print transmission | Focused author-and-work dossier; manuscript census and chronology disputed/open |
 | [17 Enūma Anu Enlil: Mesopotamian celestial omen series](17-enuma-anu-enlil-celestial-omens.md) | Akkadian celestial omen series; cuneiform witnesses, Neo-Assyrian royal reports, commentaries, and redaction history | Focused source-family dossier; tablet census and redaction chronology open |
+| [18 MUL.APIN: Babylonian astronomical compendium](18-mul-apin-babylonian-astronomical-compendium.md) | Akkadian two-tablet compendium of stars, seasonal visibility, planetary periods, calendar schemes, and selected omens | Focused source dossier; witness collation and redaction chronology open |
 
 ## Evidence vocabulary
 
@@ -58,7 +59,7 @@
 
 1. Expand each dossier with chapter-level primary-text extracts and edition-specific citations.
 2. Add manuscript witnesses, textual variants, and translation comparisons. The Dionysian record now identifies Sinai Syr. 52 as the early Syriac witness while leaving codex-level collation open.
-3. Add source dossiers for astrology, grimoires, Sufism, and other traditions in their own contexts. The Greco-Egyptian magical formularies now have a focused source-family dossier; expand it through papyrus-level collation and the PGM/GEMF/PDM concordance. Expand existing dossiers through manuscript and primary-text collation.
+3. Deepen Mesopotamian astral sciences through tablet-level collation of EAE and MUL.APIN, then add distinct dossiers for Babylonian astronomical Diaries, mathematical astronomy, and the Astrolabes. Add astrology, grimoires, Sufism, and other traditions in their own cultural and textual contexts. Expand the PGM/GEMF/PDM concordance and existing dossiers through manuscript and primary-text collation.
 4. Build a concept index only after the source-level records exist.
 5. Build a chronology and transmission graph with evidence attached to every edge.
 6. Compare historical materials with the Nexus mandala ontology only in a separate correspondence layer.
