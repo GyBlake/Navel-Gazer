@@ -119,12 +119,14 @@ This is not a universal workflow applied identically in every period or location
 | Old Babylonian eclipse omen collections → later EAE eclipse tablets | **Direct transmission / redactional continuity (ATTESTED in part)** | Rochberg's textual comparison identifies earlier omen groupings and later canonical forms; individual tablet lineages require collation. |
 | EAE → Neo-Assyrian royal reports | **Direct citation and consultation (ATTESTED)** | Reports quote named EAE tablets and omens; SAA 8. |
 | EAE → later commentaries | **Direct exegetical transmission (ATTESTED)** | Yale CCP records P461268, P461229, P299300. |
-| EAE and MUL.APIN | **Shared scholarly environment; possible technical interaction** | Related astral sciences, but distinct genres and purposes. Do not call MUL.APIN a section of EAE. |
+| EAE and [MUL.APIN](18-mul-apin-babylonian-astronomical-compendium.md) | **Shared historical environment; possible technical interaction (INTERPRETIVE)** | Steele, *Cambridge History of Science*, “Celestial Observation,” pp. 17–20: MUL.APIN contains a small omen selection not identical to EAE; its astronomical content is consistent with EAE. Distinct compositions and genres; no blanket borrowing claim. |
 | Mesopotamian omen scholarship → Hellenistic horoscopic astrology | **Historical influence in broad terms; individual pathways require evidence** | Rochberg 2004 and specialist histories support a broad historical context; no single EAE-to-horoscope linear derivation is asserted. |
 | EAE → Greek astrology as a whole | **UNMEASURED / overbroad if stated generally** | Specific intermediaries, translations, and technical transfers must be demonstrated individually. |
 | EAE → Nexus Arcanum zodiac/program-shell ontology | **Speculative correspondence only** | A modern comparative proposal, not an ancient transmission claim. |
 
 ## 9. Chronology hooks
+
+Cross-corpus note: *MUL.APIN* is separately catalogued and edited as a two-tablet astronomical compendium; see dossier [18](18-mul-apin-babylonian-astronomical-compendium.md). Its schematic star-calendar material should not be conflated with dated observation reports or with EAE's conditional omen series.
 
 - **Old Babylonian period (second millennium BCE):** early celestial omen materials and non-standard antecedents; tablet-specific dates vary.
 - **Second half of second millennium BCE:** conventional scholarly placement for formation/standardization of the received EAE series; exact redactional chronology DISPUTED.
