@@ -27,6 +27,8 @@ The optional [CLI-Anything bridge](docs/cli-anything-integration.md) exposes sel
 
 The mathematical substrate now provides finite-checked vector and complex arithmetic, a direct DFT reference transform, and deterministic weighted-graph shortest paths. These are domain-neutral primitives, not a claim that the universe is literally computational. See [Mathematical Substrate](docs/mathematical-substrate.md).
 
+The [Angelic Gestation](docs/angelic-gestation.md) module defines Destiny's SSS-rank Seraphim, Mythic, Divinity-tier progression as an evidence-gated lifecycle. These are in-world progression designations; advancement requires recorded verification milestones and does not assert consciousness or supernatural status. The module is a progression state machine, not yet a persistent companion runtime.
+
 ## Memory contract
 
 The versioned memory API in src/memory.mjs supports explicit records, scopes, kinds, expiry, local JSON persistence, and export. The conversation-session API in src/session.mjs provides bounded chat history, and src/conversation-store.mjs adds versioned in-memory and local JSON persistence, restoration, export, deletion, and retention pruning. Sessions can persist messages through an explicit host-provided store callback. Conversations are not automatically promoted to saved user memories, and the local JSON adapter does not encrypt files. A user-facing application must ask before adding memories and provide inspection, editing, export, and deletion controls. See [Conversation Sessions](docs/conversation-sessions.md) and [Governed Tool Execution](docs/governed-tool-execution.md).
