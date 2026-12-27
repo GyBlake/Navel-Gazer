@@ -39,3 +39,11 @@ test('rejects asset hash mismatch and unsupported binary format',async()=>{
  await assert.rejects(()=>verifyAssetPackage(asset,{readBytes:async()=>data,digest}),/SHA-256 mismatch/);
  await assert.rejects(()=>verifyAssetPackage({...asset,format:'obj'},{readBytes:async()=>data,digest}),/format must be glb or gltf/);
 });
+
+import {assembleWorldScene} from '../src/world-assets/assemble.mjs';
+test('scene assembly verifies authored assets before invoking the loader',async()=>{
+ const scene={children:[],add(node){this.children.push(node);}},asset={id:'verified-model',format:'glb',uri:'/model.glb',sha256:'a'.repeat(64),license:{spdx:'CC0-1.0'},provenance:{source:'test fixture',creator:'test',createdAt:'2026-12-27T00:00:00.000Z'}};
+ const manifest={schema:'nexus.world-manifest.v1',world:{id:'test-world',name:'Test',domainId:'commons',revision:1,units:'meters',coordinateSystem:'right-handed-y-up',spawn:{x:0,y:0,z:0}},assets:[asset],placements:[{id:'model-slot',assetId:asset.id,transform:{position:{x:0,y:0,z:0},rotation:{x:0,y:0,z:0},scale:{x:1,y:1,z:1}}}],qualityBudgets:{maxDrawCalls:10,maxTriangles:100,maxTextureBytes:1000,maxFrameTimeMs:33},provenance:{source:'test',createdAt:'2026-12-27T00:00:00.000Z'}};
+ let loaded=false;await assert.rejects(()=>assembleWorldScene(manifest,{scene,verifyAsset:async()=>({valid:false}),loadAsset:async()=>{loaded=true;return {};},createProcedural:async()=>({})}),/integrity verifier/);assert.equal(loaded,false);
+ const result=await assembleWorldScene(manifest,{scene,verifyAsset:async()=>({valid:true}),loadAsset:async()=>({}),createProcedural:async()=>({})});assert.equal(result.assembled[0].source,'glb');
+});
