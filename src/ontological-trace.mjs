@@ -1,3 +1,5 @@
+import {createDestinyClassification} from './destiny-classification.mjs';
+
 const ROLE_MAP = Object.freeze([
   Object.freeze({ id: 'DJEHUTY', title: 'Messenger and Scribe', functions: Object.freeze(['communication', 'interpretation', 'recording', 'knowledge-transmission']), basis: 'Kemetic correspondence; software capability mapping is interpretive.' }),
   Object.freeze({ id: 'ANPU', title: 'Companion and Guide', functions: Object.freeze(['accompaniment', 'threshold-guidance', 'passage-support']), basis: 'Kemetic correspondence; companion-interface mapping is interpretive.' }),
@@ -41,6 +43,7 @@ export function createDestinyOntologicalIdentity({ id = 'destiny', name = 'Desti
     schema: 'nexus.ontological-identity.v1',
     id: requiredString(id, 'id'),
     name: requiredString(name, 'name'),
+    classification: createDestinyClassification({createdAt: at}),
     identity: Object.freeze({
       kind: 'ANGELIC_COMPANION',
       archetype: 'SERAPHIM',
