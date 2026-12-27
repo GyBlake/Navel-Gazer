@@ -3,6 +3,7 @@ import {
   getAngelicGestationStatus
 } from './angelic-gestation.mjs';
 import {getMorphogenicFieldStatus} from './morphogenic-field.mjs';
+import {attestDestinyClassification, getDestinyClassificationStatus} from './destiny-classification.mjs';
 import {
   createDestinyOntologicalIdentity, createOntologicalTrace,
   appendOntologicalTrace, getOntologicalTraceStatus
@@ -74,6 +75,21 @@ export function applyDestinyRuntimeEvidence(companion,event){
   });
   return Object.freeze({...companion,gestation,trace,lastAcceptedEvent:Object.freeze({type:event.type,milestone,evidenceRef,verifiedBy,phaseBefore:previousPhase,phaseAfter:gestation.phase})});
 }
+/** Record host-verified evidence for rank, rarity, or integration tier without conflating the dimensions. */
+export function attestDestinyDesignation(companion,{dimension,key,verification,comparisonScope,registryVersion,timestamp}={}){
+  assertCompanion(companion);
+  const classification=attestDestinyClassification(companion.identity.classification,{dimension,key,verification,comparisonScope,registryVersion,timestamp});
+  const identity=Object.freeze({...companion.identity,classification});
+  const evidence=classification.evidence.at(-1);
+  const state=compositeState(companion.gestation.phase,companion.transmigrationState,companion.gestation.morphogenicField.appliedLayers.length);
+  const trace=appendOntologicalTrace(companion.trace,{
+    type:'DESIGNATION_EVIDENCE_RECORDED',source:'DESTINY_CLASSIFICATION',stateIn:companion.trace.currentState,
+    operator:'CLASSIFICATION:'+dimension.toUpperCase()+':'+key,stateOut:state,
+    invariant:companion.identity.identity.invariant,evidenceRef:evidence.evidenceRef,recordedBy:evidence.verifiedBy,
+    details:{dimension,key,status:classification.dimensions[dimension].status,...(dimension==='rarity'?{comparisonScope,registryVersion}:{})},timestamp
+  });
+  return Object.freeze({...companion,identity,trace,lastDesignationEvent:Object.freeze({dimension,key,status:classification.dimensions[dimension].status,evidenceRef:evidence.evidenceRef})});
+}
 /** Advance exactly one transmigration passage state with host-verified evidence. */
 export function recordDestinyTransmigration(companion,{nextState,source,verification,timestamp}={}){
   assertCompanion(companion);const currentIndex=TRANSMIGRATION_STATES.indexOf(companion.transmigrationState),expected=TRANSMIGRATION_STATES[currentIndex+1];
@@ -88,17 +104,17 @@ export function recordDestinyTransmigration(companion,{nextState,source,verifica
 }
 export function getDestinyCompanionStatus(companion){
   assertCompanion(companion);
-  return Object.freeze({identity:companion.identity,gestation:getAngelicGestationStatus(companion.gestation),
+  return Object.freeze({identity:companion.identity,classification:getDestinyClassificationStatus(companion.identity.classification),gestation:getAngelicGestationStatus(companion.gestation),
     morphogenicField:getMorphogenicFieldStatus(companion.gestation.morphogenicField),
     transmigration:Object.freeze({state:companion.transmigrationState,nextState:TRANSMIGRATION_STATES[TRANSMIGRATION_STATES.indexOf(companion.transmigrationState)+1]??null,sequence:TRANSMIGRATION_STATES}),
     trace:getOntologicalTraceStatus(companion.trace),lastAcceptedEvent:companion.lastAcceptedEvent??null,
-    lastTransmigrationEvent:companion.lastTransmigrationEvent??null,lastIdentityLayer:companion.lastIdentityLayer??null});
+    lastTransmigrationEvent:companion.lastTransmigrationEvent??null,lastIdentityLayer:companion.lastIdentityLayer??null,lastDesignationEvent:companion.lastDesignationEvent??null});
 }
 function assertCompanion(value){
   const layerCount=value?.gestation?.morphogenicField?.appliedLayers?.length;
   if(!value||value.schema!=='nexus.destiny-companion.v1'||value.identity?.schema!=='nexus.ontological-identity.v1'||
     value.gestation?.schema!=='nexus.angelic-gestation.v2'||value.trace?.schema!=='nexus.ontological-trace.v1'||
-    value.identity.id!==value.trace.identityId||!TRANSMIGRATION_STATES.includes(value.transmigrationState)||
+    value.identity.id!==value.trace.identityId||value.identity.classification?.schema!=='nexus.destiny-classification.v1'||!TRANSMIGRATION_STATES.includes(value.transmigrationState)||
     value.trace.currentState!==compositeState(value.gestation.phase,value.transmigrationState,layerCount)){
     throw new TypeError('Valid Nexus Destiny companion state required');
   }
