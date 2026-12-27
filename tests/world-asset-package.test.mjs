@@ -25,7 +25,7 @@ test('rejects missing, extra, or tampered glTF dependencies',async()=>{
  await assert.rejects(()=>verifyAssetPackage(base,{readBytes:async()=>main,digest}),/Missing SHA-256/);
  const wrong={...base,dependencies:[{uri:'mesh.bin',sha256:'0'.repeat(64)}]};
  await assert.rejects(()=>verifyAssetPackage(wrong,{readBytes:async uri=>uri==='/model.gltf'?main:mesh,digest}),/mismatch/);
- const extra={...base,dependencies:[{uri:'unused.bin',sha256:digest(mesh)}]};
+ const extra={...base,dependencies:[{uri:'mesh.bin',sha256:digest(mesh)},{uri:'unused.bin',sha256:digest(mesh)}]};
  await assert.rejects(()=>verifyAssetPackage(extra,{readBytes:async()=>main,digest}),/not referenced/);
 });
 test('rejects unsafe dependency paths and unsupported glTF versions',async()=>{
