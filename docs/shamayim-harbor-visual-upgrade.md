@@ -66,7 +66,7 @@ The seven requested graphics criteria are now first-class scene acceptance crite
 ### Quality-tier behavior and performance gates
 
 - Desktop target: full bloom, 512px planar reflection, procedural PBR maps, high-detail instancing and shadow maps.
-- Constrained/mobile target: cap device pixel ratio, reduce bloom resolution/strength and reflection target size, and disable planar reflection when frame-time telemetry exceeds the manifest's 33.3ms budget.
+- Constrained/mobile target: cap device pixel ratio at 1.1 on compact/low-core devices, reduce bloom strength, use 256px planar reflection targets on narrow screens, and reduce shadow maps to 1024px. Runtime frame-time-based reflection shutdown remains a follow-up; telemetry must be measured before claiming the 33.3ms budget is met.
 - PASS/FAIL/UNMEASURED remains mandatory for draw calls, triangles, texture bytes and frame time. Visual claims remain UNMEASURED until a real browser capture and device test are recorded.
 - Clearcoat and PBR shading are material features, not proof of authored texture fidelity. The harbor remains procedural geometry until licensed GLB assets with provenance receipts are supplied.
 
