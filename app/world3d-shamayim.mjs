@@ -1,14 +1,34 @@
 // Shamayim Harbor: a procedural cinematic environment for the Nexus browser runtime.
+import {Reflector} from 'https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/objects/Reflector.js';
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 export function buildShamayimHarbor(root,T){
   const mat=(color,roughness=.55,metalness=.05,extra={})=>new T.MeshPhysicalMaterial({color,roughness,metalness,clearcoat:.22,clearcoatRoughness:.3,...extra});
   const gold=mat(0xd6ad62,.24,.78),stone=mat(0xc6b58e,.82),white=mat(0xf0e6cf,.3,.12),dark=mat(0x172a31,.35,.2),leaf=mat(0x174e42,.72),wood=mat(0x60452f,.75),glass=mat(0x7ec9dc,.14,.35,{transmission:.15,transparent:true,opacity:.88});
+  // Deterministic procedural PBR surface set: albedo, roughness and height detail.
+  function makeSurfaceSet(base,variation,repeatX=4,repeatY=4){
+    const size=128,canvas=document.createElement('canvas');canvas.width=canvas.height=size;const ctx=canvas.getContext('2d'),image=ctx.createImageData(size,size),height=new Uint8Array(size*size);let n=base>>>0;
+    const random=()=>((n=(n*1664525+1013904223)>>>0)/4294967296);
+    for(let i=0;i<size*size;i++){const grain=(random()-.5)*variation,vein=(Math.sin((i%size)*.21+Math.floor(i/size)*.035)+Math.sin(Math.floor(i/size)*.14))*.5;const v=clamp(vein*variation*.55+grain,-variation,variation),k=i*4;image.data[k]=clamp(((base>>16)&255)+v,0,255);image.data[k+1]=clamp(((base>>8)&255)+v,0,255);image.data[k+2]=clamp((base&255)+v,0,255);image.data[k+3]=255;height[i]=clamp(128+v*2+vein*variation,0,255);}
+    ctx.putImageData(image,0,0);const albedo=new T.CanvasTexture(canvas);albedo.colorSpace=T.SRGBColorSpace;albedo.wrapS=albedo.wrapT=T.RepeatWrapping;albedo.repeat.set(repeatX,repeatY);albedo.anisotropy=4;
+    const mapCanvas=document.createElement('canvas');mapCanvas.width=mapCanvas.height=size;const mapCtx=mapCanvas.getContext('2d'),rough=mapCtx.createImageData(size,size),bump=mapCtx.createImageData(size,size);
+    for(let i=0;i<size*size;i++){const k=i*4;rough.data[k]=rough.data[k+1]=rough.data[k+2]=clamp(180+random()*65,0,255);rough.data[k+3]=255;const v=height[i];bump.data[k]=bump.data[k+1]=bump.data[k+2]=v;bump.data[k+3]=255;}
+    mapCtx.putImageData(rough,0,0);const roughnessMap=new T.CanvasTexture(mapCanvas);roughnessMap.wrapS=roughnessMap.wrapT=T.RepeatWrapping;roughnessMap.repeat.set(repeatX,repeatY);
+    const bumpCanvas=document.createElement('canvas');bumpCanvas.width=bumpCanvas.height=size;bumpCanvas.getContext('2d').putImageData(bump,0,0);const bumpMap=new T.CanvasTexture(bumpCanvas);bumpMap.wrapS=bumpMap.wrapT=T.RepeatWrapping;bumpMap.repeat.set(repeatX,repeatY);
+    return {map:albedo,roughnessMap,bumpMap};
+  }
+  Object.assign(stone,makeSurfaceSet(0xc6b58e,17,5,5),{bumpScale:.075,roughness:.84,clearcoat:.08});
+  Object.assign(wood,makeSurfaceSet(0x60452f,24,3,7),{bumpScale:.12,roughness:.72,clearcoat:.12});
+
   const add=(geo,m,x,y,z,parent=root)=>{const o=new T.Mesh(geo,m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o;};
   const group=(x=0,y=0,z=0,parent=root)=>{const g=new T.Group();g.position.set(x,y,z);parent.add(g);return g;};
   // Deep lagoon with a moving, Fresnel-lit surface.
   const waterGeo=new T.PlaneGeometry(260,220,100,100);waterGeo.rotateX(-Math.PI/2);
   const water=new T.MeshPhysicalMaterial({color:0x087d91,roughness:.19,metalness:.32,clearcoat:1,clearcoatRoughness:.08,transparent:true,opacity:.94});
   const sea=add(waterGeo,water,0,-.72,-35);sea.receiveShadow=true;
+  // Planar water reflection, kept at a bounded 512px target for browser budgets.
+  const reflection=new Reflector(new T.PlaneGeometry(170,130),{clipBias:.003,textureWidth:512,textureHeight:512,color:0x8bbfc2});
+  reflection.rotation.x=-Math.PI/2;reflection.position.set(0,-.635,-35);reflection.renderOrder=1;root.add(reflection);
+
   const waveGeo=new T.PlaneGeometry(230,190,110,90);waveGeo.rotateX(-Math.PI/2);
   const waveMat=new T.ShaderMaterial({transparent:true,uniforms:{uTime:{value:0},uDeep:{value:new T.Color(0x063c58)},uShallow:{value:new T.Color(0x27c7c1)}},vertexShader:`uniform float uTime; varying vec3 vWorld; varying float vWave; void main(){vec3 p=position; float w=sin(p.x*.12+uTime*1.1)*.11+cos(p.y*.16-uTime*.8)*.075+sin((p.x+p.y)*.055+uTime*.65)*.09; p.y+=w; vWave=w; vec4 world=modelMatrix*vec4(p,1.0); vWorld=world.xyz; gl_Position=projectionMatrix*viewMatrix*world;}`,fragmentShader:`uniform vec3 uDeep; uniform vec3 uShallow; uniform float uTime; varying vec3 vWorld; varying float vWave; void main(){float bands=sin(vWorld.x*.24+vWorld.z*.17+uTime*1.7)*.5+.5; float fres=pow(1.0-abs(normalize(cross(dFdx(vWorld),dFdy(vWorld))).y),2.0); vec3 c=mix(uDeep,uShallow,clamp(.25+bands*.24+fres*.42,0.0,1.0)); float glint=smoothstep(.94,1.0,sin(vWorld.x*.9+vWorld.z*.7+uTime*2.0)*.5+.5); c+=vec3(.55,.8,.72)*glint*.38; gl_FragColor=vec4(c,.72);}`,side:T.DoubleSide,depthWrite:false});
   const waves=add(waveGeo,waveMat,0,-.57,-35);waves.renderOrder=2;
@@ -52,10 +72,10 @@ export function buildShamayimHarbor(root,T){
   const tail=group(-5.1,0,0,dolphin);const fluke1=add(new T.ConeGeometry(1.1,3.4,4),crystal,-.7,.65,.8,tail);fluke1.rotation.z=-.9;const fluke2=add(new T.ConeGeometry(1.1,3.4,4),crystal,-.7,.65,-.8,tail);fluke2.rotation.z=-.9;
   // Gold filigree, luminous seams and floating motes.
   for(let i=0;i<7;i++){const line=add(new T.TorusGeometry(1,.035,6,64),gold,-2.8+i*.9,.15,0,dolphin);line.scale.set(1.1,1.65,.8);line.rotation.y=Math.PI/2;}
-  const motesGeo=new T.BufferGeometry(),motes=[];for(let i=0;i<160;i++){const a=rnd()*Math.PI*2,r=3+rnd()*8;motes.push(Math.cos(a)*r, rnd()*8-2, Math.sin(a)*r-12);}motesGeo.setAttribute('position',new T.Float32BufferAttribute(motes,3));const motesObj=new T.Points(motesGeo,new T.PointsMaterial({color:0x9deeff,size:.22,transparent:true,opacity:.85}));root.add(motesObj);
+  const moteGeometry=new T.IcosahedronGeometry(.095,1),moteMaterial=new T.MeshBasicMaterial({color:0x9deeff}),motesObj=new T.InstancedMesh(moteGeometry,moteMaterial,160),moteDummy=new T.Object3D();for(let i=0;i<160;i++){const a=rnd()*Math.PI*2,r=3+rnd()*8;moteDummy.position.set(Math.cos(a)*r,rnd()*8-2,Math.sin(a)*r-12);const s=.45+rnd()*1.1;moteDummy.scale.setScalar(s);moteDummy.updateMatrix();motesObj.setMatrixAt(i,moteDummy.matrix);}motesObj.instanceMatrix.needsUpdate=true;root.add(motesObj);
   // Reflected light columns and foreground glimmer.
-  for(let i=0;i<8;i++){const x=-30+i*8;const beam=add(new T.CylinderGeometry(.06,.42,24,12,1,true),new T.MeshBasicMaterial({color:0x6ac8db,transparent:true,opacity:.07,side:T.DoubleSide}),x,11,-51);beam.material.depthWrite=false;}
+  const beamMaterial=new T.ShaderMaterial({transparent:true,depthWrite:false,side:T.DoubleSide,uniforms:{uColor:{value:new T.Color(0x72d9e8)},uPulse:{value:0}},vertexShader:'varying vec3 vLocal;void main(){vLocal=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',fragmentShader:'uniform vec3 uColor;uniform float uPulse;varying vec3 vLocal;void main(){float radial=1.0-smoothstep(.08,.5,abs(vLocal.x));float vertical=smoothstep(-.5,-.35,vLocal.y)*(1.0-smoothstep(.35,.5,vLocal.y));float shafts=pow(max(0.0,sin(vLocal.y*22.0+uPulse)*.5+.5),5.0);float alpha=(.025+shafts*.045)*radial*vertical;gl_FragColor=vec4(uColor,alpha);}' });for(let i=0;i<8;i++){const x=-30+i*8;const beam=add(new T.CylinderGeometry(.06,.42,24,16,12,true),beamMaterial,x,11,-51);beam.material.depthWrite=false;}
   const glows=[];for(const [x,z] of [[-21,-24],[19,-29],[-38,-42],[38,-44]]){const l=new T.PointLight(0x5bcde5,12,28);l.position.set(x,5,z);root.add(l);glows.push(l);}
-  root.userData.harborUpdate=(dt,t)=>{waveMat.uniforms.uTime.value=t;waves.position.y=-.55+Math.sin(t*.7)*.025;dolphin.position.y=4+Math.sin(t*1.25)*.7;dolphin.position.x=11+Math.sin(t*.32)*1.3;dolphin.rotation.z=Math.sin(t*.8)*.035;tail.rotation.y=Math.sin(t*2.1)*.34;for(let i=0;i<boats.length;i++){boats[i].position.y=-.15+Math.sin(t*.8+i)*.08;boats[i].rotation.z=Math.sin(t*.5+i)*.018;}for(let i=0;i<glows.length;i++)glows[i].intensity=10+Math.sin(t*1.7+i)*3;};
+  root.userData.harborUpdate=(dt,t)=>{waveMat.uniforms.uTime.value=t;beamMaterial.uniforms.uPulse.value=t;waves.position.y=-.55+Math.sin(t*.7)*.025;dolphin.position.y=4+Math.sin(t*1.25)*.7;dolphin.position.x=11+Math.sin(t*.32)*1.3;dolphin.rotation.z=Math.sin(t*.8)*.035;tail.rotation.y=Math.sin(t*2.1)*.34;for(let i=0;i<boats.length;i++){boats[i].position.y=-.15+Math.sin(t*.8+i)*.08;boats[i].rotation.z=Math.sin(t*.5+i)*.018;}for(let i=0;i<glows.length;i++)glows[i].intensity=10+Math.sin(t*1.7+i)*3;};
   return {dolphin,water:waves,city,palace};
 }
