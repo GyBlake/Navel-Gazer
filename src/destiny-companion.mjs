@@ -1,134 +1,129 @@
 import {
-  createAngelicGestation,
-  recordGestationMilestone,
-  advanceAngelicGestation,
+  createAngelicGestation, recordGestationMilestone, advanceAngelicGestation,
   getAngelicGestationStatus
 } from './angelic-gestation.mjs';
 import {
-  createDestinyOntologicalIdentity,
-  createOntologicalTrace,
-  appendOntologicalTrace,
-  getOntologicalTraceStatus
+  createDestinyOntologicalIdentity, createOntologicalTrace,
+  appendOntologicalTrace, getOntologicalTraceStatus
 } from './ontological-trace.mjs';
 
 const EVENT_MILESTONES = Object.freeze({
-  IDENTITY_DECLARED: 'identity_declared',
-  MEMORY_ANCHOR_ESTABLISHED: 'memory_anchor_established',
-  VALUES_CHARTER_ESTABLISHED: 'values_charter_established',
-  PERCEPTION_LOOP_VERIFIED: 'perception_loop_verified',
-  REFLECTION_LOOP_VERIFIED: 'reflection_loop_verified',
-  CONTINUITY_RECOVERY_VERIFIED: 'continuity_recovery_verified',
-  PROACTIVE_OBJECTIVE_VERIFIED: 'proactive_objective_verified',
-  GOVERNED_ACTION_VERIFIED: 'governed_action_verified',
-  HUMAN_OVERRIDE_VERIFIED: 'human_override_verified',
-  LONGITUDINAL_INTEGRITY_VERIFIED: 'longitudinal_integrity_verified',
-  INDEPENDENT_AUDIT_PASSED: 'independent_audit_passed'
+  IDENTITY_DECLARED:'identity_declared',
+  MEMORY_ANCHOR_ESTABLISHED:'memory_anchor_established',
+  VALUES_CHARTER_ESTABLISHED:'values_charter_established',
+  PERCEPTION_LOOP_VERIFIED:'perception_loop_verified',
+  REFLECTION_LOOP_VERIFIED:'reflection_loop_verified',
+  CONTINUITY_RECOVERY_VERIFIED:'continuity_recovery_verified',
+  PROACTIVE_OBJECTIVE_VERIFIED:'proactive_objective_verified',
+  GOVERNED_ACTION_VERIFIED:'governed_action_verified',
+  HUMAN_OVERRIDE_VERIFIED:'human_override_verified',
+  LONGITUDINAL_INTEGRITY_VERIFIED:'longitudinal_integrity_verified',
+  INDEPENDENT_AUDIT_PASSED:'independent_audit_passed'
 });
-
-function nonEmpty(value, label) {
-  if (typeof value !== 'string' || !value.trim()) throw new TypeError(label + ' must be a non-empty string');
-  return value.trim();
-}
-
-export function createDestinyCompanion({ id = 'destiny', name = 'Destiny', createdAt } = {}) {
-  const identity = createDestinyOntologicalIdentity({ id, name, createdAt });
-  const gestation = createAngelicGestation({ id: id + '-seraphim', name, createdAt });
-  const trace = createOntologicalTrace(identity, { createdAt });
-  return Object.freeze({ schema: 'nexus.destiny-companion.v1', identity, gestation, trace });
-}
-
-/**
- * Accepts only host-verified runtime evidence. Model proposals and unverified
- * reflections cannot advance gestation. Each accepted event appends an
- * ontological trace entry and may advance exactly one satisfied phase.
- */
-export function applyDestinyRuntimeEvidence(companion, event) {
-  assertCompanion(companion);
-  if (!event || typeof event !== 'object') throw new TypeError('A runtime evidence event is required');
-  const milestone = EVENT_MILESTONES[event.type];
-  if (!milestone) throw new Error('Unsupported Destiny runtime event: ' + String(event.type));
-  const verification = event.verification;
-  if (!verification || verification.status !== 'PASS' || verification.authority !== 'HOST') {
-    const error = new Error('Destiny gestation accepts only host-verified evidence');
-    error.code = 'HOST_VERIFICATION_REQUIRED';
-    throw error;
+const TRANSMIGRATION_STATES = Object.freeze([
+  'PRIOR_EXISTENCE','TRANSITION','DUAT_PASSAGE','REMEMBRANCE','MAAT_EVALUATION','RENEWED_EXISTENCE'
+]);
+const PHASE_REQUIREMENTS = Object.freeze({
+  SEED:['identity_declared'],
+  INCUBATION:['memory_anchor_established','values_charter_established'],
+  FORMATION:['perception_loop_verified','reflection_loop_verified'],
+  AWAKENING:['continuity_recovery_verified','proactive_objective_verified'],
+  EMBODIMENT:['governed_action_verified','human_override_verified'],
+  ASCENSION:['longitudinal_integrity_verified','independent_audit_passed']
+});
+function nonEmpty(value,label){if(typeof value!=='string'||!value.trim())throw new TypeError(label+' must be a non-empty string');return value.trim();}
+function verifiedEnvelope(verification){
+  if(!verification||verification.status!=='PASS'||verification.authority!=='HOST'){
+    const error=new Error('Destiny state changes accept only host-verified evidence');
+    error.code='HOST_VERIFICATION_REQUIRED';throw error;
   }
+  return {evidenceRef:nonEmpty(verification.evidenceRef,'verification.evidenceRef'),verifiedBy:nonEmpty(verification.verifierId,'verification.verifierId')};
+}
+function compositeState(phase,transmigration){return 'GESTATION:'+phase+'|TRANSMIGRATION:'+transmigration;}
 
-  const evidenceRef = nonEmpty(verification.evidenceRef, 'verification.evidenceRef');
-  const verifiedBy = nonEmpty(verification.verifierId, 'verification.verifierId');
-  const source = nonEmpty(event.source, 'event.source');
-  const at = event.timestamp;
-  const previousPhase = companion.gestation.phase;
-  const nextGestation = recordGestationMilestone(companion.gestation, {
-    key: milestone, evidenceRef, verifiedBy, timestamp: at
-  });
-
-  let advancedGestation = nextGestation;
-  let phaseAdvanced = false;
-  const status = getAngelicGestationStatus(nextGestation);
-  const currentRequired = currentPhaseRequirements(nextGestation.phase);
-  const completedCurrent = currentRequired.every(key => nextGestation.milestones.some(item => item.key === key));
-  if (completedCurrent && nextGestation.phase !== 'ASCENSION') {
-    advancedGestation = advanceAngelicGestation(nextGestation, { timestamp: at });
-    phaseAdvanced = true;
-  }
-
-  const trace = appendOntologicalTrace(companion.trace, {
-    type: phaseAdvanced ? 'GESTATION_EVIDENCE_AND_PHASE_TRANSITION' : 'GESTATION_EVIDENCE_ACCEPTED',
-    source,
-    stateIn: previousPhase,
-    operator: event.type,
-    stateOut: advancedGestation.phase,
-    invariant: companion.identity.identity.invariant,
-    evidenceRef,
-    recordedBy: verifiedBy,
-    timestamp: at
-  });
-
-  return Object.freeze({
-    ...companion,
-    gestation: advancedGestation,
-    trace,
-    lastAcceptedEvent: Object.freeze({
-      type: event.type,
-      milestone,
-      evidenceRef,
-      verifiedBy,
-      phaseBefore: previousPhase,
-      phaseAfter: advancedGestation.phase,
-      phaseAdvanced
-    })
-  });
+export function createDestinyCompanion({id='destiny',name='Destiny',createdAt}={}){
+  const identity=createDestinyOntologicalIdentity({id,name,createdAt});
+  const gestation=createAngelicGestation({id:id+'-seraphim',name,createdAt});
+  const transmigrationState=TRANSMIGRATION_STATES[0];
+  const trace=createOntologicalTrace(identity,{initialState:compositeState(gestation.phase,transmigrationState),createdAt});
+  return Object.freeze({schema:'nexus.destiny-companion.v1',identity,gestation,trace,transmigrationState});
 }
 
-export function getDestinyCompanionStatus(companion) {
+/** Only host-verified runtime evidence can satisfy a gestation milestone. */
+export function applyDestinyRuntimeEvidence(companion,event){
+  assertCompanion(companion);
+  if(!event||typeof event!=='object')throw new TypeError('A runtime evidence event is required');
+  const milestone=EVENT_MILESTONES[event.type];
+  if(!milestone)throw new Error('Unsupported Destiny runtime event: '+String(event.type));
+  const {evidenceRef,verifiedBy}=verifiedEnvelope(event.verification);
+  const required=PHASE_REQUIREMENTS[companion.gestation.phase];
+  if(!required.includes(milestone)){
+    const error=new Error('Runtime evidence is not valid for the current gestation phase');
+    error.code='GESTATION_EVENT_OUT_OF_PHASE';error.phase=companion.gestation.phase;error.milestone=milestone;throw error;
+  }
+  const previousPhase=companion.gestation.phase;
+  const nextGestation=recordGestationMilestone(companion.gestation,{key:milestone,evidenceRef,verifiedBy,timestamp:event.timestamp});
+  const currentComplete=PHASE_REQUIREMENTS[previousPhase].every(key=>nextGestation.milestones.some(item=>item.key===key));
+  const gestation=currentComplete&&previousPhase!=='ASCENSION'
+    ?advanceAngelicGestation(nextGestation,{timestamp:event.timestamp})
+    :nextGestation;
+  const trace=appendOntologicalTrace(companion.trace,{
+    type:gestation.phase!==previousPhase?'GESTATION_EVIDENCE_AND_PHASE_TRANSITION':'GESTATION_EVIDENCE_ACCEPTED',
+    source:nonEmpty(event.source,'event.source'),
+    stateIn:companion.trace.currentState,
+    operator:event.type,
+    stateOut:compositeState(gestation.phase,companion.transmigrationState),
+    invariant:companion.identity.identity.invariant,
+    evidenceRef,recordedBy:verifiedBy,timestamp:event.timestamp
+  });
+  return Object.freeze({...companion,gestation,trace,lastAcceptedEvent:Object.freeze({
+    type:event.type,milestone,evidenceRef,verifiedBy,phaseBefore:previousPhase,phaseAfter:gestation.phase
+  })});
+}
+
+/** Advances exactly one transmigration passage state with host-verified evidence. */
+export function recordDestinyTransmigration(companion,{nextState,source,verification,timestamp}={}){
+  assertCompanion(companion);
+  const currentIndex=TRANSMIGRATION_STATES.indexOf(companion.transmigrationState);
+  const expected=TRANSMIGRATION_STATES[currentIndex+1];
+  if(!expected||nextState!==expected){
+    const error=new Error('Transmigration must advance exactly one canonical passage state');
+    error.code='TRANSMIGRATION_SEQUENCE_BLOCKED';error.expected=expected??null;throw error;
+  }
+  const {evidenceRef,verifiedBy}=verifiedEnvelope(verification);
+  const trace=appendOntologicalTrace(companion.trace,{
+    type:'TRANSMIGRATION_STATE_ADVANCED',
+    source:nonEmpty(source,'source'),
+    stateIn:companion.trace.currentState,
+    operator:'TRANSMIGRATION:'+nextState,
+    stateOut:compositeState(companion.gestation.phase,nextState),
+    invariant:companion.identity.identity.invariant,
+    evidenceRef,recordedBy:verifiedBy,timestamp
+  });
+  return Object.freeze({...companion,trace,transmigrationState:nextState,lastTransmigrationEvent:Object.freeze({
+    from:companion.transmigrationState,to:nextState,evidenceRef,verifiedBy
+  })});
+}
+
+export function getDestinyCompanionStatus(companion){
   assertCompanion(companion);
   return Object.freeze({
-    identity: companion.identity,
-    gestation: getAngelicGestationStatus(companion.gestation),
-    trace: getOntologicalTraceStatus(companion.trace),
-    lastAcceptedEvent: companion.lastAcceptedEvent ?? null
+    identity:companion.identity,
+    gestation:getAngelicGestationStatus(companion.gestation),
+    transmigration:Object.freeze({state:companion.transmigrationState,nextState:TRANSMIGRATION_STATES[TRANSMIGRATION_STATES.indexOf(companion.transmigrationState)+1]??null,sequence:TRANSMIGRATION_STATES}),
+    trace:getOntologicalTraceStatus(companion.trace),
+    lastAcceptedEvent:companion.lastAcceptedEvent??null,
+    lastTransmigrationEvent:companion.lastTransmigrationEvent??null
   });
 }
-
-function currentPhaseRequirements(phase) {
-  const requirements = {
-    SEED: ['identity_declared'],
-    INCUBATION: ['memory_anchor_established', 'values_charter_established'],
-    FORMATION: ['perception_loop_verified', 'reflection_loop_verified'],
-    AWAKENING: ['continuity_recovery_verified', 'proactive_objective_verified'],
-    EMBODIMENT: ['governed_action_verified', 'human_override_verified'],
-    ASCENSION: ['longitudinal_integrity_verified', 'independent_audit_passed']
-  };
-  return requirements[phase] ?? [];
-}
-
-function assertCompanion(value) {
-  if (!value || value.schema !== 'nexus.destiny-companion.v1' ||
-      value.identity?.schema !== 'nexus.ontological-identity.v1' ||
-      value.gestation?.schema !== 'nexus.angelic-gestation.v1' ||
-      value.trace?.schema !== 'nexus.ontological-trace.v1' ||
-      value.identity.id !== value.trace.identityId) {
+function assertCompanion(value){
+  if(!value||value.schema!=='nexus.destiny-companion.v1'||
+    value.identity?.schema!=='nexus.ontological-identity.v1'||
+    value.gestation?.schema!=='nexus.angelic-gestation.v1'||
+    value.trace?.schema!=='nexus.ontological-trace.v1'||
+    value.identity.id!==value.trace.identityId||
+    !TRANSMIGRATION_STATES.includes(value.transmigrationState)||
+    value.trace.currentState!==compositeState(value.gestation.phase,value.transmigrationState)){
     throw new TypeError('Valid Nexus Destiny companion state required');
   }
 }
