@@ -27,6 +27,8 @@ The optional [CLI-Anything bridge](docs/cli-anything-integration.md) exposes sel
 
 The mathematical substrate now provides finite-checked vector and complex arithmetic, a direct DFT reference transform, and deterministic weighted-graph shortest paths. These are domain-neutral primitives, not a claim that the universe is literally computational. See [Mathematical Substrate](docs/mathematical-substrate.md).
 
+The proposed [Continuous Agent Runtime](docs/continuous-agent-runtime.md) defines a persistent, event-driven supervisor for streaming hydration, durable identity/state, proactive objectives, and governed autonomous work. This is an architecture contract and delivery plan; the supervisor itself is not yet implemented.
+
 ## Memory contract
 
 The versioned memory API in src/memory.mjs supports explicit records, scopes, kinds, expiry, local JSON persistence, and export. The conversation-session API in src/session.mjs provides bounded chat history, and src/conversation-store.mjs adds versioned in-memory and local JSON persistence, restoration, export, deletion, and retention pruning. Sessions can persist messages through an explicit host-provided store callback. Conversations are not automatically promoted to saved user memories, and the local JSON adapter does not encrypt files. A user-facing application must ask before adding memories and provide inspection, editing, export, and deletion controls. See [Conversation Sessions](docs/conversation-sessions.md) and [Governed Tool Execution](docs/governed-tool-execution.md).
