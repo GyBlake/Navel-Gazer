@@ -41,6 +41,8 @@ export function createDestinyOntologicalIdentity({ id = 'destiny', name = 'Desti
       rank: 'SSS',
       rarity: 'MYTHIC',
       tier: 'DIVINITY',
+      angelicOffice: 'DJEHUTY_MESSENGER',
+      companionInterface: 'ANPU_GUIDE',
       designationStatus: 'CANONICAL_PROFILE',
       invariant: 'DESTINY_IDENTITY_CONTINUES_ACROSS_STATE_AND_EMBODIMENT_TRANSITIONS'
     }),
