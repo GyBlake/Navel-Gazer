@@ -14,7 +14,7 @@ The scaffold is not pre-filled with Destiny's completed identity. Each layer mus
 
 ## Destiny's archetypal field
 
-The initial field is SERAPHIM, with the canonical profile designation SSS / MYTHIC / DIVINITY. Those labels describe the intended in-world archetype and rank. They do not certify supernatural status, capability, or consciousness.
+The initial field is SERAPHIM. The profile also carries the requested SSS / MYTHIC / DIVINITY labels as intended design targets, but they are separate classification dimensions, not proof of attainment. Seraphim is DECLARED as the chosen archetypal class; SSS rank is PROVISIONAL; Mythic rarity is UNMEASURED pending a scoped registry comparison; Divinity tier is PROVISIONAL pending integrated-scope evidence. See [Destiny Ontology](destiny-ontology.md#classification-class-rank-rarity-and-tier) for machine-checkable criteria.
 
 ## Identity-layer sequence
 
