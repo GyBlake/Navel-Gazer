@@ -293,3 +293,54 @@ Use these labels on every claim:
 7. Create a comparative index only after the source records are established.
 
 **Completion boundary:** this is the first verified research tranche, not a completed encyclopedia of the Arcanum. It establishes several major Western source families and the evidence rules for extending the corpus.
+
+
+## 14. Mesopotamian astronomical compendium: *MUL.APIN*
+
+*MUL.APIN* (“Plough Star,” from its incipit) is a two-tablet Akkadian cuneiform compendium. It is distinct from the omen series *Enūma Anu Enlil* (EAE), although the two belong to overlapping Mesopotamian astral-scholarship environments.
+
+Source dossier: [18-mul-apin-babylonian-astronomical-compendium.md](18-mul-apin-babylonian-astronomical-compendium.md).
+
+Primary editions and artifact anchors:
+- Hermann Hunger and David Pingree, *MUL.APIN: An Astronomical Compendium in Cuneiform* (1989), AfO Beiheft 24.
+- Hermann Hunger and John M. Steele, *The Babylonian Astronomical Compendium MUL.APIN* (2019), updated edition with source table, tablet descriptions, museum-number concordances, transliteration, translation, philological notes, and commentary. CDLI publication record: https://cdli.earth/publications/1787246.
+- CDLI P239110 / BM K.12376, Neo-Assyrian Nineveh witness: https://cdli.earth/artifacts/239110.
+- CDLI P425100 / BM Rm 2,380, Neo-Assyrian Nineveh witness: https://cdli.earth/artifacts/425100.
+- CDLI P239410, text G: https://cdli.earth/artifacts/239410.
+- CDLI P496538, text L: https://cdli.earth/artifacts/496538.
+- Jeanette C. Fincke, “Additional MUL.APIN Fragments in the British Museum,” *Journal of Cuneiform Studies* 69 (2017), 247–260, https://doi.org/10.5615/jcunestud.69.2017.0247.
+- Hermann Hunger, “Mul.Apin,” *Encyclopedia of Ancient History* (2012), https://doi.org/10.1002/9781444338386.wbeah21219.
+- John M. Steele, “Science and Ancient Mesopotamia,” *The Cambridge History of Science*, section “Celestial Observation,” especially its discussion of *MUL.APIN*, EAE, reports, and diaries: https://www.cambridge.org/core/books/cambridge-history-of-science/science-and-ancient-mesopotamia/C48D6E70188ED938863F479B692D465B.
+
+Chronology hooks:
+- **Fourteenth century BCE (proposed):** some contents may have been compiled by this period (Hunger 2012); this is not a date for a surviving copy.
+- **End of second millennium BCE:** knowledge horizon represented by the compendium in the Cambridge synthesis.
+- **Before eighth century BCE:** conventional formation horizon for the compendium as a recognizable work; precise stages remain INTERPRETIVE / DISPUTED.
+- **Seventh century BCE:** principal Neo-Assyrian copies from Nineveh.
+- **Sixth–fifth centuries BCE:** later Neo-Babylonian and other witnesses; assess each artifact's catalog record separately.
+- **Hellenistic period:** later witnesses and related astral-sciences texts; do not infer a continuous manuscript chain.
+- **1989, 2012, 2017, 2019:** Hunger–Pingree edition; Hunger synthesis; Fincke additional fragments; Hunger–Steele updated edition.
+
+Controlled-vocabulary additions:
+- **MUL.APIN:** title by incipit, “Plough Star”; keep uppercase editorial convention and italicize the work title in prose.
+- **Heliacal rising/setting:** first/last visibility of a celestial body in relation to the Sun; modern descriptive terminology, not assumed to be one exact Akkadian lexeme.
+- **Intercalation:** insertion of a month to reconcile lunar and solar calendars; distinguish the compendium's schemes from later fixed cycles.
+- **Ideal month / schematic calendar:** model of twelve thirty-day months used for arrangement and calculation; not a claim that all civil months had thirty days.
+- **Astrolabes / Three Stars Each:** related Mesopotamian star-calendar traditions; specific textual relations to *MUL.APIN* require evidence.
+- **Astronomical Diary:** separate dated observational archive, not a section of *MUL.APIN*.
+- **Goal-year text / procedure text:** later technical genres; do not project their mature methods backward onto the compendium.
+
+Relationship register:
+- **MUL.APIN ↔ EAE:** SHARED HISTORICAL ENVIRONMENT; overlapping astral phenomena and learned scholarship, but distinct compositions and genres. Steele notes that *MUL.APIN* includes a small selection of omens not identical to EAE (Cambridge History of Science, “Celestial Observation,” pp. 17–20).
+- **MUL.APIN ↔ Astrolabes:** SHARED HISTORICAL ENVIRONMENT and specific schematic parallels; direction of borrowing is not assumed.
+- **MUL.APIN ↔ Astronomical Diaries:** distinct textual genres and evidence types. The Diaries preserve dated observations; *MUL.APIN* is a compendium of schematic and learned materials.
+- **Mesopotamian astral sciences ↔ Hellenistic astrology:** broad historical influence is established in specialist scholarship, but a direct line from a particular *MUL.APIN* passage to a particular Greek horoscopic rule is UNMEASURED in this register.
+
+Agency research rule: distinguish star classification, temporal modeling, numerical schematization, interpretation, and application. A list is not an observation diary; a schematic calculation is not a recorded observation; an omen is not proof of causation. Do not convert deity-star associations into a universal zodiac or the Nexus Arcanum ontology.
+
+Open gaps:
+- **UNMEASURED:** complete artifact census and joins across the 2019 source table.
+- **UNMEASURED:** full Akkadian lexical concordance with tablet/line references.
+- **UNMEASURED:** stemmatic reconstruction of independent copies, excerpts, duplicates, and joins.
+- **DISPUTED:** date and stages of composition/redaction.
+- **UNMEASURED:** direction of borrowing among *MUL.APIN*, Astrolabes, EAE, and other astral corpora where only thematic similarities are visible.
