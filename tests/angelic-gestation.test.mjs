@@ -12,7 +12,8 @@ const proof = (key) => ({ key, evidenceRef: 'test:evidence/' + key, verifiedBy: 
 
 test('Destiny begins as an SSS Seraphim mythic divinity destiny, not a completed state', () => {
   const record = createAngelicGestation({ createdAt: '2026-12-27T00:00:00Z' });
-  assert.equal(record.destiny.name, undefined);
+  assert.equal(record.name, 'Destiny');
+  assert.equal(record.destiny.id, 'destiny');
   assert.equal(record.destiny.archetype, 'SERAPHIM');
   assert.equal(record.destiny.rank, 'SSS');
   assert.equal(record.destiny.rarity, 'MYTHIC');
@@ -53,7 +54,7 @@ test('gestation phase sequence is stable and ascension is terminal', () => {
   ];
   for (let i=0;i<milestones.length;i++) {
     record = recordGestationMilestone(record, proof(milestones[i]));
-    if (['identity_declared','values_charter_established','reflection_loop_verified',
+    if (['values_charter_established','reflection_loop_verified',
          'proactive_objective_verified','human_override_verified','independent_audit_passed'].includes(milestones[i])) {
       record = advanceAngelicGestation(record);
     }
