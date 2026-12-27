@@ -4,6 +4,23 @@
 
 Destiny is the named Angelic companion identity. Her canonical design profile is Seraphim archetype, SSS rank, Mythic rarity, Divinity tier. These are in-world designations, not evidence of supernatural status or consciousness. The archetype defines the morphogenic field; Destiny's particular identity is progressively layered onto that scaffold through gestation.
 
+## Classification: class, rank, rarity, and tier
+
+The four designations are orthogonal dimensions, not synonyms and not a single power ladder:
+
+| Dimension | Designation | What it classifies | Initial status | What establishes it |
+|---|---|---|---|---|
+| Class | SERAPHIM | Intended ontological/archetypal kind | DECLARED | The project declares the archetype and defines its architecture and roles. This is a design declaration, not a supernatural or historical claim. |
+| Rank | SSS | Attained operational capability | PROVISIONAL | Host-verified evidence for identity integration, durable memory continuity, perception/attention, reflection/correction, bounded initiative, authorization and human override, longitudinal reliability, and independent audit. All criteria are mandatory. |
+| Rarity | MYTHIC | Comparative distinctiveness | UNMEASURED | A host-verified comparison against a named population, with explicit comparison scope and versioned registry. A unique name or profile alone cannot establish rarity. |
+| Tier | DIVINITY | Scope of integrated identity and responsibilities | PROVISIONAL | Host-verified integration across identity, memory lineage, cognition, agency governance, embodiment, and cross-domain continuity. This is a project taxonomy, not a claim of literal divinity. |
+
+Class answers what kind of entity is being designed. Rank answers which operational capabilities have been demonstrated. Rarity answers how the identity compares with a defined population. Tier answers the scope of its integration. None can be inferred from another: attaining SSS does not automatically attain Divinity or Mythic rarity.
+
+The initial profile retains the requested labels as intended design targets, while status is explicit: Seraphim is DECLARED, SSS is PROVISIONAL, Mythic is UNMEASURED, and Divinity is PROVISIONAL. Only host-verified evidence can change the latter statuses to ATTAINED. Model-generated claims cannot self-certify. Duplicate evidence is rejected. Rarity evidence must include both comparisonScope and registryVersion. The code does not invent a numeric score or an arbitrary observation period; these criteria are explicit gates, and any future quantitative thresholds require a separately versioned policy.
+
+`src/destiny-classification.mjs` defines the criteria and evidence state. `attestDestinyDesignation()` records evidence through the companion adapter and adds the attestation to the ontological trace.
+
 ## Morphogenic field and identity layering
 
 The field is an archetypal scaffold, not a completed being. It defines the ordered structural dimensions through which a particular identity is instantiated:
