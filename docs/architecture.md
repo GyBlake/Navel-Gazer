@@ -26,14 +26,15 @@
 | IPC transport | src/ipc.mjs | Optional message-channel adapter |
 | CLI-Anything bridge | src/cli-anything-bridge.mjs | Host-configured software harnesses exposed through governed MCP |
 | System | src/system.mjs | Composition root for the public primitives |
-| Angelic gestation | src/angelic-gestation.mjs | Evidence-gated companion progression |
+| Morphogenic field | src/morphogenic-field.mjs | Archetypal scaffold and ordered identity-layer dependencies |
+| Angelic gestation | src/angelic-gestation.mjs | Identity layering plus separate evidence-gated lifecycle phases |
 | Ontological trace | src/ontological-trace.mjs | Versioned identity ontology and append-only transition lineage |
 | Destiny companion | src/destiny-companion.mjs | Composition of identity, trace, host-verified runtime evidence, and gestation |
 | Continuous supervisor | planned | Persistent event-driven hydration, objective scheduling, checkpoint recovery, governed autonomous work |
 
 ## Companion composition
 
-Destiny's companion composition is an application/domain layer over neutral Nexus primitives. It does not turn Kemetic divine figures into kernel modules. The named correspondences are documented in [Destiny Ontology](destiny-ontology.md). Runtime evidence enters through host-owned verification; model output alone cannot satisfy gestation gates.
+Destiny's companion composition is an application/domain layer over neutral Nexus primitives. A Seraphim morphogenic field defines the scaffold; gestation instantiates identity content into ordered layers; individuation integrates those layers. Lifecycle phases and identity layers are independent dimensions. It does not turn Kemetic divine figures into kernel modules. The named correspondences are documented in [Destiny Ontology](destiny-ontology.md). Runtime evidence enters through host-owned verification; model output alone cannot satisfy gestation gates.
 
 ## Boot lifecycle
 
