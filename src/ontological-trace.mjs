@@ -99,6 +99,7 @@ export function appendOntologicalTrace(trace, {
   evidenceRef = requiredString(evidenceRef, 'evidenceRef');
   recordedBy = requiredString(recordedBy, 'recordedBy');
   if (invariant !== trace.invariant) throw new Error('Ontological invariant mismatch');
+  if (stateIn !== trace.currentState) throw new Error('Ontological trace stateIn must match the previous stateOut');
   const atIso = timestamp(at);
   const sequence = trace.sequence + 1;
   const event = {
