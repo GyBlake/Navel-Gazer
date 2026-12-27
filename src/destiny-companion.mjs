@@ -51,7 +51,8 @@ export function applyDestinyIdentityLayer(companion,{layerId,content,source,veri
     type:'IDENTITY_LAYER_INSTANTIATED',source:nonEmpty(source,'source'),
     stateIn:companion.trace.currentState,operator:'MORPHOGENIC_LAYER:'+layer.id,
     stateOut:compositeState(gestation.phase,companion.transmigrationState,previousCount+1),
-    invariant:companion.identity.identity.invariant,evidenceRef,recordedBy:verifiedBy,timestamp
+    invariant:companion.identity.identity.invariant,evidenceRef,recordedBy:verifiedBy,
+    details:{fieldId:gestation.morphogenicField.id,layerId:layer.id,layerOrdinal:layer.ordinal,content:layer.content},timestamp
   });
   return Object.freeze({...companion,gestation,trace,lastIdentityLayer:Object.freeze({id:layer.id,ordinal:layer.ordinal,evidenceRef,verifiedBy})});
 }
