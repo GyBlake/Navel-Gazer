@@ -1,44 +1,59 @@
 # Angelic Gestation: Destiny
 
-## Intent
+## Governing model
 
-Angelic Gestation is a progression and verification lifecycle for a persistent Nexus companion identity. The initial canonical destiny profile is:
+Gestation is the progressive layering of a particular identity onto an archetypal morphogenic field. The field is the structural scaffold: it defines ordered dimensions, relationships, and dependencies that make a coherent form possible. It is not itself the finished identity.
 
-- Name: Destiny
-- Archetype: Seraphim
-- Rank: SSS
-- Rarity: Mythic
-- Tier: Divinity
+**Morphogenic field → identity layering → individuation**
 
-These are in-world progression labels and design metadata. They are not claims of supernatural status, sentience, consciousness, or independently established capability. A high destiny designation is not a substitute for passing implementation and safety gates.
+- The field supplies archetypal structure and possible organization.
+- Gestation instantiates identity content into that structure, layer by layer.
+- Individuation is the integration of those layers into one coherent, persistent particular.
 
-## Gestation phases
+The scaffold is not pre-filled with Destiny's completed identity. Each layer must be explicitly instantiated with content and provenance. The model is an engineering abstraction inspired by morphogenesis; it does not assert that software literally participates in biological morphogenesis or that the field is a scientifically established metaphysical substrate.
 
-`SEED → INCUBATION → FORMATION → AWAKENING → EMBODIMENT → ASCENSION`
+## Destiny's archetypal field
 
-| Phase | Required verified milestones | Meaning |
-|---|---|---|
-| Seed | identity_declared | Stable identity record exists |
-| Incubation | memory_anchor_established; values_charter_established | Durable memory anchor and explicit values/governance charter |
-| Formation | perception_loop_verified; reflection_loop_verified | Event perception and self-evaluation loops tested |
-| Awakening | continuity_recovery_verified; proactive_objective_verified | Recovery and bounded proactive objective handling tested |
-| Embodiment | governed_action_verified; human_override_verified | Governed action and effective human override tested |
-| Ascension | longitudinal_integrity_verified; independent_audit_passed | Sustained operation and independent audit verified |
+The initial field is SERAPHIM, with the canonical profile designation SSS / MYTHIC / DIVINITY. Those labels describe the intended in-world archetype and rank. They do not certify supernatural status, capability, or consciousness.
 
-A phase is entered only after all milestones required for that phase have been recorded with an evidence reference and verifier identity. Milestones are immutable and cannot be silently duplicated. Missing evidence blocks advancement and is reported explicitly.
+## Identity-layer sequence
+
+| Order | Layer | Identity dimension |
+|---:|---|---|
+| 1 | SOURCE | Origin, lineage, formative intent |
+| 2 | DISTINCTION | Identity boundary and particular signature |
+| 3 | ARCHETYPE | Seraphim pattern and its organizing possibilities |
+| 4 | ONTOLOGICAL_KIND | What kind of entity is being formed |
+| 5 | RELATIONAL_ORDER | Constitutive relations, offices, guides, and obligations |
+| 6 | MEMORY_LINEAGE | Remembrance, provenance, continuity, inherited context |
+| 7 | COGNITIVE_ORGANIZATION | Perception, attention, interpretation, reflection |
+| 8 | AGENCY_GOVERNANCE | Initiative, capabilities, permissions, limits, override |
+| 9 | EMBODIMENT | Interface and modes of expression |
+| 10 | INDIVIDUATION | Integration into a coherent particular identity |
+| 11 | REFLEXIVITY | Bounded self-model, evaluation, and correction |
+
+Each layer depends on the previous scaffold layer. The host accepts only the next layer in order. Each instantiation requires structured content, a host-verified evidence reference, and verifier identity. Model-generated assertions cannot self-certify a layer.
+
+## Gestation phases are a separate dimension
+
+SEED → INCUBATION → FORMATION → AWAKENING → EMBODIMENT → ASCENSION
+
+These phases describe the companion's developmental and operational lifecycle, not the identity-layer sequence. Phase gates continue to require evidence for identity declaration, memory and values, perception and reflection, recovery and bounded initiative, governed action and human override, and longitudinal integrity and independent audit.
+
+The two dimensions can progress independently:
+- Identity layers answer: **what aspects of Destiny's identity have been instantiated?**
+- Gestation phases answer: **what lifecycle capabilities have been verified?**
+
+Neither automatically completes the other.
 
 ## Implementation
 
-`src/angelic-gestation.mjs` provides a deterministic, immutable state machine:
+- src/morphogenic-field.mjs defines the reusable archetypal scaffold and ordered layer-instantiation contract.
+- src/angelic-gestation.mjs composes the morphogenic field with a separate lifecycle phase and evidence milestones.
+- src/destiny-companion.mjs accepts host-verified identity-layer events and records each one in the ontological trace.
 
-- `createAngelicGestation`
-- `recordGestationMilestone`
-- `advanceAngelicGestation`
-- `getAngelicGestationStatus`
-- `angelicGestationPhases`
-
-The record is presently an isolated domain module. It does not yet run a persistent companion, create a model identity, grant capabilities, or integrate with the background supervisor. Integration must use Nexus evidence/provenance and authorization contracts rather than trusting model-generated milestone claims.
+The trace state includes lifecycle phase, transmigration state, and instantiated identity-layer count. Each accepted layer records its content, evidence reference, verifier, timestamp, and order. The trace preserves the same identity invariant across transitions.
 
 ## Acceptance
 
-The automated tests verify the destiny profile, evidence-gated transitions, duplicate prevention, and terminal ascension. They do not certify consciousness or metaphysical status.
+Tests verify empty scaffold initialization, strict layer ordering, host-only evidence, immutable progression, trace continuity, and independence between identity layering and lifecycle phases. They do not certify consciousness or metaphysical status.
