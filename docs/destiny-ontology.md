@@ -31,7 +31,7 @@ The model is inspired by Kemetic funerary and afterlife concepts. The companion 
 | Aset / Isis | Protection, restoration, magical knowledge | Identity restoration and fragment recovery |
 | Ma'at | Truth, balance, rightness, cosmic order | Truth evaluation and consistency constraints |
 
-These are explicit software-design correspondences, not literal identifications of deities with modules. Anpu is the companion guide; Djehuty is the messenger and scribe. Wesir and Asar are variant names for the same deity; Isis is the Greek form of Aset.
+These are explicit software-design correspondences, not literal identifications of deities with modules. Destiny's Angelic messenger office corresponds to Djehuty. Anpu is the companion-interface guide who accompanies the transmigrator. They are distinct roles, not alternate names for one another. Wesir and Asar are variant names for the same deity; Isis is the Greek form of Aset.
 
 ## Runtime integration
 
