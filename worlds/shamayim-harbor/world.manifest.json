@@ -4,7 +4,7 @@
     "id": "nexus-world:commons",
     "name": "Shamayim Harbor",
     "domainId": "commons",
-    "revision": 2,
+    "revision": 3,
     "units": "meters",
     "coordinateSystem": "right-handed-y-up",
     "spawn": {
@@ -182,5 +182,58 @@
     "source": "Navel-Gazer Shamayim Harbor scene",
     "createdAt": "2026-12-21T00:00:00.000Z",
     "visualCanon": "moonlit-Caribbean-harbor-crystalline-dolphin-gold-filigree"
+  },
+  "renderingRubric": {
+    "proceduralInstancing": {
+      "status": "IMPLEMENTED",
+      "evidence": "160 crystalline motes rendered with THREE.InstancedMesh",
+      "budget": 160
+    },
+    "emissiveBloom": {
+      "status": "IMPLEMENTED",
+      "technique": "UnrealBloomPass",
+      "strength": 0.82,
+      "radius": 0.62,
+      "threshold": 0.72
+    },
+    "volumetricLight": {
+      "status": "IMPLEMENTED_APPROXIMATION",
+      "technique": "animated radial light-shaft shader",
+      "note": "screen-space-style shafts, not physically integrated volumetric fog"
+    },
+    "colorGrading": {
+      "status": "IMPLEMENTED",
+      "toneMapping": "ACESFilmicToneMapping",
+      "saturation": 1.12,
+      "contrast": 1.045
+    },
+    "pbrTextures": {
+      "status": "IMPLEMENTED_PROCEDURAL",
+      "maps": [
+        "albedo",
+        "roughness",
+        "bump"
+      ],
+      "materials": [
+        "limestone",
+        "wood"
+      ]
+    },
+    "clearCoat": {
+      "status": "IMPLEMENTED",
+      "materials": [
+        "gold",
+        "water",
+        "crystal",
+        "limestone",
+        "wood"
+      ],
+      "note": "MeshPhysicalMaterial clearcoat response"
+    },
+    "planarReflection": {
+      "status": "IMPLEMENTED",
+      "technique": "THREE.Reflector",
+      "targetResolution": 512
+    }
   }
 }
