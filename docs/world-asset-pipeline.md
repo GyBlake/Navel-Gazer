@@ -39,3 +39,28 @@ Next production gate:
 3. Wire the adapter to Three.js GLTFLoader and replace procedural placements incrementally, preserving explicit fallback factories.
 4. Add browser telemetry capture and visual regression screenshots on desktop and mobile.
 5. Extend the CinemaSwarm package handoff to reference the validated manifest and asset hashes.
+
+## Authored package integrity gate
+
+src/world-assets/package.mjs verifies the asset payload before a renderer loader is allowed to consume it. GLB packages are checked for SHA-256 integrity and GLB 2.0 structure. glTF JSON packages are checked for glTF 2.0 and every external buffer/image dependency must have an explicit package-relative URI and its own SHA-256 record. Remote, absolute, traversal, query and fragment dependency paths are rejected; data URIs remain embedded and do not require a separate file record.
+
+The verifier accepts injected readBytes(uri) and digest(bytes) adapters so the same contract can run in Node tests and a browser package loader. Scene assembly now fails closed when a manifest contains authored assets but no integrity verifier is supplied, and verifies each referenced asset once before calling loadAsset. A failed verification may only fall back when the placement explicitly declares a proceduralFallback; otherwise assembly fails.
+
+Example asset record:
+
+```json
+{
+  "id": "crystalline-dolphin-v1",
+  "format": "glb",
+  "uri": "/assets/shamayim/crystalline-dolphin.glb",
+  "sha256": "<64-character SHA-256 hex digest>",
+  "license": { "spdx": "CC-BY-4.0", "attribution": "Creator attribution" },
+  "provenance": {
+    "source": "approved asset production receipt",
+    "creator": "asset creator",
+    "createdAt": "2026-12-27T00:00:00.000Z"
+  }
+}
+```
+
+For glTF JSON, add a dependencies array with one { "uri": "relative-file.bin", "sha256": "<digest>" } record for every external buffer or image. The manifest still contains no production models until approved binaries and their actual license/provenance records are supplied.
