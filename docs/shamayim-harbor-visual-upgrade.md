@@ -48,3 +48,26 @@ The water and environment are intentionally scalable. Future quality tiers shoul
 ## Verification
 
 The browser module is syntax-checked by CI. A successful syntax check does not replace visual testing on target devices. Validate WebGL startup, frame rate, mobile fallback, water shader behavior, scene transitions and avatar controls in a real browser before calling this production-ready.
+
+## Graphics acceptance rubric (manifest revision 3)
+
+The seven requested graphics criteria are now first-class scene acceptance criteria in `worlds/shamayim-harbor/world.manifest.json`. The manifest records implementation state, technique and relevant quality budget so downstream CinemaSwarm packaging and visual QA can inspect the same rubric.
+
+| Criterion | Current implementation | Acceptance caveat |
+|---|---|---|
+| Procedural instancing | 160 crystalline motes use `THREE.InstancedMesh` | Verify draw-call reduction and frame pacing in browser telemetry |
+| Emissive bloom | `UnrealBloomPass`, strength 0.82, radius 0.62, threshold 0.72 | Tune highlight clipping and mobile cost on target displays |
+| Volumetric light | Animated radial shader light shafts | Deliberate approximation, not full participating-media volumetric fog |
+| Color grading | ACES filmic tone mapping plus saturation/contrast/tint shader pass | Validate skin, limestone and turquoise water under the grade |
+| PBR textures | Procedural albedo, roughness and bump maps on limestone and wood | Generated tiling maps are a baseline; replace with authored texture sets as assets are approved |
+| Clear coat | MeshPhysicalMaterial clearcoat on gold, water, crystal and selected surfaces | Inspect energy response and roughness at grazing angles |
+| Planar reflection | `THREE.Reflector` water plane at 512×512 | A bounded planar reflection, not ray tracing; verify artifacts and mobile GPU cost |
+
+### Quality-tier behavior and performance gates
+
+- Desktop target: full bloom, 512px planar reflection, procedural PBR maps, high-detail instancing and shadow maps.
+- Constrained/mobile target: cap device pixel ratio, reduce bloom resolution/strength and reflection target size, and disable planar reflection when frame-time telemetry exceeds the manifest's 33.3ms budget.
+- PASS/FAIL/UNMEASURED remains mandatory for draw calls, triangles, texture bytes and frame time. Visual claims remain UNMEASURED until a real browser capture and device test are recorded.
+- Clearcoat and PBR shading are material features, not proof of authored texture fidelity. The harbor remains procedural geometry until licensed GLB assets with provenance receipts are supplied.
+
+The renderer's post stack and reflection pass are runtime integrations. CI can verify source syntax and manifest coverage, but cannot prove the visual result, GPU stability or frame rate on a user's device.
