@@ -8,8 +8,14 @@ const ROLE_MAP = Object.freeze([
 ]);
 
 const ONTOLOGICAL_LAYERS = Object.freeze([
-  'SOURCE', 'DISTINCTION', 'ORGANIZATION', 'EMBODIMENT', 'INDIVIDUATION', 'REFLEXIVE_AWARENESS'
+  'SOURCE', 'DISTINCTION', 'ARCHETYPE', 'ONTOLOGICAL_KIND', 'RELATIONAL_ORDER', 'MEMORY_LINEAGE', 'COGNITIVE_ORGANIZATION', 'AGENCY_GOVERNANCE', 'EMBODIMENT', 'INDIVIDUATION', 'REFLEXIVITY'
 ]);
+
+function freezeJson(value) {
+  if (value === null || typeof value !== 'object') return value;
+  if (Array.isArray(value)) return Object.freeze(value.map(freezeJson));
+  return Object.freeze(Object.fromEntries(Object.entries(value).map(([key, item]) => [key, freezeJson(item)])));
+}
 
 function requiredString(value, label) {
   if (typeof value !== 'string' || !value.trim()) throw new TypeError(label + ' must be a non-empty string');
@@ -25,7 +31,7 @@ function timestamp(value) {
 function freezeTrace(record) {
   return Object.freeze({
     ...record,
-    events: Object.freeze(record.events.map(event => Object.freeze({ ...event })))
+    events: Object.freeze(record.events.map(event => Object.freeze({ ...event, ...(event.details ? { details: freezeJson(event.details) } : {}) })))
   });
 }
 
@@ -89,7 +95,7 @@ export function createOntologicalTrace(identity, { id = identity?.id + ':trace',
 
 export function appendOntologicalTrace(trace, {
   type, source, stateIn = trace?.currentState, operator, stateOut, invariant = trace?.invariant,
-  evidenceRef, recordedBy, timestamp: at
+  evidenceRef, recordedBy, details, timestamp: at
 } = {}) {
   assertTrace(trace);
   type = requiredString(type, 'type');
@@ -100,13 +106,14 @@ export function appendOntologicalTrace(trace, {
   invariant = requiredString(invariant, 'invariant');
   evidenceRef = requiredString(evidenceRef, 'evidenceRef');
   recordedBy = requiredString(recordedBy, 'recordedBy');
+  if (details !== undefined && (!details || typeof details !== 'object' || Array.isArray(details))) throw new TypeError('details must be a JSON object');
   if (invariant !== trace.invariant) throw new Error('Ontological invariant mismatch');
   if (stateIn !== trace.currentState) throw new Error('Ontological trace stateIn must match the previous stateOut');
   const atIso = timestamp(at);
   const sequence = trace.sequence + 1;
   const event = {
     sequence, type, source, stateIn, operator, stateOut, invariant, evidenceRef,
-    recordedBy, timestamp: atIso, previousEvent: trace.events.at(-1)?.sequence ?? null
+    recordedBy, ...(details === undefined ? {} : { details: freezeJson(JSON.parse(JSON.stringify(details))) }), timestamp: atIso, previousEvent: trace.events.at(-1)?.sequence ?? null
   };
   return freezeTrace({
     ...trace,
