@@ -26,8 +26,15 @@
 | IPC transport | src/ipc.mjs | Optional message-channel adapter |
 | CLI-Anything bridge | src/cli-anything-bridge.mjs | Host-configured software harnesses exposed through governed MCP |
 | System | src/system.mjs | Composition root for the public primitives |
+| Morphogenic field | src/morphogenic-field.mjs | Archetypal scaffold and ordered identity-layer dependencies |
+| Angelic gestation | src/angelic-gestation.mjs | Identity layering plus separate evidence-gated lifecycle phases |
+| Ontological trace | src/ontological-trace.mjs | Versioned identity ontology and append-only transition lineage |
+| Destiny companion | src/destiny-companion.mjs | Composition of identity, trace, host-verified runtime evidence, and gestation |
+| Continuous supervisor | planned | Persistent event-driven hydration, objective scheduling, checkpoint recovery, governed autonomous work |
 
-The mathematical and graph modules are domain-neutral utilities. They do not introduce world-specific semantics into the kernel. The direct DFT is a correctness/reference implementation for small signals, not a high-throughput FFT. The CLI-Anything bridge is an optional local adapter, not a new kernel layer; it reuses the MCP manager's server lifecycle and per-tool grants and the execution broker's one-time challenge and audit path.
+## Companion composition
+
+Destiny's companion composition is an application/domain layer over neutral Nexus primitives. A Seraphim morphogenic field defines the scaffold; gestation instantiates identity content into ordered layers; individuation integrates those layers. Lifecycle phases and identity layers are independent dimensions. It does not turn Kemetic divine figures into kernel modules. The named correspondences are documented in [Destiny Ontology](destiny-ontology.md). Runtime evidence enters through host-owned verification; model output alone cannot satisfy gestation gates.
 
 ## Boot lifecycle
 
@@ -74,4 +81,4 @@ Snapshots are JSON-serializable records with schema versioning. File persistence
 
 The neutral core describes these substrates; it does not simulate a motherboard or replace an operating system.
 
-See [Mathematical Substrate](mathematical-substrate.md) and [Benchmark Reference Metrics](benchmark-reference-metrics.md).
+See [Mathematical Substrate](mathematical-substrate.md), [Benchmark Reference Metrics](benchmark-reference-metrics.md), [Angelic Gestation](angelic-gestation.md), [Destiny Ontology](destiny-ontology.md), and [Continuous Agent Runtime](continuous-agent-runtime.md).
