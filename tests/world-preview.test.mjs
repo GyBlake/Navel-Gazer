@@ -1,0 +1,33 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+
+const read = path => readFile(new URL('../'+path, import.meta.url), 'utf8');
+
+test('website exposes a direct Shamayim Harbor entry point', async () => {
+  const [landing, page] = await Promise.all([read('website/index.html'), read('website/world3d.html')]);
+  assert.match(landing, /\/world3d\.html\?world=shamayim-harbor&amp;preview=1/);
+  assert.match(page, /<title>Shamayim Harbor \| Nexus World<\/title>/);
+  assert.match(page, /href="\/world3d\.css"/);
+  assert.match(page, /src="\/world3d\.mjs"/);
+});
+
+test('direct preview opens Harbor without requiring or following a saved avatar', async () => {
+  const runtime = await read('website/world3d.mjs');
+  assert.match(runtime, /\['shamayim-harbor','commons'\]/);
+  assert.match(runtime, /previewOnly=new URLSearchParams\(location\.search\)\.get\('preview'\)==='1'/);
+  assert.match(runtime, /if\(state\.avatar&&!previewOnly\)avatarMesh\(\)/);
+  assert.match(runtime, /if\(!avatar\|\|previewOnly\)return;/);
+  assert.match(runtime, /if\(previewOnly\)\{camera\.position\.set\(0,10,28\);camera\.lookAt\(0,5,-38\);\}/);
+  assert.match(runtime, /hidden=Boolean\(state\.avatar\)\|\|previewOnly/);
+});
+
+test('website preview bundles every runtime module it imports', async () => {
+  const names = ['world3d-shamayim.mjs', 'world-runtime.mjs', 'world3d-runtime.mjs'];
+  for (const name of names) {
+    const [app, website] = await Promise.all([read('app/'+name), read('website/'+name)]);
+    assert.equal(website, app, name+' must be the same reviewed runtime module');
+  }
+  const runtime = await read('website/world3d.mjs');
+  for (const name of names) assert.ok(runtime.includes("'./"+name+"'"), 'missing '+name+' import');
+});
