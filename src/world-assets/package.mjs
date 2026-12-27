@@ -29,6 +29,7 @@ function dependenciesOf(document){
 export async function verifyAssetPackage(asset,{readBytes,digest,maxBytes=128*1024*1024}={}){
  if(!asset||typeof asset!=='object')throw new TypeError('asset record is required');
  if(typeof readBytes!=='function')throw new TypeError('readBytes(uri) adapter is required');
+ if(asset.format!=='glb'&&asset.format!=='gltf')throw new TypeError('asset format must be glb or gltf');
  if(!HEX.test(asset.sha256||''))throw new TypeError('asset must declare a SHA-256 digest');
  const main=bytesOf(await readBytes(asset.uri));
  if(!main)throw new TypeError('asset reader must return ArrayBuffer or Uint8Array');
