@@ -344,3 +344,49 @@ Open gaps:
 - **UNMEASURED:** stemmatic reconstruction of independent copies, excerpts, duplicates, and joins.
 - **DISPUTED:** date and stages of composition/redaction.
 - **UNMEASURED:** direction of borrowing among *MUL.APIN*, Astrolabes, EAE, and other astral corpora where only thematic similarities are visible.
+
+## 19. Babylonian Astronomical Diaries and Related Texts
+
+The “Astronomical Diaries” are a modern scholarly designation for a corpus of Akkadian cuneiform observational records, not a single authored composition. Tablets preserve dated observations of the Moon, planets, eclipses and other celestial phenomena alongside weather, river levels, commodity prices, and occasional historical notices. The published corpus spans the seventh through first centuries BCE; surviving tablets are fragmentary. Specialist literature places the regularization of the longer standard diary format around the mid-third century BCE, but that does not date the beginning of observation as a practice.
+
+Source dossier: [19-babylonian-astronomical-diaries.md](19-babylonian-astronomical-diaries.md).
+
+Primary editions and digital witnesses:
+- Abraham J. Sachs and Hermann Hunger, *Astronomical Diaries and Related Texts from Babylonia*, vol. I, *Diaries from 652 B.C. to 262 B.C.* (1988).
+- Sachs and Hunger, vol. II, *Diaries from 261 B.C. to 165 B.C.* (1989).
+- Sachs and Hunger, vol. III, *Diaries from 164 B.C. to 61 B.C.* (1996).
+- Abraham J. Sachs, ed. Hermann Hunger, vol. IV, *Undated Diaries and Addenda. Including Materials by Abraham J. Sachs* (2022), 579 pp., ISBN 9783700190325. Publisher description states that volumes I–IV together provide the complete edition of this diary group: https://isdistribution.com/work/astronomical-diaries-and-related-texts-from-babylonia-5/.
+- Astronomical Diaries Digital (ADsD), Oracc project listing and searchable editions: https://oracc2.museum.upenn.edu/projectlist.html.
+- Gerd Graßhoff and Gordon Fischer, *Babylonian Diaries* (Edition Topoi, 2016), DOI 10.17171/1-3: https://repository.edition-topoi.org/collection/BDIA/overview.
+- Asger Aaboe, “Babylonian Mathematics, Astrology, and Astronomy,” *The Cambridge Ancient History* (online 28 March 2008): https://www.cambridge.org/core/books/abs/cambridge-ancient-history/babylonian-mathematics-astrology-and-astronomy/57E3BD48E8A7C2B70E7F574733109462.
+- Mathieu Ossendrijver, *Babylonian Mathematical Astronomy: Procedure Texts* (2012), DOI 10.1007/978-1-4614-3782-6. This is a study of procedure texts, not an edition of the Diaries.
+
+Chronology hooks:
+- **Seventh–first centuries BCE:** broad range of dated diary material in the published corpus.
+- **Around mid-third century BCE:** approximate regularization of the standard longer diary format in specialist reconstruction.
+- **2022:** volume IV adds undated diaries and addenda; the publisher describes ADART I–IV as the complete edition of this diary group.
+- **2024:** Ossendrijver's study of procedure texts further documents the distinction between computational instructions and computed tables; not a Diary edition.
+
+Controlled-vocabulary additions:
+- **Astronomical Diary:** modern designation for a family of dated Babylonian observational records.
+- **Regular observation (*naṣāru ša ginê*):** reported ancient designation; spelling and usage require verification in each edition.
+- **Standard Diary:** modern scholarly label for a regularized longer format; not a title for every tablet.
+- **Observation:** a recorded phenomenon, distinct from a computed value.
+- **Goal-year text:** a separate technical genre using periodic relations; not equivalent to a Diary.
+- **Procedure text:** instructions or parameters for calculation; distinct from observational records.
+- **Ephemeris / tabular text:** computed astronomical values, not an observation log.
+
+Relationship register:
+- **Diaries ↔ EAE:** SHARED HISTORICAL ENVIRONMENT; observational records and omen-series scholarship are distinct genres. A particular diary entry is not an EAE omen without textual evidence.
+- **Diaries ↔ MUL.APIN:** SHARED HISTORICAL ENVIRONMENT, DISTINCT GENRES. Diaries preserve dated records; *MUL.APIN* is a schematic and calendrical compendium.
+- **Diaries ↔ procedure texts / ephemerides:** historically related within Babylonian astral sciences; exact data flow must be demonstrated from particular tablets rather than assumed.
+- **Diaries ↔ Greek astronomy:** broad Babylonian contributions and later contact are supported in scholarship; individual transfer claims require identifiable texts, intermediaries, or technical correspondences.
+
+Agency research rule: separate observing, dating, recording, comparing, computing, interpreting, and advising. A Diary documents an observational and scribal practice; it does not alone prove a prediction, consultation, royal decision, or causal efficacy. Weather and commodity data must not automatically be reclassified as omens.
+
+Open gaps:
+- **UNMEASURED:** complete tablet census with museum numbers, joins, provenance, and line-level ADART I–IV crosswalk.
+- **UNMEASURED:** prosopography of observers, scribes, compilers, and scholarly families.
+- **UNMEASURED:** tablet-specific joins between observations and mathematical procedures or ephemerides.
+- **DISPUTED / OPEN:** institutional continuity and the earliest beginnings of the observational program.
+- **UNMEASURED:** purpose of each non-celestial data category in each individual tablet.
