@@ -71,3 +71,26 @@ The seven requested graphics criteria are now first-class scene acceptance crite
 - Clearcoat and PBR shading are material features, not proof of authored texture fidelity. The harbor remains procedural geometry until licensed GLB assets with provenance receipts are supplied.
 
 The renderer's post stack and reflection pass are runtime integrations. CI can verify source syntax and manifest coverage, but cannot prove the visual result, GPU stability or frame rate on a user's device.
+
+
+## Atmospheric and world-generation systems integration (2026-12-28)
+
+The Harbor expansion module is loaded by `app/world3d-shamayim.mjs` during the Commons scene build and its update function is driven by the existing animation loop.
+
+| Requested system | Build integration | Runtime qualification |
+|---|---|---|
+| PBR materials | Physical limestone, wood, gold, crystal and water materials with procedural surface maps | Existing material pipeline retained |
+| Ridged fractal terrain | Deterministic five-octave ridged height field | Bounded mesh resolution by quality tier |
+| Procedural foliage | Instanced palm trunks and fronds | Instance counts reduced on compact devices |
+| Particle simulation | Deterministic buoyant mote field with per-frame updates | 420 compact / 1,100 desktop particles |
+| Procedural city | Seeded skyline blocks, varied roofs and emissive windows | 28 compact / 52 desktop blocks |
+| Screen-space reflections | Three.js SSR post-processing pass, enabled in Shamayim Harbor on desktop | Half-resolution on compact devices and disabled there; existing planar water reflector remains |
+| Ocean wave spectrum | Five directional wave components in a time-driven vertex shader | Mesh tessellation scales with device tier |
+| Raymarched vapor | 12-step procedural density integration | Approximation, not a physically calibrated participating-media solver |
+| Volumetric clouds | 12-step density integration on a cloud shell | Approximation; visual quality and GPU cost require browser QA |
+| God rays | Animated density-modulated light shafts | Screen-space/analytic approximation |
+| Anamorphic | Additive horizontal lens streaks with animated intensity | Decorative lens effect, not optical camera simulation |
+
+### Verification boundary
+
+Source integration and CI syntax/tests are the first gate. SSR and volumetric appearance, shader compatibility, GPU memory, and sustained frame time remain browser/device QA items. No production deployment or visual acceptance is implied by source integration alone.
