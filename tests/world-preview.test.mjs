@@ -43,6 +43,6 @@ test('every Nexus domain uses an authored landmark module in app and website bui
   for (const id of ['agora','forge','market','archive','athenaeum','observatory','workshop']) {
     assert.ok(app.includes(id+':{name:'), 'missing authored landmark '+id);
   }
-  assert.match(runtime, /buildDomainLandmark\\(realm,THREE,id,material,sprite\\)/);
-  assert.match(preview, /buildDomainLandmark\\(realm,THREE,id,material,sprite\\)/);
+  assert.ok(runtime.includes('buildDomainLandmark(realm,THREE,id,material,sprite)'), 'app runtime does not build authored landmarks');
+  assert.ok(preview.includes('buildDomainLandmark(realm,THREE,id,material,sprite)'), 'website preview does not build authored landmarks');
 });
