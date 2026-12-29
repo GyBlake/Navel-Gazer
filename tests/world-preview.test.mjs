@@ -41,7 +41,7 @@ test('every Nexus domain uses an authored landmark module in app and website bui
   ]);
   assert.equal(website, app, 'website domain module must match reviewed app module');
   for (const id of ['agora','forge','market','archive','athenaeum','observatory','workshop']) {
-    assert.match(app, new RegExp(id+':\\\\{name:'));
+    assert.ok(app.includes(id+':{name:'), 'missing authored landmark '+id);
   }
   assert.match(runtime, /buildDomainLandmark\\(realm,THREE,id,material,sprite\\)/);
   assert.match(preview, /buildDomainLandmark\\(realm,THREE,id,material,sprite\\)/);
