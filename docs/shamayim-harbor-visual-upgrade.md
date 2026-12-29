@@ -94,3 +94,9 @@ The Harbor expansion module is loaded by `app/world3d-shamayim.mjs` during the C
 ### Verification boundary
 
 Source integration and CI syntax/tests are the first gate. SSR and volumetric appearance, shader compatibility, GPU memory, and sustained frame time remain browser/device QA items. No production deployment or visual acceptance is implied by source integration alone.
+
+## Nexus whole-map semantic landmark pass
+
+The 3D runtime now routes the seven non-Harbor semantic domains through a shared authored landmark module rather than repeating generic octahedron props and a single cylinder. Agora, Forge, Market, Archive, Athenaeum, Observatory, and Workshop each receive a distinct central architectural instrument and domain title/subtitle. Nexus Gate remains the shared coordinate and return point; Commons continues to host the separate Shamayim Harbor environment.
+
+The same landmark module is mirrored into the website preview and covered by a source-level test that checks module parity and runtime wiring. This is a first authored-geometry pass, not a claim that every domain is production-complete: licensed GLB asset integration, detailed district dressing, avatar/character fidelity, full navigation/physics/multiplayer, and real-device visual/performance QA remain open acceptance work.
