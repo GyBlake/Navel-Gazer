@@ -390,3 +390,33 @@ Open gaps:
 - **UNMEASURED:** tablet-specific joins between observations and mathematical procedures or ephemerides.
 - **DISPUTED / OPEN:** institutional continuity and the earliest beginnings of the observational program.
 - **UNMEASURED:** purpose of each non-celestial data category in each individual tablet.
+
+
+## 12. Babylonian mathematical astronomy: procedures and planetary tables
+
+**Primary and critical editions**
+- Mathieu Ossendrijver, *Babylonian Mathematical Astronomy: Procedure Texts* (Springer, 2012), DOI 10.1007/978-1-4614-3782-6. Critical editions and commentary, especially chapters 1–5, pp. 1–521.
+- Mathieu Ossendrijver, “New Fragments of Babylonian Astronomical Procedure Texts,” *SCIAMVS* 24 (2024), 1–40. Nine previously unpublished fragments; Texts A–B concern planetary procedures and C–H lunar procedures. Open edition: https://refubium.fu-berlin.de/bitstream/handle/fub188/46444/SCIAMVS_24_001-040_Ossendrijver.pdf?isAllowed=y&sequence=1.
+- Mathieu Ossendrijver, *Babylonian Mathematical Astronomy: Planetary Tables* (Springer, 2026), DOI 10.1007/978-3-032-19188-5. New editions of 114 planetary tables from Babylon and Uruk, approximately 400–50 BCE; chapter 1, pp. 1–72; editions, pp. 73–483.
+
+**Chronology hooks**
+- Second half of the fifth century BCE: introduction of the uniform zodiac, a technical context for the later mathematical corpus.
+- Approximately 350–50 BCE: procedure-text tablets covered by the 2012 edition.
+- Approximately 400–50 BCE: 114 planetary tables treated in the 2026 edition.
+- 2024: nine new procedure-text fragments published; the article's introduction reports about 102 then-published procedures and about 330 computed tables.
+- 13–14 July 2026: publication dates of the 2026 planetary-table eBook and hardcover.
+
+**Controlled vocabulary additions**
+- Procedure text: modern designation for a cuneiform text stating computational instructions or rules.
+- Tabular text / planetary table: modern designation for a tablet presenting computed numerical values.
+- Uniform zodiac: twelve equal signs of thirty degrees.
+- Sexagesimal place-value notation: positional numerical notation based on sixty.
+- System A / System B: modern scholarly labels for computational systems; not assumed to be ancient school names.
+
+**Relationship and provenance notes**
+- Procedure texts ↔ planetary tables: DIRECT TECHNICAL RELATIONSHIP at corpus level; specific dependencies require edition-based evidence.
+- Procedure texts ↔ Astronomical Diaries: SHARED HISTORICAL ENVIRONMENT; a specific observation-to-model link remains to be demonstrated.
+- Mathematical astronomy ↔ MUL.APIN: SHARED HISTORICAL ENVIRONMENT, DISTINCT TECHNICAL REGIMES; direct descent is not assumed.
+- Babylonian mathematical astronomy ↔ Greek astronomy: proposed technical transfers require dated intermediaries or diagnostic evidence, not generic resemblance.
+
+**Evidence limitation:** the 2026 edition's 114 planetary tables are not the entire mathematical-astronomy corpus. Lunar and solar tables, procedure texts, auxiliary texts, and fragment joins require separate records. The full museum-number concordance and colophon-based prosopography remain UNMEASURED.
