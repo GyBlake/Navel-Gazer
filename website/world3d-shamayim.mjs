@@ -1,5 +1,6 @@
 // Shamayim Harbor: a procedural cinematic environment for the Nexus browser runtime.
 import {Reflector} from 'https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/objects/Reflector.js';
+import {buildHarborExpansion} from './world3d-expansion.mjs';
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 export function buildShamayimHarbor(root,T){
   const mat=(color,roughness=.55,metalness=.05,extra={})=>new T.MeshPhysicalMaterial({color,roughness,metalness,clearcoat:.22,clearcoatRoughness:.3,...extra});
@@ -76,6 +77,8 @@ export function buildShamayimHarbor(root,T){
   // Reflected light columns and foreground glimmer.
   const beamMaterial=new T.ShaderMaterial({transparent:true,depthWrite:false,side:T.DoubleSide,uniforms:{uColor:{value:new T.Color(0x72d9e8)},uPulse:{value:0}},vertexShader:'varying vec3 vLocal;void main(){vLocal=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',fragmentShader:'uniform vec3 uColor;uniform float uPulse;varying vec3 vLocal;void main(){float radial=1.0-smoothstep(.04,.42,length(vLocal.xz));float height=abs(vLocal.y)/12.0;float vertical=1.0-smoothstep(.72,1.0,height);float shafts=pow(max(0.0,sin(vLocal.y*1.8+uPulse)*.5+.5),5.0);float alpha=(.018+shafts*.04)*radial*vertical;gl_FragColor=vec4(uColor,alpha);}' });for(let i=0;i<8;i++){const x=-30+i*8;const beam=add(new T.CylinderGeometry(.06,.42,24,16,12,true),beamMaterial,x,11,-51);beam.material.depthWrite=false;}
   const glows=[];for(const [x,z] of [[-21,-24],[19,-29],[-38,-42],[38,-44]]){const l=new T.PointLight(0x5bcde5,12,28);l.position.set(x,5,z);root.add(l);glows.push(l);}
-  root.userData.harborUpdate=(dt,t)=>{waveMat.uniforms.uTime.value=t;beamMaterial.uniforms.uPulse.value=t;waves.position.y=-.55+Math.sin(t*.7)*.025;dolphin.position.y=4+Math.sin(t*1.25)*.7;dolphin.position.x=11+Math.sin(t*.32)*1.3;dolphin.rotation.z=Math.sin(t*.8)*.035;tail.rotation.y=Math.sin(t*2.1)*.34;for(let i=0;i<boats.length;i++){boats[i].position.y=-.15+Math.sin(t*.8+i)*.08;boats[i].rotation.z=Math.sin(t*.5+i)*.018;}for(let i=0;i<glows.length;i++)glows[i].intensity=10+Math.sin(t*1.7+i)*3;};
+  const expansion=buildHarborExpansion(root,T,{quality:window.innerWidth<760?'low':'auto'});
+  root.userData.harborSystems=expansion.systems;
+  root.userData.harborUpdate=(dt,t)=>{expansion.update(dt,t);waveMat.uniforms.uTime.value=t;beamMaterial.uniforms.uPulse.value=t;waves.position.y=-.55+Math.sin(t*.7)*.025;dolphin.position.y=4+Math.sin(t*1.25)*.7;dolphin.position.x=11+Math.sin(t*.32)*1.3;dolphin.rotation.z=Math.sin(t*.8)*.035;tail.rotation.y=Math.sin(t*2.1)*.34;for(let i=0;i<boats.length;i++){boats[i].position.y=-.15+Math.sin(t*.8+i)*.08;boats[i].rotation.z=Math.sin(t*.5+i)*.018;}for(let i=0;i<glows.length;i++)glows[i].intensity=10+Math.sin(t*1.7+i)*3;};
   return {dolphin,water:waves,city,palace};
 }
