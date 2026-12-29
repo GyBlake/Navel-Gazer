@@ -31,3 +31,18 @@ test('website preview bundles every runtime module it imports', async () => {
   const runtime = await read('website/world3d.mjs');
   for (const name of names) assert.ok(runtime.includes("'./"+name+"'"), 'missing '+name+' import');
 });
+
+test('every Nexus domain uses an authored landmark module in app and website builds', async () => {
+  const [app, website, runtime, preview] = await Promise.all([
+    read('app/world3d-domains.mjs'),
+    read('website/world3d-domains.mjs'),
+    read('app/world3d.mjs'),
+    read('website/world3d.mjs')
+  ]);
+  assert.equal(website, app, 'website domain module must match reviewed app module');
+  for (const id of ['agora','forge','market','archive','athenaeum','observatory','workshop']) {
+    assert.match(app, new RegExp(id+':\\\\{name:'));
+  }
+  assert.match(runtime, /buildDomainLandmark\\(realm,THREE,id,material,sprite\\)/);
+  assert.match(preview, /buildDomainLandmark\\(realm,THREE,id,material,sprite\\)/);
+});
