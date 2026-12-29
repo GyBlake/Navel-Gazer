@@ -3,7 +3,7 @@ export function buildHarborExpansion(root,T,{quality='auto'}={}){
  const mobile=quality==='low'||(typeof matchMedia==='function'&&matchMedia('(max-width:760px)').matches);
  const rand=(seed)=>{let n=seed>>>0;return()=>((n=(n*1664525+1013904223)>>>0)/4294967296);};
  const r=rand(0x5a17cafe),make=(c,rough=.7,metal=.05,extra={})=>new T.MeshPhysicalMaterial({color:c,roughness:rough,metalness:metal,...extra});
- const systems={ridgedFractalTerrain:'IMPLEMENTED',proceduralFoliage:'IMPLEMENTED',particleSimulation:'IMPLEMENTED',proceduralCity:'IMPLEMENTED',oceanWaveSpectrum:'IMPLEMENTED',raymarchedVapor:'IMPLEMENTED_APPROXIMATION',volumetricClouds:'IMPLEMENTED_APPROXIMATION',godRays:'IMPLEMENTED_APPROXIMATION',anamorphic:'IMPLEMENTED'};
+ const systems={pbrMaterials:'IMPLEMENTED',ridgedFractalTerrain:'IMPLEMENTED',proceduralFoliage:'IMPLEMENTED',particleSimulation:'IMPLEMENTED',proceduralCity:'IMPLEMENTED',screenSpaceReflections:'IMPLEMENTED_DESKTOP_QUALITY_GATED',oceanWaveSpectrum:'IMPLEMENTED',raymarchedVapor:'IMPLEMENTED_APPROXIMATION',volumetricClouds:'IMPLEMENTED_APPROXIMATION',godRays:'IMPLEMENTED_APPROXIMATION',anamorphic:'IMPLEMENTED'};
  // Multi-octave ridged terrain. The deterministic height field is shared by ground and placement.
  const height=(x,z)=>{let sum=0,amp=1,f=.035,norm=0;for(let i=0;i<5;i++){const v=Math.sin(x*f+Math.sin(z*f*.73)*1.7)*Math.cos(z*f*1.13+x*f*.31);sum+=(1-Math.abs(v))*amp;norm+=amp;amp*=.48;f*=2.03;}return sum/norm*3.8-.8;};
  const terrainGeo=new T.PlaneGeometry(210,190,mobile?70:110,mobile?64:96),pos=terrainGeo.attributes.position;
