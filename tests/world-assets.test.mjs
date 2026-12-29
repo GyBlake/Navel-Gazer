@@ -14,13 +14,15 @@ test('GLB inspector rejects malformed magic and external buffers',()=>{assert.th
 test('scene assembler resolves procedural placements without empty scene slots',async()=>{const scene={children:[],add(node){this.children.push(node);}};const result=await assembleWorldScene(manifest,{scene,loadAsset:async()=>({}),createProcedural:async(factory,parameters)=>({factory,parameters})});assert.equal(scene.children.length,manifest.placements.length);assert.equal(result.assembled[3].node.name,'crystalline-dolphin');assert.equal(result.diagnostics.length,0);});
 test('performance QA reports pass, fail, and unmeasured distinctly',()=>{const budgets=manifest.qualityBudgets;assert.equal(evaluateWorldPerformance({drawCalls:100,triangles:10000,textureBytes:1000,frameTimeMs:16},budgets).status,'PASS');assert.equal(evaluateWorldPerformance({drawCalls:999,triangles:10000,textureBytes:1000,frameTimeMs:16},budgets).status,'FAIL');assert.equal(evaluateWorldPerformance({},budgets).status,'UNMEASURED');});
 
-test('Shamayim Harbor manifest carries the seven-part graphics rubric',()=>{
+test('Shamayim Harbor manifest carries the expanded graphics rubric',()=>{
  const rubric=manifest.renderingRubric;
  assert.ok(rubric);
- for(const key of ['proceduralInstancing','emissiveBloom','volumetricLight','colorGrading','pbrTextures','clearCoat','planarReflection'])assert.ok(rubric[key],key+' rubric entry is required');
+ for(const key of ['proceduralInstancing','emissiveBloom','volumetricLight','colorGrading','pbrTextures','clearCoat','planarReflection','pbrMaterials','ridgedFractalTerrain','proceduralFoliage','particleSimulation','proceduralCity','screenSpaceReflections','oceanWaveSpectrum','raymarchedVapor','volumetricClouds','godRays','anamorphic'])assert.ok(rubric[key],key+' rubric entry is required');
  assert.equal(rubric.proceduralInstancing.status,'IMPLEMENTED');
  assert.equal(rubric.emissiveBloom.technique,'UnrealBloomPass');
  assert.equal(rubric.volumetricLight.status,'IMPLEMENTED_APPROXIMATION');
  assert.equal(rubric.pbrTextures.maps.includes('roughness'),true);
  assert.equal(rubric.planarReflection.targetResolution,512);
 });
+
+test('expanded harbor rendering systems are explicitly classified by implementation fidelity',()=>{const r=manifest.renderingRubric;for(const key of ['ridgedFractalTerrain','proceduralFoliage','particleSimulation','proceduralCity','screenSpaceReflections','oceanWaveSpectrum','anamorphic'])assert.equal(r[key].status,'IMPLEMENTED',key);for(const key of ['raymarchedVapor','volumetricClouds','godRays'])assert.equal(r[key].status,'IMPLEMENTED_APPROXIMATION',key);assert.equal(manifest.world.revision,4);});
