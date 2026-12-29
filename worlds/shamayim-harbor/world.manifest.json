@@ -4,7 +4,7 @@
     "id": "nexus-world:commons",
     "name": "Shamayim Harbor",
     "domainId": "commons",
-    "revision": 3,
+    "revision": 4,
     "units": "meters",
     "coordinateSystem": "right-handed-y-up",
     "spawn": {
@@ -234,6 +234,55 @@
       "status": "IMPLEMENTED",
       "technique": "THREE.Reflector",
       "targetResolution": 512
+    },
+    "pbrMaterials": {
+      "status": "IMPLEMENTED",
+      "technique": "MeshPhysicalMaterial with procedural albedo, roughness and bump maps plus clear coat"
+    },
+    "ridgedFractalTerrain": {
+      "status": "IMPLEMENTED",
+      "technique": "deterministic five-octave ridged height field",
+      "octaves": 5
+    },
+    "proceduralFoliage": {
+      "status": "IMPLEMENTED",
+      "technique": "deterministic instanced palm trunks and fronds"
+    },
+    "particleSimulation": {
+      "status": "IMPLEMENTED",
+      "technique": "bounded deterministic buoyant mote field",
+      "desktopCount": 1100,
+      "mobileCount": 420
+    },
+    "proceduralCity": {
+      "status": "IMPLEMENTED",
+      "technique": "deterministic procedural harbor blocks, rooflines and emissive windows"
+    },
+    "screenSpaceReflections": {
+      "status": "IMPLEMENTED",
+      "technique": "THREE.SSRPass",
+      "maxDistance": 42,
+      "opacity": 0.42
+    },
+    "oceanWaveSpectrum": {
+      "status": "IMPLEMENTED",
+      "technique": "five-component directional spectral wave shader"
+    },
+    "raymarchedVapor": {
+      "status": "IMPLEMENTED_APPROXIMATION",
+      "technique": "12-step procedural density integration shader"
+    },
+    "volumetricClouds": {
+      "status": "IMPLEMENTED_APPROXIMATION",
+      "technique": "12-step procedural cloud-shell density integration"
+    },
+    "godRays": {
+      "status": "IMPLEMENTED_APPROXIMATION",
+      "technique": "animated volumetric-style density shafts"
+    },
+    "anamorphic": {
+      "status": "IMPLEMENTED",
+      "technique": "horizontal highlight streak post-process and emissive lens streaks"
     }
   }
 }
