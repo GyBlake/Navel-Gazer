@@ -420,3 +420,55 @@ Open gaps:
 - Babylonian mathematical astronomy ↔ Greek astronomy: proposed technical transfers require dated intermediaries or diagnostic evidence, not generic resemblance.
 
 **Evidence limitation:** the 2026 edition's 114 planetary tables are not the entire mathematical-astronomy corpus. Lunar and solar tables, procedure texts, auxiliary texts, and fragment joins require separate records. The full museum-number concordance and colophon-based prosopography remain UNMEASURED.
+
+
+## 21. Mesopotamian Astrolabes: *Three Stars Each*
+
+**Source dossier:** [21-mesopotamian-astrolabes-three-stars-each.md](21-mesopotamian-astrolabes-three-stars-each.md).
+
+**Identity and primary witness**
+- Ancient designation reported in Mesopotamian sources: Sumerian logographic `MUL.MEŠ 3.TA.AM₃`, “Three Stars Each” (month). “Astrolabes” is a modern label for circular and list/table texts, not the name of a later-style altitude-measuring instrument.
+- Principal witness Astrolabe B, VAT 9416, excavated at Assur in 1911; handcopy KAV 218 (Schroeder, 1920).
+- Weidner, *Handbuch der babylonischen Astronomie*, vol. I (1915), pp. 66–102, first publication.
+- Colophon-based dating of VAT 9416 to the early or middle twelfth century BCE: Cifola and Hughey 2023, §2.1 and n. 3, citing Horowitz 2014, pp. 29–31. This dates the witness, not necessarily the composition.
+- The characteristic scheme assigns three stars per month, one each in the paths of Ea, Anu, and Enlil; circular and list formats and supplementary sections vary by exemplar.
+
+**Critical scholarship and primary-text discussion**
+- Maria Cristina Casaburi, *Tre-stelle-per-ciascun(-mese). L’Astrolabio B: edizione filologica* (Naples, 2003), especially pp. 10, 61–62.
+- Wayne Horowitz, *The Three Stars Each: The Astrolabes and Related Texts*, AfO Beiheft 33 (Vienna, 2014), especially pp. 1–4, 29–42, 158–169 and plates I–IV.
+- Barbara Cifola and Stephen M. Hughey, “A New Perspective on the List of Rising and Setting Stars in Astrolabe B,” *Cuneiform Digital Library Journal* 2023:1, published 6 May 2023, §§1–9 and notes 1–18: https://cdli.earth/articles/cdlj/2023-1.
+- Rumen Kolev, *The Babylonian Astrolabe: The Calendar of Creation*, State Archives of Assyria Studies 22 (2013). Its proposed early redactional chronology is not treated here as consensus.
+- Francesca Rochberg, *The Heavenly Writing: Divination, Horoscopy, and Astronomy in Mesopotamian Culture* (2004), p. 1.
+- Hermann Hunger and David Pingree, *MUL.APIN: An Astronomical Compendium in Cuneiform* (1989), pp. 50–57; John M. Steele, *Rising Time Schemes in Babylonian Astronomy* (2017), pp. 10–12, 28–44.
+
+**Chronology hooks**
+- Early/middle twelfth century BCE: colophon-based date for the VAT 9416 witness; confidence depends on reading and edition of the colophon.
+- 1911: excavation of VAT 9416 at Assur.
+- 1915: Weidner's publication, pp. 66–102.
+- 1920: Schroeder's handcopy, KAV 218.
+- 2003: Casaburi's philological edition.
+- 2014: Horowitz's source-family edition and study.
+- 6 May 2023: Cifola and Hughey publish a new interpretation of Astrolabe B's final List.
+
+**Controlled-vocabulary additions**
+- **Three Stars Each:** reported ancient designation `MUL.MEŠ 3.TA.AM₃`.
+- **Astrolabe:** modern label for a tablet family; not a later measuring instrument.
+- **Path of Ea / Anu / Enlil:** three-part Mesopotamian celestial geography.
+- **Menology:** modern descriptive label for a monthly section associating stars, deities, and activities.
+- **Heliacal rising:** modern astronomical description of first annual visibility before sunrise.
+- **Morning/evening star:** visibility category requiring contextual distinction from planetary identity.
+- **Schematic astronomy:** modern analytical term; not synonymous with “unobserved” or “useless.”
+
+**Relationship register**
+- **Astrolabes ↔ MUL.APIN:** SHARED HISTORICAL ENVIRONMENT; specific star-list and visibility parallels are attested. Direct borrowing and direction remain UNMEASURED.
+- **Astrolabes ↔ Enūma Eliš:** SHARED COSMOLOGICAL ENVIRONMENT; the three-path scheme and Marduk's ordering of the sky are related motifs, not proof that the star lists are a section of the epic.
+- **Astrolabes ↔ EAE:** SHARED HISTORICAL ENVIRONMENT; star-calendar and omen-series genres remain distinct.
+- **Astrolabes ↔ Astronomical Diaries:** SHARED HISTORICAL ENVIRONMENT, DISTINCT EVIDENCE TYPES; schematic monthly lists cannot be treated as dated observational records.
+- **Astrolabes ↔ Greek stellar traditions:** direct transmission UNMEASURED; similar seasonal observation schemes alone do not prove borrowing.
+- **Three paths ↔ twelve-sign zodiac:** FORMAL ANALOGY only absent a specific transmission chain; the three paths are not the twelve zodiac signs.
+
+**Disputed and open**
+- **DISPUTED:** interpretation of E₃ and ŠU₂ and the function of Astrolabe B's final List. Cifola and Hughey 2023, §§2.4–4, propose morning/evening observations six months apart; this is a published proposal, not settled consensus.
+- **UNMEASURED:** full witness and fragment census, museum-number concordance, stemmatic reconstruction, and line-level collation.
+- **UNMEASURED:** exact relationship of circular diagrams to accompanying texts and the function of every monthly assignment.
+- **UNMEASURED:** direction of borrowing among Astrolabes, MUL.APIN, related star lists, and omen corpora.
