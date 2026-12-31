@@ -34,6 +34,7 @@
 | [19 Babylonian Astronomical Diaries and Related Texts](19-babylonian-astronomical-diaries.md) | Akkadian dated observational records of celestial phenomena, weather, river levels, commodity prices, and events | Focused source-family dossier; tablet-level collation and diary-to-model joins open |
 | [20 Babylonian Mathematical Astronomy](20-babylonian-mathematical-astronomy.md) | Late Babylonian procedure texts and computed planetary tables; sexagesimal algorithms and uniform zodiac | Focused source-family dossier; full tablet concordance and procedure/table dependency map open |
 | [21 Mesopotamian Astrolabes: Three Stars Each](21-mesopotamian-astrolabes-three-stars-each.md) | Cuneiform star-calendar and celestial-path lists; Astrolabe B / VAT 9416 and related witnesses | Focused source-family dossier; witness census, star-name concordance, and function of Astrolabe B's List remain open |\n| [22 Mesopotamian Provoked Oracles and Fortune-Telling Texts](22-mesopotamian-provoked-oracles-fortune-telling.md) | STT 73 and parallels; induced dreams, shooting-star signs, animal behaviour, and YBC 9863 | Focused source-family dossier; fragment concordance, collation, and practice-context audit open |
+| [22 Mesopotamian Provoked Oracles and Fortune-Telling Texts](22-mesopotamian-provoked-oracles-fortune-telling.md) | STT 73 and parallels; induced dreams, shooting-star signs, animal behaviour, and YBC 9863 | Focused source-family dossier; fragment concordance, collation, and practice-context audit open |
 
 ## Evidence vocabulary
 
