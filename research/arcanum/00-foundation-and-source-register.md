@@ -3,8 +3,10 @@
 
 **Record ID:** ARC-0001  
 **Status:** initial historical compilation; open corpus  
-**Scope:** historical meanings of *arcanum/arcana* and major Western esoteric source traditions  
+**Scope:** historical meanings of *arcanum/arcana* and distinct historical esoteric, religious and technical source traditions, including Western, Egyptian and Mesopotamian corpora  
 **Method:** source-first, chronology-aware, tradition-separated. This file is a research register, not a claim that all esoteric traditions form one ancient system.
+
+Section numbers in this foundation register are sequential headings, not corpus dossier IDs. Dossier numbering is maintained independently in [README.md](README.md).
 
 ## 1. Working definition
 
@@ -295,7 +297,7 @@ Use these labels on every claim:
 **Completion boundary:** this is the first verified research tranche, not a completed encyclopedia of the Arcanum. It establishes several major Western source families and the evidence rules for extending the corpus.
 
 
-## 14. Mesopotamian astronomical compendium: *MUL.APIN*
+## 17. Mesopotamian astronomical compendium: *MUL.APIN*
 
 *MUL.APIN* (“Plough Star,” from its incipit) is a two-tablet Akkadian cuneiform compendium. It is distinct from the omen series *Enūma Anu Enlil* (EAE), although the two belong to overlapping Mesopotamian astral-scholarship environments.
 
@@ -345,7 +347,7 @@ Open gaps:
 - **DISPUTED:** date and stages of composition/redaction.
 - **UNMEASURED:** direction of borrowing among *MUL.APIN*, Astrolabes, EAE, and other astral corpora where only thematic similarities are visible.
 
-## 19. Babylonian Astronomical Diaries and Related Texts
+## 18. Babylonian Astronomical Diaries and Related Texts
 
 The “Astronomical Diaries” are a modern scholarly designation for a corpus of Akkadian cuneiform observational records, not a single authored composition. Tablets preserve dated observations of the Moon, planets, eclipses and other celestial phenomena alongside weather, river levels, commodity prices, and occasional historical notices. The published corpus spans the seventh through first centuries BCE; surviving tablets are fragmentary. Specialist literature places the regularization of the longer standard diary format around the mid-third century BCE, but that does not date the beginning of observation as a practice.
 
@@ -392,7 +394,7 @@ Open gaps:
 - **UNMEASURED:** purpose of each non-celestial data category in each individual tablet.
 
 
-## 12. Babylonian mathematical astronomy: procedures and planetary tables
+## 19. Babylonian mathematical astronomy: procedures and planetary tables
 
 **Primary and critical editions**
 - Mathieu Ossendrijver, *Babylonian Mathematical Astronomy: Procedure Texts* (Springer, 2012), DOI 10.1007/978-1-4614-3782-6. Critical editions and commentary, especially chapters 1–5, pp. 1–521.
@@ -422,7 +424,7 @@ Open gaps:
 **Evidence limitation:** the 2026 edition's 114 planetary tables are not the entire mathematical-astronomy corpus. Lunar and solar tables, procedure texts, auxiliary texts, and fragment joins require separate records. The full museum-number concordance and colophon-based prosopography remain UNMEASURED.
 
 
-## 21. Mesopotamian Astrolabes: *Three Stars Each*
+## 20. Mesopotamian Astrolabes: *Three Stars Each*
 
 **Source dossier:** [21-mesopotamian-astrolabes-three-stars-each.md](21-mesopotamian-astrolabes-three-stars-each.md).
 
@@ -474,7 +476,7 @@ Open gaps:
 - **UNMEASURED:** direction of borrowing among Astrolabes, MUL.APIN, related star lists, and omen corpora.
 
 
-## 22. Mesopotamian Provoked Oracles and Fortune-Telling Texts
+## 21. Mesopotamian Provoked Oracles and Fortune-Telling Texts
 
 **Source dossier:** [22-mesopotamian-provoked-oracles-fortune-telling.md](22-mesopotamian-provoked-oracles-fortune-telling.md).
 
@@ -513,3 +515,50 @@ Open gaps:
 - UNMEASURED: complete tablet/fragment census, joins, museum identifiers, collation, and practitioner context.
 - UNMEASURED: performance frequency and social distribution; prescriptions do not by themselves prove routine practice.
 - No direct Mesopotamian-to-Greek transmission is claimed from analogy alone.
+
+## 22. Ancient Egyptian funerary literature: Book of Coming Forth by Day
+
+**Source dossier:** [23-egyptian-book-of-coming-forth-by-day.md](23-egyptian-book-of-coming-forth-by-day.md), ARC-EGY-FUN-01.
+
+**Identity and scope:** *r(ꜣ)w n(y)w prt m hrw(w)*, formulae for going forth by day. The modern designation Book of the Dead refers to a variable Egyptian funerary repertoire, not a single authorial text or fixed set of spells. Earlier and related Pyramid Texts, Coffin Texts, Amduat, Book of Gates and Books of Breathing remain distinct. Ancient Egypt is a specific northeastern African cultural and linguistic setting, not a proxy for all African traditions.
+
+**Primary witness anchors**
+- ARC-EGY-FUN-01-W01: Papyrus of Nu, BM EA 10477, Eighteenth Dynasty; Lapp's 1997 witness edition. UCL BD 125A, 125C and 100 publish witness-specific transliterations/translations: https://www.ucl.ac.uk/museums-static/digitalegypt/literature/religious/bd125a.html ; https://www.ucl.ac.uk/museums-static/digitalegypt/literature/religious/bd125c.html ; https://www.ucl.ac.uk/museums-static/digitalegypt/literature/religious/bd100.html.
+- W02: Gautsoshen papyrus, Met 25.3.32, c. 1000–945 BCE, BD 15: https://www.metmuseum.org/art/collection/search/550899.
+- W03: Gautsoshen scarab, Met 25.3.163, c. 1080–945 BCE, BD 30B: https://www.metmuseum.org/art/collection/search/548252.
+- W04: Gautsoshen Osiris figure, Met 25.3.37a,b, c. 1000–945 BCE, container for W02, not a separate copy of BD 15: https://www.metmuseum.org/art/collection/search/546750.
+- W05: Iuefankh papyrus, Museo Egizio Cat. 1791, Ptolemaic period (305–30 BCE), possible Theban origin; https://collezionepapiri.museoegizio.it/en-GB/document/408 ; Bonn Totenbuch TM 57201, https://totenbuch.awk.nrw.de/objekt/tm57201.
+
+**Editions and specialist research**
+- Richard Lepsius, *Das Todtenbuch der Ägypter* (1842), influential numbering derived from Turin Cat. 1791; https://collezionepapiri.museoegizio.it/en-GB/section/Papyrus-Collection/History-and-content/Highlights-Book-of-the-Dead-of-Iuefankh/.
+- Édouard Naville, *Das ägyptische Todtenbuch der XVIII. bis XX. Dynastie* (1886), composite New Kingdom text: UCL BD 17 indicates its textual basis.
+- Thomas G. Allen, *The Book of the Dead or Going Forth by Day*, SAOC 37 (1974), https://doi.org/10.83354/zdep-1v72.
+- Günther Lapp, *The Papyrus of Nu (BM EA 10477)*, Catalogue of Books of the Dead in the British Museum 1 (1997), witness-specific catalogue and edition.
+- Foy Scalf, ed., *Book of the Dead: Becoming God in Ancient Egypt*, OIMP 39 (2017), https://doi.org/10.83354/3s9h-gm70. Particularly chs. 1–3 (identity, origins, script); chs. 4–8 (images, production, ritual, transmission and archaeology); chs. 9–11 (divinization, Osiris, divine beings). Full essay collation remains UNMEASURED.
+- UCL Digital Egypt overview and numbered spell concordance: https://www.ucl.ac.uk/museums-static/digitalegypt/literature/religious/bdfront.html and https://www.ucl.ac.uk/museums-static/digitalegypt/literature/religious/bdbynumber.html.
+
+**Chronology hooks**
+- Middle Kingdom: Coffin Text 335, precursor of BD 17.
+- Late Second Intermediate Period: early coffin and shroud witnesses; Queen Mentuhotep's coffin early witness, exact regnal dating and original artifact history open.
+- New Kingdom: papyrus rolls become regular elite funerary provisions from Thutmose III/Hatshepsut era.
+- Dynasty 21: Gautsoshen burial ensemble W02–W04; independently dated artifacts with shared excavation context.
+- Dynasty 26: increased regularization of sequence without proving invariant text.
+- Ptolemaic era: Iuefankh exemplar W05.
+- 1842: Lepsius numbering; 1974: Allen translation; 1997: Lapp Nu catalogue; 2017: Scalf specialist volume.
+
+**Controlled vocabulary:** *prt m hrw* (going forth by day), *mꜣꜥt* (rightness/order), *isft* (wrongdoing/disorder), *ꜣḫ* (effective/transfigured dead being), *ib* (heart), *ḏwꜣt* (Duat), *bꜣ*, *kꜣ*. Preserve witness-specific senses and do not assign one modern equivalent to Egyptian personhood terms.
+
+**Relationship hooks (see dossier §7 for evidence and limits)**
+- EGY-01 Coffin Text 335 → BD 17: DIRECT TEXTUAL CONTINUITY, attested predecessor (UCL BD 17).
+- EGY-02 BD 30A ↔ 30B: RELATED VARIANTS (UCL BD 30A and concordance).
+- EGY-03 Maiherperi BD 125B ↔ Cairo 2512 BD 125B: RELATED VARIANTS; respectively 42 and 32 declarations in UCL comparison, not a fixed universal list. https://www.ucl.ac.uk/museums-static/digitalegypt/literature/religious/bd125b.html.
+- EGY-04 Gautsoshen papyrus ↔ Osiris figure: DIRECT MATERIAL ASSOCIATION (Met catalog W02/W04).
+- EGY-05 Gautsoshen papyrus ↔ heart scarab: SHARED BURIAL CONTEXT (Met W02/W03).
+- EGY-06 Iuefankh Cat. 1791 → Lepsius numbering: DIRECT EDITORIAL RECEPTION (Museo Egizio).
+- EGY-07 Purity oaths ↔ BD 125: INTERPRETIVE proposed relation, not a demonstrated lineage.
+- EGY-08/09 Egyptian funerary texts ↔ Greco-Egyptian magical formularies and Hermetica: limited comparative questions, no direct passage-level borrowing established.
+
+**Agency research rule:** separate scribal production, ritual object placement, represented speech and knowledge of the deceased, and the divine roles described in a source. Archaeological association supports knowledge of funerary practice, not verification of postmortem conditions. Egyptian divine figures are not historical software agents. Any Nexus correspondence is SYNTHETIC and belongs outside this file.
+
+**UNMEASURED:** full corpus/passage concordance, museum identifiers for early witnesses, manuscript collation, lexical range and related Egyptian funerary families. The source-family entry is not exhaustive.
+
