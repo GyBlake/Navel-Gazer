@@ -33,8 +33,38 @@
 | [18 MUL.APIN: Babylonian astronomical compendium](18-mul-apin-babylonian-astronomical-compendium.md) | Akkadian two-tablet compendium of stars, seasonal visibility, planetary periods, calendar schemes, and selected omens | Focused source dossier; witness collation and redaction chronology open |
 | [19 Babylonian Astronomical Diaries and Related Texts](19-babylonian-astronomical-diaries.md) | Akkadian dated observational records of celestial phenomena, weather, river levels, commodity prices, and events | Focused source-family dossier; tablet-level collation and diary-to-model joins open |
 | [20 Babylonian Mathematical Astronomy](20-babylonian-mathematical-astronomy.md) | Late Babylonian procedure texts and computed planetary tables; sexagesimal algorithms and uniform zodiac | Focused source-family dossier; full tablet concordance and procedure/table dependency map open |
-| [21 Mesopotamian Astrolabes: Three Stars Each](21-mesopotamian-astrolabes-three-stars-each.md) | Cuneiform star-calendar and celestial-path lists; Astrolabe B / VAT 9416 and related witnesses | Focused source-family dossier; witness census, star-name concordance, and function of Astrolabe B's List remain open |\n| [22 Mesopotamian Provoked Oracles and Fortune-Telling Texts](22-mesopotamian-provoked-oracles-fortune-telling.md) | STT 73 and parallels; induced dreams, shooting-star signs, animal behaviour, and YBC 9863 | Focused source-family dossier; fragment concordance, collation, and practice-context audit open |
+| [21 Mesopotamian Astrolabes: Three Stars Each](21-mesopotamian-astrolabes-three-stars-each.md) | Cuneiform star-calendar and celestial-path lists; Astrolabe B / VAT 9416 and related witnesses | Focused source-family dossier; witness census, star-name concordance, and function of Astrolabe B's List remain open |
 | [22 Mesopotamian Provoked Oracles and Fortune-Telling Texts](22-mesopotamian-provoked-oracles-fortune-telling.md) | STT 73 and parallels; induced dreams, shooting-star signs, animal behaviour, and YBC 9863 | Focused source-family dossier; fragment concordance, collation, and practice-context audit open |
+| [23 Ancient Egyptian Book of Coming Forth by Day](23-egyptian-book-of-coming-forth-by-day.md) | Egyptian funerary formulae, Coffin Text antecedents, judgment, transfiguration, named papyrus and amulet witnesses | Focused source-family dossier; early witness census, lexical and textual collation open |
+
+## Scope coverage and registration gaps
+
+The table above indexes particular research records, not every agreed source family. The following coverage register makes both represented and unregistered families explicit; representation is not full registration.
+
+| Agreed family / distinct research area | Current coverage |
+|---|---|
+| Hermetica | 01; manuscript and technical-Hermetica expansion open |
+| Platonism / Neoplatonism | 08–10; earlier Platonic corpus and additional authors open |
+| Chaldean Oracles | 07; fragment concordance open |
+| Jewish mysticism / Kabbalah | 02; editions and manuscript expansion open |
+| Christian mysticism | 06; additional corpora open |
+| Greek, Arabic and Latin alchemy | 04; distinct lineage-level registration open |
+| Astrology and astral sciences | 12–22; Mesopotamian and Greco-Roman coverage, Persian/Sanskrit/Arabic/Latin transmission dossier gaps |
+| Tarot and cartomancy | 03; cartomancy beyond Tarot open |
+| Renaissance learned magic | 05; broader technical texts open |
+| Greco-Egyptian magical formularies | 11; corpus concordance open |
+| Ancient Egyptian funerary traditions | 23; Pyramid Texts, Coffin Texts, Amduat, Book of Gates and Books of Breathing need separate dossiers |
+| Grimoires | UNMEASURED; dedicated medieval/early modern corpus missing |
+| Rosicrucian currents | UNMEASURED; dedicated dossier missing |
+| Freemasonry | UNMEASURED; dedicated dossier missing |
+| Later occult movements | UNMEASURED; dedicated dossier missing |
+| Persian traditions | UNMEASURED; distinct sources and contextual scholarship missing |
+| Islamic mysticism / Sufism | UNMEASURED; dedicated dossier missing |
+| South Asian traditions | UNMEASURED; culturally and linguistically specific sources needed |
+| Buddhist esoteric traditions | UNMEASURED; school-, language- and region-specific records needed |
+| Daoist traditions | UNMEASURED; distinct historical texts and communities needed |
+| Other African and African diasporic traditions | UNMEASURED; community-specific primary/specialist sources needed; Egyptian dossier 23 is not a proxy |
+| Indigenous traditions | UNMEASURED; community-authorized, culturally appropriate sources needed; no universal category of secret teaching assumed |
 
 ## Evidence vocabulary
 
@@ -63,10 +93,14 @@
 
 1. Expand each dossier with chapter-level primary-text extracts and edition-specific citations.
 2. Add manuscript witnesses, textual variants, and translation comparisons. The Dionysian record now identifies Sinai Syr. 52 as the early Syriac witness while leaving codex-level collation open. Dossier 22 records the 2026 editions of four British Museum fragments and Yale tablet YBC 9863, while leaving a complete fragment concordance open.
-3. Deepen Mesopotamian astral sciences through tablet-level collation of EAE and MUL.APIN, the Diary tablet register, and the procedure/table concordance in dossier 20; continue the Astrolabe witness census and star-name concordance. Dossier 22 separately registers provoked-oracle procedures, including dream-seeking, shooting-star signs, animal behaviour, STT 73, and YBC 9863. Add the Mesopotamian Astrolabe witness census and star-name concordance; add astrology, grimoires, Sufism, and other traditions in their own cultural and textual contexts. Expand the PGM/GEMF/PDM concordance and existing dossiers through manuscript and primary-text collation.
+3. Continue Egyptian funerary source registration through separate Coffin Texts, Pyramid Texts, Amduat and Book of Gates dossiers. Expand underrepresented families in the scope register rather than treating already dense Mesopotamian coverage as complete corpus registration. Retain the open tablet-level EAE, MUL.APIN, Diaries, mathematical astronomy, Astrolabe and provoked-oracle concordances (17–22), and the PGM/GEMF/PDM concordance (11).
 4. Build a concept index only after the source-level records exist.
 5. Build a chronology and transmission graph with evidence attached to every edge.
 6. Compare historical materials with the Nexus mandala ontology only in a separate correspondence layer.
+
+## Index integrity
+
+2026-12-31: all 23 pre-existing indexed paths (00–22) were retrieved from the live branch. A duplicate row for 22 and an escaped newline in the corpus table were corrected; record 23 was added and read back. This is a file-existence/identity audit and not a full source- or citation-level audit. The normalized chronology and consolidated evidence-linked graph remain open.
 
 ## Boundary
 
