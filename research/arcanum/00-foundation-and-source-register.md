@@ -472,3 +472,44 @@ Open gaps:
 - **UNMEASURED:** full witness and fragment census, museum-number concordance, stemmatic reconstruction, and line-level collation.
 - **UNMEASURED:** exact relationship of circular diagrams to accompanying texts and the function of every monthly assignment.
 - **UNMEASURED:** direction of borrowing among Astrolabes, MUL.APIN, related star lists, and omen corpora.
+
+
+## 22. Mesopotamian Provoked Oracles and Fortune-Telling Texts
+
+**Source dossier:** [22-mesopotamian-provoked-oracles-fortune-telling.md](22-mesopotamian-provoked-oracles-fortune-telling.md).
+
+**Identity and evidence**
+- Modern designation “Fortune-Telling Text” refers to STT 73 and related witnesses; it is not asserted as an ancient title for one fixed composition.
+- Procedures include induced dreams, shooting-star signs, and animal behaviour, addressing concerns such as health and success (Hätinen 2026, pp. 210–233).
+- YBC 9863 is a Neo-Babylonian Yale witness newly edited with a joined fragment by Beltz 2026, pp. 234–255.
+- Hätinen 2026 publishes four new fragments from the British Museum Babylon Collection. Full museum-number concordance and line-level joins remain UNMEASURED.
+
+**Critical bibliography**
+- Reiner, Erica. 1960. “Fortune-Telling in Mesopotamia.” *JNES* 19, pp. 23–35.
+- Butler, Stephen A. L. 1998. *Mesopotamian Conceptions of Dreams and Dream Rituals*, pp. 349–377.
+- Hätinen, Aino. 2026. “Fortune-Telling Revisited.” *Altorientalische Forschungen* 53(2), pp. 210–233. DOI: https://doi.org/10.1515/aofo-2026-3014.
+- Beltz, Jon. 2026. “When You Wish Upon a (Shooting) Star: A Neo-Babylonian Tablet of Astrological Oracle Rituals at Yale.” *Altorientalische Forschungen* 53(2), pp. 234–255. DOI: https://doi.org/10.1515/aofo-2026-3012.
+- Gurney, O. R., and P. Hulin. 1964. *The Sultantepe Tablets*, vol. II.
+
+**Chronology hooks**
+- First millennium BCE: broad witness horizon; individual tablet dates require colophon/catalog verification.
+- 1960: Reiner's study.
+- 1964: STT II publication.
+- 1998: Butler's edition/discussion.
+- 1999: earlier publication of YBC 9863 by Hallo and Zbikowska.
+- 3 December 2026: Hätinen and Beltz articles published in *Altorientalische Forschungen* 53(2).
+
+**Controlled vocabulary additions**
+- Provoked omen; incubation; oneiromancy; terrestrial omen; shooting-star omen; āšipu; duplicate; parallel; physical join; STT.
+
+**Relationship and provenance notes**
+- Provoked-oracle texts ↔ dream divination: DIRECT PROCEDURAL RELATIONSHIP where dream-seeking is explicit.
+- Provoked-oracle texts ↔ omen series: SHARED SCHOLARLY ENVIRONMENT; induced oracles and unsolicited omen collections remain distinct.
+- YBC 9863 ↔ STT 73: RELATED TEXTUAL TRADITION as argued by Beltz 2026; passage-level relations require his edition.
+- Selected Mesopotamian procedures ↔ Greek Magical Papyri: FORMAL/COMPARATIVE ANALOGY in Beltz 2026; direct transmission UNMEASURED.
+
+**Disputed and open**
+- DISPUTED/INTERPRETIVE: corpus boundaries and the extent to which “fortune-telling” groups several related procedures rather than one composition.
+- UNMEASURED: complete tablet/fragment census, joins, museum identifiers, collation, and practitioner context.
+- UNMEASURED: performance frequency and social distribution; prescriptions do not by themselves prove routine practice.
+- No direct Mesopotamian-to-Greek transmission is claimed from analogy alone.
