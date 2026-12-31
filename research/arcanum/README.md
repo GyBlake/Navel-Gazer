@@ -33,7 +33,7 @@
 | [18 MUL.APIN: Babylonian astronomical compendium](18-mul-apin-babylonian-astronomical-compendium.md) | Akkadian two-tablet compendium of stars, seasonal visibility, planetary periods, calendar schemes, and selected omens | Focused source dossier; witness collation and redaction chronology open |
 | [19 Babylonian Astronomical Diaries and Related Texts](19-babylonian-astronomical-diaries.md) | Akkadian dated observational records of celestial phenomena, weather, river levels, commodity prices, and events | Focused source-family dossier; tablet-level collation and diary-to-model joins open |
 | [20 Babylonian Mathematical Astronomy](20-babylonian-mathematical-astronomy.md) | Late Babylonian procedure texts and computed planetary tables; sexagesimal algorithms and uniform zodiac | Focused source-family dossier; full tablet concordance and procedure/table dependency map open |
-| [21 Mesopotamian Astrolabes: Three Stars Each](21-mesopotamian-astrolabes-three-stars-each.md) | Cuneiform star-calendar and celestial-path lists; Astrolabe B / VAT 9416 and related witnesses | Focused source-family dossier; witness census, star-name concordance, and function of Astrolabe B's List remain open |
+| [21 Mesopotamian Astrolabes: Three Stars Each](21-mesopotamian-astrolabes-three-stars-each.md) | Cuneiform star-calendar and celestial-path lists; Astrolabe B / VAT 9416 and related witnesses | Focused source-family dossier; witness census, star-name concordance, and function of Astrolabe B's List remain open |\n| [22 Mesopotamian Provoked Oracles and Fortune-Telling Texts](22-mesopotamian-provoked-oracles-fortune-telling.md) | STT 73 and parallels; induced dreams, shooting-star signs, animal behaviour, and YBC 9863 | Focused source-family dossier; fragment concordance, collation, and practice-context audit open |
 
 ## Evidence vocabulary
 
@@ -61,8 +61,8 @@
 ## Next compilation passes
 
 1. Expand each dossier with chapter-level primary-text extracts and edition-specific citations.
-2. Add manuscript witnesses, textual variants, and translation comparisons. The Dionysian record now identifies Sinai Syr. 52 as the early Syriac witness while leaving codex-level collation open.
-3. Deepen Mesopotamian astral sciences through tablet-level collation of EAE and MUL.APIN, the Diary tablet register, and the procedure/table concordance in dossier 20; add a distinct dossier for the Astrolabes. Add the Mesopotamian Astrolabe witness census and star-name concordance; add astrology, grimoires, Sufism, and other traditions in their own cultural and textual contexts. Expand the PGM/GEMF/PDM concordance and existing dossiers through manuscript and primary-text collation.
+2. Add manuscript witnesses, textual variants, and translation comparisons. The Dionysian record now identifies Sinai Syr. 52 as the early Syriac witness while leaving codex-level collation open. Dossier 22 records the 2026 editions of four British Museum fragments and Yale tablet YBC 9863, while leaving a complete fragment concordance open.
+3. Deepen Mesopotamian astral sciences through tablet-level collation of EAE and MUL.APIN, the Diary tablet register, and the procedure/table concordance in dossier 20; continue the Astrolabe witness census and star-name concordance. Dossier 22 separately registers provoked-oracle procedures, including dream-seeking, shooting-star signs, animal behaviour, STT 73, and YBC 9863. Add the Mesopotamian Astrolabe witness census and star-name concordance; add astrology, grimoires, Sufism, and other traditions in their own cultural and textual contexts. Expand the PGM/GEMF/PDM concordance and existing dossiers through manuscript and primary-text collation.
 4. Build a concept index only after the source-level records exist.
 5. Build a chronology and transmission graph with evidence attached to every edge.
 6. Compare historical materials with the Nexus mandala ontology only in a separate correspondence layer.
