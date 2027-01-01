@@ -7,7 +7,7 @@ import { createHash } from 'node:crypto';
 import { posix as path } from 'node:path';
 
 export const GENERATED_CONTEXT_ARTIFACTS=Object.freeze([
- 'architecture/context-index.json','architecture/file-map.md','architecture/mold.dot'
+ 'architecture/context-index.json','architecture/file-map.md','architecture/mold.dot','architecture/dependency-order.json','architecture/dependency-order.md'
 ]);
 const SCHEMA='nexus.context-index.v1';
 const tokenPattern=/[a-z0-9]+/g;
@@ -62,7 +62,7 @@ export async function compileContextIndex({policy,paths,read}){
  if(contexts.size!==policy.contexts.length)throw new Error('Duplicate context identifier');
  for(const c of contexts.values())for(const p of c.entrypoints)if(!known.has(p))throw new Error('Missing context entrypoint: '+p);
  for(const w of policy.workflows)for(const s of w.stages)for(const id of s.contexts)if(!contexts.has(id))throw new Error('Unknown workflow context: '+id);
- const nodes=[],nodeByPath=new Map(),edges=[],edgeKeys=new Set(),postings=Object.create(null),contextPostings=Object.create(null),external=new Set();
+ const nodes=[],nodeByPath=new Map(),edges=[],edgeKeys=new Set(),postings=Object.create(null),contextPostings=Object.create(null),external=new Set(),unresolvedModuleReferences=[];
  const relation=(from,to,type)=>{
   if(from===to||!known.has(from)||!known.has(to))return;
   const key=JSON.stringify([from,to,type]);if(!edgeKeys.has(key)){edgeKeys.add(key);edges.push({from,to,type});}
@@ -84,6 +84,7 @@ export async function compileContextIndex({policy,paths,read}){
    for(const m of text.matchAll(/\b(?:from\s+|import\s*(?:\(\s*)?|require\s*\(\s*)['"]([@A-Za-z0-9._:/-]+)['"]/g)){
     const ref=m[1],target=findRelative(p,ref,known);
     if(target)relation(p,target,isTest(p)?'test-import':'literal-import');
+    else if((ref.startsWith('.')||ref.startsWith('/'))&&/\.(?:mjs|cjs|js|jsx|ts|tsx)$/.test(ref))unresolvedModuleReferences.push({from:p,reference:ref});
     else if(/^(?:node:[a-z][\w./-]*|@[\w.-]+\/[\w./-]+|[a-z][\w./-]*)$/i.test(ref))external.add(ref);
    }
   }
@@ -108,7 +109,7 @@ export async function compileContextIndex({policy,paths,read}){
  for(const id of contexts.keys())if(!linked.has(id))throw new Error('Context lacks workflow membership: '+id);
  edges.sort((a,b)=>sort(JSON.stringify(a),JSON.stringify(b)));
  const normalized=map=>Object.fromEntries(Object.keys(map).sort(sort).map(k=>[k,[...new Set(map[k])].sort(sort)]));
- return {schema:SCHEMA,origin:policy.origin,definition:'Source files are authoritative. This compiled index is navigational, not execution authority.',coverage:{files:nodes.length,contexts:contexts.size,workflows:policy.workflows.length,relations:edges.length,exactMirrors:nodes.filter(n=>n.lineage?.kind==='exact-mirror').length,surfaceVariants:nodes.filter(n=>n.lineage?.kind==='surface-variant').length},contexts:policy.contexts.map(({patterns,...c})=>c),workflows:policy.workflows,nodes,relations:edges,externalReferences:[...external].sort(sort),postings:normalized(postings),contextPostings:normalized(contextPostings)};
+ return {schema:SCHEMA,origin:policy.origin,definition:'Source files are authoritative. This compiled index is navigational, not execution authority.',coverage:{files:nodes.length,contexts:contexts.size,workflows:policy.workflows.length,relations:edges.length,exactMirrors:nodes.filter(n=>n.lineage?.kind==='exact-mirror').length,surfaceVariants:nodes.filter(n=>n.lineage?.kind==='surface-variant').length},contexts:policy.contexts.map(({patterns,...c})=>c),workflows:policy.workflows,nodes,relations:edges,externalReferences:[...external].sort(sort),unresolvedModuleReferences,postings:normalized(postings),contextPostings:normalized(contextPostings)};
 }
 function assertIndex(index){if(index?.schema!==SCHEMA||!Array.isArray(index.nodes)||!Array.isArray(index.relations))throw new TypeError('Valid context index required');}
 const viewCache=new WeakMap();

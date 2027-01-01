@@ -88,3 +88,7 @@ security policy or proof that every aspect of a file is tested.
    hybrid retrieval on a consented, annotated corpus. Test recall, precision,
    latency, redundancy, provenance and fidelity before claiming an advantage.
    Electronic models, physics and subjective consciousness remain distinct.
+
+## Upstream precedence
+
+Relational direction is not interchangeable with temporal dependency. The separately authored strata and workflow prerequisite contracts, audited by [dependency reconciliation](dependency-reconciliation.md), keep source records and acceptance criteria upstream and receipts downstream. Feedback is explicitly a next-revision relation.

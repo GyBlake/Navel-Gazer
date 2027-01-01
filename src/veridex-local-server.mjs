@@ -4,7 +4,7 @@ import { resolve, extname } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { createVeridexAnalyzer } from './veridex-analyzers.mjs';
 import { classifyMediaFile } from './veridex-media.mjs';
-import veridexReceiptHandler from '../api/veridex.mjs';
+import veridexReceiptHandler from './veridex-receipt-handler.mjs';
 const ROOT=resolve(new URL('..',import.meta.url).pathname),MAX=100*1024*1024;
 const STATIC=new Map([['/','index.html'],['/index.html','index.html'],['/veridex.css','veridex.css'],['/veridex.mjs','veridex.mjs'],['/src/veridex-media.mjs','src/veridex-media.mjs']]);
 const TYPES={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.mjs':'text/javascript; charset=utf-8'};

@@ -1,10 +1,15 @@
 #!/usr/bin/env node
 import { readFile } from 'node:fs/promises';
+import { dependencyTrace } from '../src/dependency-order.mjs';
 import { queryContext,traceContext,routeContext } from '../src/context-index.mjs';
 const index=JSON.parse(await readFile(new URL('../architecture/context-index.json',import.meta.url),'utf8'));
 const args=process.argv.slice(2);
-if(!args.length||args.includes('--help')){
- console.log('nexus-context <query> [--workflow ID] [--surface ID] [--role ID] [--exclude CONTEXT] [--limit N]\nnexus-context --path FILE\nnexus-context --workflows\nnexus-context --route FROM TO [--observed-only]');
+if(args[0]==='--dependencies'){
+ const audit=JSON.parse(await readFile(new URL('../architecture/dependency-order.json',import.meta.url),'utf8'));
+ const result=args[1]?dependencyTrace(audit,args[1]):audit;
+ if(!result){console.error('Unknown indexed module');process.exitCode=1;}else console.log(JSON.stringify(result,null,2));
+}else if(!args.length||args.includes('--help')){
+ console.log('nexus-context <query> [--workflow ID] [--surface ID] [--role ID] [--exclude CONTEXT] [--limit N]\nnexus-context --path FILE\nnexus-context --workflows\nnexus-context --dependencies [FILE]\nnexus-context --route FROM TO [--observed-only]');
 }else if(args[0]==='--path'){
  const result=traceContext(index,args[1]);if(!result){console.error('Unknown tracked file');process.exitCode=1;}else console.log(JSON.stringify(result,null,2));
 }else if(args[0]==='--route'){

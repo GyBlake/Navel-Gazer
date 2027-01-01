@@ -29,7 +29,8 @@
         "recompile"
       ],
       "patterns": [
-        "^architecture/.*$|^docs/relational-hydrodynamics[.]md$|^docs/architecture[.]md$|^src/context-index[.]mjs$|^scripts/context-index[.]mjs$|^bin/nexus-context[.]mjs$|^tests/context-index[.]test[.]mjs$|^benchmarks/context-routing[.]mjs$"
+        "^architecture/.*$|^docs/relational-hydrodynamics[.]md$|^docs/architecture[.]md$|^src/context-index[.]mjs$|^scripts/context-index[.]mjs$|^bin/nexus-context[.]mjs$|^tests/context-index[.]test[.]mjs$|^benchmarks/context-routing[.]mjs$",
+        "^src/dependency-order[.]mjs$|^tests/dependency-order[.]test[.]mjs$|^docs/dependency-reconciliation[.]md$"
       ],
       "entrypoints": [
         "architecture/README.md",
@@ -64,8 +65,8 @@
     },
     {
       "id": "substrate",
-      "label": "Platform, kernel and composition",
-      "stage": "BOOT",
+      "label": "Platform and foundational runtime primitives",
+      "stage": "FOUNDATION_AND_EXECUTION",
       "purpose": "Neutral primitives for initialization, identity, interfaces, runtime, fault containment and system composition.",
       "terms": [
         "kernel",
@@ -83,13 +84,13 @@
         "extension"
       ],
       "patterns": [
-        "^src/(bootstrap|capability|entity|extensions|hardware|interface|observability|reference|resource-health|resource|runtime|system|index)[.]mjs$|^specs/hardware-grounding[.]md$|^docs/(reference-vertical-slice|resource-fault-containment|runtime-benchmarks-and-invariants)[.]md$|^tests/(bootstrap|foundation|hardware|reference|resource-health|runtime-invariants)[.]test[.]mjs$|^tests/integration/core[.]test[.]mjs$|^benchmarks/runtime-baseline[.]mjs$|^bin/nexus[.]mjs$"
+        "^src/(bootstrap|capability|entity|extensions|hardware|interface|observability|resource-health|resource|runtime|evidence)[.]mjs$|^specs/hardware-grounding[.]md$|^docs/(resource-fault-containment|runtime-benchmarks-and-invariants)[.]md$|^tests/(bootstrap|foundation|hardware|resource-health|runtime-invariants)[.]test[.]mjs$|^benchmarks/runtime-baseline[.]mjs$"
       ],
       "entrypoints": [
         "src/bootstrap.mjs",
-        "src/system.mjs",
         "src/runtime.mjs",
-        "src/observability.mjs"
+        "src/observability.mjs",
+        "src/evidence.mjs"
       ]
     },
     {
@@ -139,7 +140,7 @@
         "sync"
       ],
       "patterns": [
-        "^src/(conversation-store|event|filesystem|memory-lifecycle|memory|persistence|provenance|session|state|sync)[.]mjs$|^specs/(memory-lifecycle|state)[.]md$|^docs/(conversation-sessions|filesystem-adapter|persistence-and-authorization-optimization)[.]md$|^tests/(conversation-store|filesystem|memory-lifecycle|memory|session|state)[.]test[.]mjs$"
+        "^src/(conversation-store|event|memory-lifecycle|memory|persistence|provenance|session|state|sync)[.]mjs$|^specs/(memory-lifecycle|state)[.]md$|^docs/(conversation-sessions|persistence-and-authorization-optimization)[.]md$|^tests/(conversation-store|memory-lifecycle|memory|session|state)[.]test[.]mjs$"
       ],
       "entrypoints": [
         "src/memory.mjs",
@@ -287,12 +288,11 @@
         "fingerprint"
       ],
       "patterns": [
-        "^src/(evidence|veridex.*)[.]mjs$|^api/veridex[.]mjs$|^veridex([.]mjs|[.]css|/.*)$|^index[.]html$|^verification/.*$|^docs/(veridex-analyzer-architecture|veridex-multimedia-intake|verification-contract)[.]md$|^tests/veridex.*[.]test[.]mjs$"
+        "^src/(veridex.*)[.]mjs$|^api/veridex[.]mjs$|^veridex([.]mjs|[.]css|/.*)$|^index[.]html$|^verification/.*$|^docs/(veridex-analyzer-architecture|veridex-multimedia-intake|verification-contract)[.]md$|^tests/veridex.*[.]test[.]mjs$"
       ],
       "entrypoints": [
         "src/veridex.mjs",
         "src/veridex-analyzers.mjs",
-        "src/evidence.mjs",
         "veridex/index.html"
       ]
     },
@@ -367,12 +367,14 @@
         "electron"
       ],
       "patterns": [
-        "^src/(http|ipc|local-app-server)[.]mjs$|^desktop/.*$|^docs/desktop-wrapper[.]md$|^tests/(local-app-server|transport)[.]test[.]mjs$"
+        "^src/(http|ipc|local-app-server|filesystem)[.]mjs$|^desktop/.*$|^docs/desktop-wrapper[.]md$|^tests/(local-app-server|transport)[.]test[.]mjs$",
+        "^bin/nexus[.]mjs$|^docs/filesystem-adapter[.]md$|^tests/filesystem[.]test[.]mjs$"
       ],
       "entrypoints": [
         "src/local-app-server.mjs",
         "desktop/main.cjs",
-        "src/http.mjs"
+        "src/http.mjs",
+        "src/filesystem.mjs"
       ]
     },
     {
@@ -400,6 +402,29 @@
         ".github/workflows/ci.yml",
         "docs/nexus-canonical-integration.md"
       ]
+    },
+    {
+      "id": "composition",
+      "label": "System composition and API facades",
+      "stage": "COMPOSE",
+      "purpose": "Assemble upstream primitives into downstream host-facing application composition; do not import facade modules back into foundation.",
+      "terms": [
+        "composition",
+        "facade",
+        "barrel",
+        "system",
+        "reference",
+        "integration",
+        "assembly"
+      ],
+      "patterns": [
+        "^src/(index|system|reference)[.]mjs$|^docs/reference-vertical-slice[.]md$|^tests/(reference[.]test[.]mjs|integration/core[.]test[.]mjs)$"
+      ],
+      "entrypoints": [
+        "src/index.mjs",
+        "src/system.mjs",
+        "src/reference.mjs"
+      ]
     }
   ],
   "workflows": [
@@ -412,196 +437,381 @@
           "contexts": [
             "governance",
             "substrate"
-          ]
+          ],
+          "requires": [],
+          "produces": "Mandate, source and acceptance constraints"
+        },
+        {
+          "id": "SEED_CRITERIA",
+          "contexts": [
+            "substrate",
+            "verification",
+            "relationship"
+          ],
+          "requires": [
+            "SOURCE"
+          ],
+          "produces": "Evidence shape, policy and acceptance rules"
         },
         {
           "id": "DECOMPILE",
           "contexts": [
             "context",
             "semantic"
-          ]
+          ],
+          "requires": [
+            "SEED_CRITERIA"
+          ],
+          "produces": "Source symbols and direct references"
         },
         {
           "id": "INDEX",
           "contexts": [
             "context",
             "continuity"
-          ]
+          ],
+          "requires": [
+            "DECOMPILE"
+          ],
+          "produces": "Canonical context map and fingerprints"
         },
         {
           "id": "RECONCILE",
           "contexts": [
             "relationship",
-            "continuity"
-          ]
+            "continuity",
+            "composition"
+          ],
+          "requires": [
+            "INDEX"
+          ],
+          "produces": "Dependency-ordered plan and reconciled source lineage"
         },
         {
           "id": "HYDRATE",
           "contexts": [
             "agent",
-            "semantic"
-          ]
+            "semantic",
+            "continuity"
+          ],
+          "requires": [
+            "RECONCILE"
+          ],
+          "produces": "Bounded accepted context"
         },
         {
           "id": "PLAN_AUTHORIZE",
           "contexts": [
             "relationship",
             "agent"
-          ]
+          ],
+          "requires": [
+            "HYDRATE"
+          ],
+          "produces": "Objective and execution-time authorization"
         },
         {
           "id": "EXECUTE",
           "contexts": [
+            "substrate",
+            "composition",
             "world",
             "experience",
             "transport",
             "assets",
             "handoff"
-          ]
+          ],
+          "requires": [
+            "PLAN_AUTHORIZE"
+          ],
+          "produces": "Authorized outcome"
         },
         {
           "id": "VERIFY",
           "contexts": [
             "verification",
             "delivery"
-          ]
+          ],
+          "requires": [
+            "EXECUTE"
+          ],
+          "produces": "Independent evidence and validation"
         },
         {
           "id": "SEAL_FEEDBACK",
           "contexts": [
             "continuity",
             "context"
-          ]
+          ],
+          "requires": [
+            "VERIFY"
+          ],
+          "produces": "Accepted checkpoint and next revision input"
         }
-      ]
+      ],
+      "feedback": {
+        "from": "SEAL_FEEDBACK",
+        "to": "SOURCE",
+        "mode": "next-revision"
+      }
     },
     {
       "id": "agent-lifecycle",
       "description": "Identity through scoped proposal and verification. Host scheduler and autonomous execution not completed.",
       "stages": [
         {
-          "id": "GENESIS",
+          "id": "SOURCE_AUTHORITY",
           "contexts": [
             "governance",
-            "agent"
-          ]
+            "relationship",
+            "substrate"
+          ],
+          "requires": [],
+          "produces": "Host mandate and evidence/approval contract"
+        },
+        {
+          "id": "GENESIS",
+          "contexts": [
+            "agent",
+            "semantic"
+          ],
+          "requires": [
+            "SOURCE_AUTHORITY"
+          ],
+          "produces": "Identity, archetype and source lineage"
         },
         {
           "id": "INSTANTIATE",
           "contexts": [
             "agent",
-            "semantic"
-          ]
+            "semantic",
+            "continuity"
+          ],
+          "requires": [
+            "GENESIS"
+          ],
+          "produces": "Layered agent identity and accepted checkpoint"
         },
         {
           "id": "HYDRATE",
           "contexts": [
             "continuity",
             "agent"
-          ]
+          ],
+          "requires": [
+            "INSTANTIATE"
+          ],
+          "produces": "Scoped state, event and objective context"
         },
         {
           "id": "AUTHORIZE",
           "contexts": [
             "relationship"
-          ]
+          ],
+          "requires": [
+            "HYDRATE"
+          ],
+          "produces": "Current host authorization and scope"
         },
         {
           "id": "PROPOSE",
           "contexts": [
             "agent",
             "substrate"
-          ]
+          ],
+          "requires": [
+            "AUTHORIZE"
+          ],
+          "produces": "Bounded proposal (not action execution)"
         },
         {
           "id": "VERIFY",
           "contexts": [
             "verification"
-          ]
+          ],
+          "requires": [
+            "PROPOSE"
+          ],
+          "produces": "Evidence and outcome classification"
         },
         {
           "id": "CHECKPOINT",
           "contexts": [
             "continuity"
-          ]
+          ],
+          "requires": [
+            "VERIFY"
+          ],
+          "produces": "Accepted checkpoint and next event cursor"
         }
-      ]
+      ],
+      "feedback": {
+        "from": "CHECKPOINT",
+        "to": "SOURCE_AUTHORITY",
+        "mode": "next-revision"
+      }
     },
     {
       "id": "world-to-studio",
       "description": "World seed, geometry, assets, interaction, verification and explicit Studio handoff.",
       "stages": [
         {
-          "id": "GENOME",
+          "id": "SOURCE_AUTHORITY",
           "contexts": [
+            "governance",
+            "relationship"
+          ],
+          "requires": [],
+          "produces": "Mandate, canon and authorized destination constraints"
+        },
+        {
+          "id": "IDENTITY_LINEAGE",
+          "contexts": [
+            "agent",
+            "continuity",
             "semantic"
-          ]
+          ],
+          "requires": [
+            "SOURCE_AUTHORITY"
+          ],
+          "produces": "Stable world and character identities, provenance"
+        },
+        {
+          "id": "CONTRACTS",
+          "contexts": [
+            "substrate",
+            "semantic",
+            "assets",
+            "handoff",
+            "verification"
+          ],
+          "requires": [
+            "IDENTITY_LINEAGE"
+          ],
+          "produces": "World genome, asset and seed schemas, QA criteria"
         },
         {
           "id": "ASSEMBLE",
           "contexts": [
             "assets"
-          ]
+          ],
+          "requires": [
+            "CONTRACTS"
+          ],
+          "produces": "Validated scene asset plan"
         },
         {
           "id": "INHABIT",
           "contexts": [
             "world",
-            "agent"
-          ]
+            "agent",
+            "composition"
+          ],
+          "requires": [
+            "ASSEMBLE"
+          ],
+          "produces": "Navigable instantiated world and local avatar"
         },
         {
           "id": "VERIFY",
           "contexts": [
             "verification",
             "delivery"
-          ]
+          ],
+          "requires": [
+            "INHABIT"
+          ],
+          "produces": "Receipt and reviewed seed acceptance"
         },
         {
           "id": "HANDOFF",
           "contexts": [
             "handoff"
-          ]
+          ],
+          "requires": [
+            "VERIFY"
+          ],
+          "produces": "Explicit destination and versioned seed envelope"
         },
         {
           "id": "PERSIST",
           "contexts": [
             "continuity"
-          ]
+          ],
+          "requires": [
+            "HANDOFF"
+          ],
+          "produces": "Accepted handoff evidence and lineage"
         }
-      ]
+      ],
+      "feedback": {
+        "from": "PERSIST",
+        "to": "SOURCE_AUTHORITY",
+        "mode": "next-revision"
+      }
     },
     {
       "id": "evidence-lineage",
       "description": "Ingest, fingerprint, analyze, independently verify and preserve the receipt.",
       "stages": [
         {
-          "id": "SOURCE",
+          "id": "SOURCE_METHOD",
           "contexts": [
             "governance",
-            "transport"
-          ]
+            "substrate",
+            "relationship"
+          ],
+          "requires": [],
+          "produces": "Source scope, evidence envelope and verification criteria"
+        },
+        {
+          "id": "INGEST",
+          "contexts": [
+            "transport",
+            "verification"
+          ],
+          "requires": [
+            "SOURCE_METHOD"
+          ],
+          "produces": "Fingerprint and bounded evidence input"
         },
         {
           "id": "ANALYZE",
           "contexts": [
             "verification",
             "semantic"
-          ]
+          ],
+          "requires": [
+            "INGEST"
+          ],
+          "produces": "Provenanced observations; no implicit PASS"
         },
         {
           "id": "VERIFY",
           "contexts": [
             "verification"
-          ]
+          ],
+          "requires": [
+            "ANALYZE"
+          ],
+          "produces": "Independent verdict and receipt"
         },
         {
           "id": "SEAL",
           "contexts": [
             "continuity"
-          ]
+          ],
+          "requires": [
+            "VERIFY"
+          ],
+          "produces": "Durable accepted evidence lineage"
         }
-      ]
+      ],
+      "feedback": {
+        "from": "SEAL",
+        "to": "SOURCE_METHOD",
+        "mode": "next-revision"
+      }
     },
     {
       "id": "release",
@@ -612,7 +822,21 @@
           "contexts": [
             "context",
             "governance"
-          ]
+          ],
+          "requires": [],
+          "produces": "Canonical source, scope and release mandate"
+        },
+        {
+          "id": "DEPENDENCY_GATE",
+          "contexts": [
+            "context",
+            "substrate",
+            "verification"
+          ],
+          "requires": [
+            "ORIENT"
+          ],
+          "produces": "Prerequisites and acceptance criteria established"
         },
         {
           "id": "IMPLEMENT",
@@ -627,23 +851,41 @@
             "verification",
             "handoff",
             "experience",
-            "transport"
-          ]
+            "transport",
+            "composition"
+          ],
+          "requires": [
+            "DEPENDENCY_GATE"
+          ],
+          "produces": "Dependency-ordered integrated candidate"
         },
         {
           "id": "VERIFY",
           "contexts": [
             "verification",
             "delivery"
-          ]
+          ],
+          "requires": [
+            "IMPLEMENT"
+          ],
+          "produces": "Test, build and QA results"
         },
         {
           "id": "REVIEW_RELEASE",
           "contexts": [
             "delivery"
-          ]
+          ],
+          "requires": [
+            "VERIFY"
+          ],
+          "produces": "Review and separately authorized release"
         }
-      ]
+      ],
+      "feedback": {
+        "from": "REVIEW_RELEASE",
+        "to": "ORIENT",
+        "mode": "next-revision"
+      }
     }
   ]
 }

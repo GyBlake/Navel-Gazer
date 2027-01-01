@@ -2,10 +2,10 @@
 
 Do not edit this view directly. See [Context policy](contexts.json) and [Architecture](README.md).
 
-- **files:** 262
-- **contexts:** 14
+- **files:** 269
+- **contexts:** 15
 - **workflows:** 5
-- **relations:** 336
+- **relations:** 349
 - **exactMirrors:** 15
 - **surfaceVariants:** 3
 
@@ -17,16 +17,22 @@ Precompile the source tree into addressable contexts, lineage and navigable work
 |---|---|---|---|
 | [architecture/context-index.json](../architecture/context-index.json) | generated-index | repository | — |
 | [architecture/contexts.json](../architecture/contexts.json) | contract | repository | — |
+| [architecture/dependency-order.json](../architecture/dependency-order.json) | generated-index | repository | — |
+| [architecture/dependency-order.md](../architecture/dependency-order.md) | generated-index | repository | — |
+| [architecture/dependency-policy.json](../architecture/dependency-policy.json) | contract | repository | — |
 | [architecture/file-map.md](../architecture/file-map.md) | generated-index | repository | — |
 | [architecture/mold.dot](../architecture/mold.dot) | generated-index | repository | — |
 | [architecture/README.md](../architecture/README.md) | guidance | repository | — |
 | [benchmarks/context-routing.mjs](../benchmarks/context-routing.mjs) | benchmark | verification | — |
 | [bin/nexus-context.mjs](../bin/nexus-context.mjs) | implementation | local-runtime | — |
 | [docs/architecture.md](../docs/architecture.md) | documentation | repository | — |
+| [docs/dependency-reconciliation.md](../docs/dependency-reconciliation.md) | documentation | repository | — |
 | [docs/relational-hydrodynamics.md](../docs/relational-hydrodynamics.md) | documentation | repository | — |
 | [scripts/context-index.mjs](../scripts/context-index.mjs) | build-control | repository | — |
 | [src/context-index.mjs](../src/context-index.mjs) | implementation | local-runtime | — |
+| [src/dependency-order.mjs](../src/dependency-order.mjs) | implementation | local-runtime | — |
 | [tests/context-index.test.mjs](../tests/context-index.test.mjs) | test | verification | — |
+| [tests/dependency-order.test.mjs](../tests/dependency-order.test.mjs) | test | verification | — |
 
 ## Origin, policy and human authority · GOVERN
 
@@ -48,36 +54,30 @@ Establish the root mandate, constraints, licences and disclosure boundaries; nev
 | [SECURITY.md](../SECURITY.md) | guidance | repository | — |
 | [tests/public-boundary.test.mjs](../tests/public-boundary.test.mjs) | test | verification | — |
 
-## Platform, kernel and composition · BOOT
+## Platform and foundational runtime primitives · FOUNDATION_AND_EXECUTION
 
 Neutral primitives for initialization, identity, interfaces, runtime, fault containment and system composition.
 
 | Path | Role | Surface | Source alias |
 |---|---|---|---|
 | [benchmarks/runtime-baseline.mjs](../benchmarks/runtime-baseline.mjs) | benchmark | verification | — |
-| [bin/nexus.mjs](../bin/nexus.mjs) | implementation | local-runtime | — |
-| [docs/reference-vertical-slice.md](../docs/reference-vertical-slice.md) | documentation | repository | — |
 | [docs/resource-fault-containment.md](../docs/resource-fault-containment.md) | documentation | repository | — |
 | [docs/runtime-benchmarks-and-invariants.md](../docs/runtime-benchmarks-and-invariants.md) | documentation | repository | — |
 | [specs/hardware-grounding.md](../specs/hardware-grounding.md) | contract | repository | — |
 | [src/bootstrap.mjs](../src/bootstrap.mjs) | implementation | local-runtime | — |
 | [src/capability.mjs](../src/capability.mjs) | implementation | local-runtime | — |
 | [src/entity.mjs](../src/entity.mjs) | implementation | local-runtime | — |
+| [src/evidence.mjs](../src/evidence.mjs) | implementation | local-runtime | — |
 | [src/extensions.mjs](../src/extensions.mjs) | implementation | local-runtime | — |
 | [src/hardware.mjs](../src/hardware.mjs) | implementation | local-runtime | — |
-| [src/index.mjs](../src/index.mjs) | implementation | local-runtime | — |
 | [src/interface.mjs](../src/interface.mjs) | implementation | local-runtime | — |
 | [src/observability.mjs](../src/observability.mjs) | implementation | local-runtime | — |
-| [src/reference.mjs](../src/reference.mjs) | implementation | local-runtime | — |
 | [src/resource-health.mjs](../src/resource-health.mjs) | implementation | local-runtime | — |
 | [src/resource.mjs](../src/resource.mjs) | implementation | local-runtime | — |
 | [src/runtime.mjs](../src/runtime.mjs) | implementation | local-runtime | — |
-| [src/system.mjs](../src/system.mjs) | implementation | local-runtime | — |
 | [tests/bootstrap.test.mjs](../tests/bootstrap.test.mjs) | test | verification | — |
 | [tests/foundation.test.mjs](../tests/foundation.test.mjs) | test | verification | — |
 | [tests/hardware.test.mjs](../tests/hardware.test.mjs) | test | verification | — |
-| [tests/integration/core.test.mjs](../tests/integration/core.test.mjs) | test | verification | — |
-| [tests/reference.test.mjs](../tests/reference.test.mjs) | test | verification | — |
 | [tests/resource-health.test.mjs](../tests/resource-health.test.mjs) | test | verification | — |
 | [tests/runtime-invariants.test.mjs](../tests/runtime-invariants.test.mjs) | test | verification | — |
 
@@ -112,13 +112,11 @@ Keep source identities, evidence history, bounded context, accepted state and re
 | Path | Role | Surface | Source alias |
 |---|---|---|---|
 | [docs/conversation-sessions.md](../docs/conversation-sessions.md) | documentation | repository | — |
-| [docs/filesystem-adapter.md](../docs/filesystem-adapter.md) | documentation | repository | — |
 | [docs/persistence-and-authorization-optimization.md](../docs/persistence-and-authorization-optimization.md) | documentation | repository | — |
 | [specs/memory-lifecycle.md](../specs/memory-lifecycle.md) | contract | repository | — |
 | [specs/state.md](../specs/state.md) | contract | repository | — |
 | [src/conversation-store.mjs](../src/conversation-store.mjs) | implementation | local-runtime | — |
 | [src/event.mjs](../src/event.mjs) | implementation | local-runtime | — |
-| [src/filesystem.mjs](../src/filesystem.mjs) | implementation | local-runtime | — |
 | [src/memory-lifecycle.mjs](../src/memory-lifecycle.mjs) | implementation | local-runtime | — |
 | [src/memory.mjs](../src/memory.mjs) | implementation | local-runtime | — |
 | [src/persistence.mjs](../src/persistence.mjs) | implementation | local-runtime | — |
@@ -127,7 +125,6 @@ Keep source identities, evidence history, bounded context, accepted state and re
 | [src/state.mjs](../src/state.mjs) | implementation | local-runtime | — |
 | [src/sync.mjs](../src/sync.mjs) | implementation | local-runtime | — |
 | [tests/conversation-store.test.mjs](../tests/conversation-store.test.mjs) | test | verification | — |
-| [tests/filesystem.test.mjs](../tests/filesystem.test.mjs) | test | verification | — |
 | [tests/memory-lifecycle.test.mjs](../tests/memory-lifecycle.test.mjs) | test | verification | — |
 | [tests/memory.test.mjs](../tests/memory.test.mjs) | test | verification | — |
 | [tests/session.test.mjs](../tests/session.test.mjs) | test | verification | — |
@@ -281,11 +278,11 @@ Fingerprint, evaluate and retain observations and receipts; model output is not 
 | [docs/veridex-multimedia-intake.md](../docs/veridex-multimedia-intake.md) | documentation | repository | — |
 | [docs/verification-contract.md](../docs/verification-contract.md) | documentation | repository | — |
 | [index.html](../index.html) | implementation | public-surface | — |
-| [src/evidence.mjs](../src/evidence.mjs) | implementation | local-runtime | — |
 | [src/veridex-analyzers.mjs](../src/veridex-analyzers.mjs) | implementation | local-runtime | — |
 | [src/veridex-local-server.mjs](../src/veridex-local-server.mjs) | implementation | local-runtime | — |
 | [src/veridex-media.mjs](../src/veridex-media.mjs) | implementation | local-runtime | — |
 | [src/veridex-preprocessors.mjs](../src/veridex-preprocessors.mjs) | implementation | local-runtime | — |
+| [src/veridex-receipt-handler.mjs](../src/veridex-receipt-handler.mjs) | implementation | local-runtime | — |
 | [src/veridex.mjs](../src/veridex.mjs) | implementation | local-runtime | — |
 | [tests/veridex-analyzers.test.mjs](../tests/veridex-analyzers.test.mjs) | test | verification | — |
 | [tests/veridex-api.test.mjs](../tests/veridex-api.test.mjs) | test | verification | — |
@@ -338,11 +335,15 @@ Expose only intended routes, local host interfaces and desktop lifecycle; preser
 
 | Path | Role | Surface | Source alias |
 |---|---|---|---|
+| [bin/nexus.mjs](../bin/nexus.mjs) | implementation | local-runtime | — |
 | [desktop/main.cjs](../desktop/main.cjs) | implementation | local-runtime | — |
 | [docs/desktop-wrapper.md](../docs/desktop-wrapper.md) | documentation | repository | — |
+| [docs/filesystem-adapter.md](../docs/filesystem-adapter.md) | documentation | repository | — |
+| [src/filesystem.mjs](../src/filesystem.mjs) | implementation | local-runtime | — |
 | [src/http.mjs](../src/http.mjs) | implementation | local-runtime | — |
 | [src/ipc.mjs](../src/ipc.mjs) | implementation | local-runtime | — |
 | [src/local-app-server.mjs](../src/local-app-server.mjs) | implementation | local-runtime | — |
+| [tests/filesystem.test.mjs](../tests/filesystem.test.mjs) | test | verification | — |
 | [tests/local-app-server.test.mjs](../tests/local-app-server.test.mjs) | test | verification | — |
 | [tests/transport.test.mjs](../tests/transport.test.mjs) | test | verification | — |
 
@@ -368,3 +369,16 @@ Reconcile, build, test and release without conflating review candidates with dep
 | [README.md](../README.md) | guidance | repository | — |
 | [website/index.html](../website/index.html) | implementation | public-surface | — |
 | [website/styles.css](../website/styles.css) | implementation | public-surface | — |
+
+## System composition and API facades · COMPOSE
+
+Assemble upstream primitives into downstream host-facing application composition; do not import facade modules back into foundation.
+
+| Path | Role | Surface | Source alias |
+|---|---|---|---|
+| [docs/reference-vertical-slice.md](../docs/reference-vertical-slice.md) | documentation | repository | — |
+| [src/index.mjs](../src/index.mjs) | implementation | local-runtime | — |
+| [src/reference.mjs](../src/reference.mjs) | implementation | local-runtime | — |
+| [src/system.mjs](../src/system.mjs) | implementation | local-runtime | — |
+| [tests/integration/core.test.mjs](../tests/integration/core.test.mjs) | test | verification | — |
+| [tests/reference.test.mjs](../tests/reference.test.mjs) | test | verification | — |

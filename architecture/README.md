@@ -24,6 +24,8 @@ flowchart LR
 - **[Complete file map](file-map.md):** every tracked file, source alias and role.
 - **[Machine-readable index](context-index.json):** fingerprints, symbols,
   lexical postings, literal dependency references and test-import relations.
+- **[Dependency-first order](dependency-order.md):** actual prerequisites, strata and each workflow’s required earlier artifacts.
+- **[Dependency reconciliation](../docs/dependency-reconciliation.md):** distinguish foundational records from downstream outputs and transport facades.
 - **[Geometric mold](mold.dot):** machine-derived context clusters and counts of
   observed cross-context references. Render with Graphviz if desired.
 - **[Runtime architecture](../docs/architecture.md):** existing component-level
@@ -40,6 +42,7 @@ not acquire local runtime authority. Generated maps are not source definitions.
 npm run context:query -- "world asset integrity glb" --workflow world-to-studio --limit 5
 npm run context:query -- --path src/continuous-supervisor.mjs
 npm run context:query -- --workflows
+npm run context:query -- --dependencies src/local-app-server.mjs
 npm run context:query -- --route tests/world3d-rings.test.mjs app/world3d-rings.mjs --observed-only
 npm run context:query -- --route src/continuous-supervisor.mjs NEXUS:0000
 npm run context:query -- "agent memory hydration" --role implementation
@@ -57,7 +60,7 @@ production status distinct. Only the user and host policy authorize actions.
 ## Maintain continuity
 
 When adding or moving a file, update the policy if its path is not covered, then
-stage the real source edits, run npm run context:index, stage the three
+stage the real source edits, run npm run context:index, stage the five
 generated views, run tests and npm run context:check. The generator uses
 Git-tracked files, never an arbitrary workspace scan. CI rejects missing,
 duplicate, unclassified or stale index coverage. The fixed generated views are
