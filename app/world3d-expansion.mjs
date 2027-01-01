@@ -1,3 +1,4 @@
+import {createGpuParticleField} from './world3d-graphics.mjs';
 // Shamayim Harbor procedural world systems. Deterministic, bounded, and browser-local.
 export function buildHarborExpansion(root,T,{quality='auto'}={}){
  const software=quality==='software';
@@ -32,8 +33,7 @@ export function buildHarborExpansion(root,T,{quality='auto'}={}){
  // Particle field: deterministic buoyant motes with bounded per-frame CPU updates.
  const n=mobile?420:1100,positions=new Float32Array(n*3),vel=new Float32Array(n);
  for(let i=0;i<n;i++){positions[i*3]=(r()-.5)*100;positions[i*3+1]=r()*20;positions[i*3+2]=-45+r()*65;vel[i]=.18+r()*.5;}
- const pg=new T.BufferGeometry();pg.setAttribute('position',new T.BufferAttribute(positions,3));
- const particles=new T.Points(pg,new T.PointsMaterial({color:0xa5e7df,size:mobile?.12:.16,transparent:true,opacity:.72,depthWrite:false}));root.add(particles);
+ const field=createGpuParticleField(T,{positions,speeds:vel,color:0xa5e7df,size:mobile?.12:.16,opacity:.72,bottom:-1,span:23,drift:0});const particles=field.points;particles.name='harbor-particle-simulation';root.add(particles);
  // Ocean spectrum: five directional wave components with distinct frequencies and velocities.
  const oceanGeo=new T.PlaneGeometry(220,180,software?24:mobile?48:100,software?20:mobile?40:88);oceanGeo.rotateX(-Math.PI/2);
  const oceanMat=new T.ShaderMaterial({transparent:true,depthWrite:false,side:T.DoubleSide,uniforms:{uTime:{value:0}},vertexShader:`uniform float uTime;varying vec3 vPos;varying float vHeight;void main(){vec3 p=position;float h=0.0;h+=sin(p.x*.075+uTime*.72)*.34;h+=sin(p.x*.16+p.z*.09-uTime*1.08)*.16;h+=cos(p.z*.12-uTime*.83)*.22;h+=sin((p.x-p.z)*.24+uTime*1.4)*.075;h+=cos(p.x*.34+p.z*.21-uTime*1.9)*.035;p.y+=h;vHeight=h;vec4 w=modelMatrix*vec4(p,1.0);vPos=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}`,fragmentShader:`uniform float uTime;varying vec3 vPos;varying float vHeight;void main(){float crest=smoothstep(.12,.38,vHeight);float ripple=pow(max(0.0,sin(vPos.x*.65+vPos.z*.48+uTime*1.4)),12.0);vec3 c=mix(vec3(.012,.12,.19),vec3(.06,.62,.62),.35+crest*.38);c+=vec3(.45,.8,.75)*ripple*.22;gl_FragColor=vec4(c,.68);}`});
@@ -49,7 +49,7 @@ export function buildHarborExpansion(root,T,{quality='auto'}={}){
  const streakMat=new T.MeshBasicMaterial({color:0x8ddde0,transparent:true,opacity:.18,blending:T.AdditiveBlending,depthWrite:false});
  const streaks=new T.Group();for(let i=0;i<5;i++){const s=new T.Mesh(new T.PlaneGeometry(12+i*2,.045+i*.012),streakMat);s.position.set(-16+i*8,9+(i%2)*5,-47-i*4);streaks.add(s);}root.add(streaks);
  const update=(dt,t)=>{oceanMat.uniforms.uTime.value=t;for(const m of [clouds,vapor])m.material.uniforms.uTime.value=t;rayMat.uniforms.uTime.value=t;
-  const a=pg.attributes.position;for(let i=0;i<n;i++){const y=i*3+1;a.array[y]+=vel[i]*dt;if(a.array[y]>22)a.array[y]=-1;}a.needsUpdate=true;
+  field.update(t);
   streaks.children.forEach((s,i)=>{s.material.opacity=.1+(.1+.08*Math.sin(t*1.2+i))*.55;s.rotation.z=Math.sin(t*.23+i)*.008;});
  };
  return {systems,terrain,city,trunks,fronds,particles,ocean,clouds,vapor,rays,streaks,update,metrics:{drawCallsEstimate:count+palms*2+12,particleCount:n}};

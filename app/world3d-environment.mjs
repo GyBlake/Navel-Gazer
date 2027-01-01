@@ -1,6 +1,6 @@
 import {WORLD_ART,artTerrainHeight} from './world3d-art.mjs';
 import {Reflector} from 'three/addons/objects/Reflector.js';
-import {WORLD_VISUALS,worldVisual,seededRandom,terrainHeight,QUALITY_PROFILES} from './world3d-graphics.mjs';
+import {WORLD_VISUALS,worldVisual,seededRandom,terrainHeight,QUALITY_PROFILES,createGpuParticleField,createSpatialInstanceBatches,applyDistanceDetail} from './world3d-graphics.mjs';
 
 function textureSet(T,size,seed){
  const rng=seededRandom(seed),albedo=new Uint8Array(size*size*4),rough=new Uint8Array(size*size*4),bump=new Uint8Array(size*size*4);
@@ -15,9 +15,9 @@ export function createWorldMaterials(T,id,profile=QUALITY_PROFILES.lightweight){
  return {ground:mk(s.ground,{...maps,roughness:.93,metalness:.02}),stone:mk(s.stone,{...maps,roughness:.68}),roof:mk(s.roof,{roughness:.4,metalness:.28}),leaf:mk(s.leaf,{roughness:.88}),trunk:mk(0x5d473a,{roughness:.85}),accent:mk(s.accent,{emissive:s.accent,emissiveIntensity:.45,roughness:.25,metalness:.4}),glass:mk(s.accent,{emissive:s.accent,emissiveIntensity:.8,roughness:.18,metalness:.22}),water:mk(s.water,{roughness:.2,metalness:.32})};
 }
 function instances(T,root,geometry,material,transforms,name){
- if(!transforms.length){geometry.dispose();return null;}
- const mesh=new T.InstancedMesh(geometry,material,transforms.length),dummy=new T.Object3D();
- transforms.forEach((t,i)=>{dummy.position.set(...t.p);dummy.rotation.set(...(t.r||[0,0,0]));dummy.scale.set(...(t.s||[1,1,1]));dummy.updateMatrix();mesh.setMatrixAt(i,dummy.matrix);});mesh.instanceMatrix.needsUpdate=true;mesh.name=name;mesh.castShadow=true;mesh.receiveShadow=true;root.add(mesh);return mesh;
+ const detail=/window|cornice|balcon|pilaster|columns/.test(name)?72:null;
+ const batches=createSpatialInstanceBatches(T,root,geometry,material,transforms,name,{detailDistance:detail});
+ (root.userData.spatialBatches??=[]).push(...batches);return batches[0]??null;
 }
 function terrain(T,root,id,profile,mat){
  const g=new T.PlaneGeometry(180,180,profile.subdivisions,profile.subdivisions);g.rotateX(-Math.PI/2);const p=g.attributes.position,seed=Object.keys(WORLD_VISUALS).indexOf(id)*7;
@@ -85,15 +85,15 @@ function atmosphere(T,root,s,profile,rng){
  const skyGeo=new T.BufferGeometry();skyGeo.setAttribute('position',new T.BufferAttribute(skyPoints,3));const stars=new T.Points(skyGeo,new T.PointsMaterial({color:0xcbe5ff,size:.32,transparent:true,opacity:.75,depthWrite:false}));stars.name='star-field';root.add(stars);
  const orb=new T.Mesh(new T.SphereGeometry(3.3,32,20),new T.MeshBasicMaterial({color:s.light}));orb.position.set(-23,31,-69);orb.name='celestial-light';root.add(orb);
  const halo=new T.Mesh(new T.TorusGeometry(4.1,.065,8,60),new T.MeshBasicMaterial({color:s.accent,transparent:true,opacity:.7}));halo.position.copy(orb.position);root.add(halo);
- const p=new Float32Array(profile.particles*3),orig=new Float32Array(profile.particles*3),speed=new Float32Array(profile.particles);for(let i=0;i<profile.particles;i++){p.set([(rng()-.5)*92,rng()*17,(rng()-.5)*92],i*3);speed[i]=.1+rng()*.5;}orig.set(p);
- const particleGeo=new T.BufferGeometry();particleGeo.setAttribute('position',new T.BufferAttribute(p,3));const particles=new T.Points(particleGeo,new T.PointsMaterial({color:s.accent,size:profile.id==='lightweight'?.1:.17,transparent:true,opacity:.78,depthWrite:false,blending:T.AdditiveBlending}));particles.name='particle-simulation';root.add(particles);
+ const p=new Float32Array(profile.particles*3),speed=new Float32Array(profile.particles);for(let i=0;i<profile.particles;i++){p.set([(rng()-.5)*92,rng()*17,(rng()-.5)*92],i*3);speed[i]=.1+rng()*.5;}
+ const field=createGpuParticleField(T,{positions:p,speeds:speed,color:s.accent,size:profile.id==='lightweight'?.1:.17,opacity:.78,additive:true});field.points.name='particle-simulation';root.add(field.points);
  const rayMat=new T.ShaderMaterial({side:T.DoubleSide,transparent:true,depthWrite:false,blending:T.AdditiveBlending,uniforms:{uTime:{value:0},uColor:{value:new T.Color(s.accent)}},vertexShader:'varying vec3 p;void main(){p=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec3 p;uniform float uTime;uniform vec3 uColor;void main(){float radial=1.-smoothstep(.07,.95,length(p.xz));float vertical=1.-smoothstep(.4,1.,abs(p.y)/10.);float wave=.55+.45*sin(p.y*.8+uTime*.5);gl_FragColor=vec4(uColor,radial*vertical*wave*.07);}'});
  for(let i=0;i<profile.beams;i++){const m=new T.Mesh(new T.CylinderGeometry(.06,1.0,20,12,3,true),rayMat);m.position.set(-19+i*(38/(Math.max(1,profile.beams-1))),10,-26);m.rotation.z=(i-profile.beams/2)*.05;m.name='volumetric-light-god-ray';root.add(m);}
  const volumes=[];
  if(profile.volumeSteps){const volume=(name,position,scale,opacity)=>{const m=new T.ShaderMaterial({side:T.DoubleSide,transparent:true,depthWrite:false,uniforms:{uTime:{value:0},uColor:{value:new T.Color(s.fog)},uOpacity:{value:opacity}},vertexShader:'varying vec3 vP;void main(){vP=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec3 vP;uniform float uTime;uniform vec3 uColor;uniform float uOpacity;void main(){float sum=0.;for(int i=0;i<'+profile.volumeSteps+';i++){vec3 p=vP+vec3(float(i)*.12,uTime*.01,float(i)*.05);float n=sin(p.x*7.+sin(p.z*4.))*cos(p.y*8.+p.z*3.);sum+=smoothstep(.08,.75,n);}float d=sum/'+profile.volumeSteps+'.;float fade=1.-smoothstep(.25,1.,abs(vP.y));gl_FragColor=vec4(uColor,d*fade*uOpacity);}'});
   const mesh=new T.Mesh(new T.SphereGeometry(1,24,12),m);mesh.name=name;mesh.position.set(...position);mesh.scale.set(...scale);root.add(mesh);volumes.push(m);};
  volume('raymarched-vapor-bank',[0,3,-39],[38,7,19],.16);volume('volumetric-cloud-shell',[0,40,-60],[72,15,40],.19);}
- return (dt,t)=>{for(let i=0;i<profile.particles;i++){const k=i*3;p[k]=orig[k]+Math.sin(t*.23+i)*.55;p[k+1]=(orig[k+1]+t*speed[i])%19;p[k+2]=orig[k+2]+Math.cos(t*.18+i)*.4;}particleGeo.attributes.position.needsUpdate=true;rayMat.uniforms.uTime.value=t;for(const m of volumes)m.uniforms.uTime.value=t;};
+ return (dt,t)=>{field.update(t);rayMat.uniforms.uTime.value=t;for(const m of volumes)m.uniforms.uTime.value=t;};
 }
 // The Harbor keeps its authored scenery; other domains use the same renderer
 // contracts with deterministic domain-specific geometry.
@@ -103,5 +103,5 @@ export function buildWorldEnvironment(root,T,id,profile=QUALITY_PROFILES.lightwe
  const mats=createWorldMaterials(T,id,profile),seed=terrain(T,group,id,profile,mats);
  city(T,group,spec,profile,mats,rng,id);foliage(T,group,profile,mats,rng,seed,id);
  const wave=basin(T,group,spec,profile,mats),sky=atmosphere(T,group,spec,profile,rng);
- return {group,update:(dt,t)=>{wave(t);sky(dt,t);}};
+ return {group,update:(dt,t,cameraPosition)=>{wave(t);sky(dt,t);if(cameraPosition)applyDistanceDetail(group.userData.spatialBatches??[],cameraPosition);}};
 }

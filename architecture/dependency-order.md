@@ -3,7 +3,7 @@
 Functional context does not determine temporal precedence. The table lists literal module prerequisites before their consumers. Same-stratum modules are topologically ordered. Tests/build tools are downstream.
 
 - **modules:** 167
-- **observedModuleReferences:** 266
+- **observedModuleReferences:** 269
 - **ordered:** 167
 - **strata:** 8
 - **workflows:** 5
@@ -80,7 +80,7 @@ Functional context does not determine temporal precedence. The table lists liter
 | 68 | P4_ADAPTERS | [app/world3d-companions.mjs](../app/world3d-companions.mjs) | — |
 | 69 | P4_ADAPTERS | [app/world3d-domains.mjs](../app/world3d-domains.mjs) | — |
 | 70 | P4_ADAPTERS | [app/world3d-environment.mjs](../app/world3d-environment.mjs) | app/world3d-art.mjs, app/world3d-graphics.mjs |
-| 71 | P4_ADAPTERS | [app/world3d-expansion.mjs](../app/world3d-expansion.mjs) | — |
+| 71 | P4_ADAPTERS | [app/world3d-expansion.mjs](../app/world3d-expansion.mjs) | app/world3d-graphics.mjs |
 | 72 | P4_ADAPTERS | [app/world3d-private-companion.mjs](../app/world3d-private-companion.mjs) | src/world-assets/glb.mjs |
 | 73 | P4_ADAPTERS | [app/world3d-shamayim.mjs](../app/world3d-shamayim.mjs) | app/world3d-expansion.mjs |
 | 74 | P4_ADAPTERS | [src/cli-anything-bridge.mjs](../src/cli-anything-bridge.mjs) | — |
@@ -96,7 +96,7 @@ Functional context does not determine temporal precedence. The table lists liter
 | 84 | P4_ADAPTERS | [website/world3d-companions.mjs](../website/world3d-companions.mjs) | — |
 | 85 | P4_ADAPTERS | [website/world3d-domains.mjs](../website/world3d-domains.mjs) | — |
 | 86 | P4_ADAPTERS | [website/world3d-environment.mjs](../website/world3d-environment.mjs) | website/world3d-art.mjs, website/world3d-graphics.mjs |
-| 87 | P4_ADAPTERS | [website/world3d-expansion.mjs](../website/world3d-expansion.mjs) | — |
+| 87 | P4_ADAPTERS | [website/world3d-expansion.mjs](../website/world3d-expansion.mjs) | website/world3d-graphics.mjs |
 | 88 | P4_ADAPTERS | [website/world3d-private-companion.mjs](../website/world3d-private-companion.mjs) | website/src/world-assets/glb.mjs |
 | 89 | P4_ADAPTERS | [website/world3d-shamayim.mjs](../website/world3d-shamayim.mjs) | website/world3d-expansion.mjs |
 | 90 | P5_COMPOSITION | [src/local-app-server.mjs](../src/local-app-server.mjs) | src/agent.mjs, src/conversation-store.mjs, src/life-navigation.mjs, src/mcp-execution-broker.mjs, src/mcp-manager.mjs, src/memory.mjs, src/ollama.mjs, src/session.mjs |
@@ -174,7 +174,7 @@ Functional context does not determine temporal precedence. The table lists liter
 | 162 | P7_VERIFICATION_BUILD | [tests/world-runtime.test.mjs](../tests/world-runtime.test.mjs) | app/world-runtime.mjs |
 | 163 | P7_VERIFICATION_BUILD | [tests/world3d-cinemaswarm-launch.test.mjs](../tests/world3d-cinemaswarm-launch.test.mjs) | app/world3d-runtime.mjs |
 | 164 | P7_VERIFICATION_BUILD | [tests/world3d-companion-phase3.test.mjs](../tests/world3d-companion-phase3.test.mjs) | app/world3d-companions.mjs, app/world3d-graphics.mjs, app/world3d-private-companion.mjs |
-| 165 | P7_VERIFICATION_BUILD | [tests/world3d-graphics.test.mjs](../tests/world3d-graphics.test.mjs) | app/world-runtime.mjs, app/world3d-companions.mjs, app/world3d-environment.mjs, app/world3d-graphics.mjs |
+| 165 | P7_VERIFICATION_BUILD | [tests/world3d-graphics.test.mjs](../tests/world3d-graphics.test.mjs) | app/world-runtime.mjs, app/world3d-assets.mjs, app/world3d-companions.mjs, app/world3d-environment.mjs, app/world3d-graphics.mjs |
 | 166 | P7_VERIFICATION_BUILD | [tests/world3d-rings.test.mjs](../tests/world3d-rings.test.mjs) | app/world3d-rings.mjs, app/world3d-runtime.mjs |
 | 167 | P7_VERIFICATION_BUILD | [tests/world3d-runtime.test.mjs](../tests/world3d-runtime.test.mjs) | — |
 

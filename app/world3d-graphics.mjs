@@ -8,9 +8,9 @@ export const GRAPHICS_RUBRIC=Object.freeze([
 ]);
 const approximate=new Set(['volumetricLight','raymarchedVapor','volumetricClouds','godRays']);
 const profiles={
- lightweight:{id:'lightweight',label:'Lightweight',dpr:.85,fps:24,subdivisions:36,city:20,foliage:36,particles:240,textureSize:64,shadows:false,post:false,ssr:false,planar:0,physical:false,volumeSteps:0,beams:3},
+ lightweight:{id:'lightweight',label:'Lightweight',dpr:.85,fps:30,subdivisions:36,city:20,foliage:36,particles:240,textureSize:64,shadows:false,post:false,ssr:false,planar:0,physical:false,volumeSteps:0,beams:3},
  balanced:{id:'balanced',label:'Balanced',dpr:1.15,fps:30,subdivisions:64,city:38,foliage:70,particles:650,textureSize:128,shadows:true,post:true,ssr:false,planar:256,physical:true,volumeSteps:6,beams:5},
- cinematic:{id:'cinematic',label:'Cinematic',dpr:1.5,fps:45,subdivisions:100,city:65,foliage:120,particles:1200,textureSize:128,shadows:true,post:true,ssr:true,planar:512,physical:true,volumeSteps:12,beams:8}
+ cinematic:{id:'cinematic',label:'Cinematic',dpr:1.5,fps:60,subdivisions:100,city:65,foliage:120,particles:1200,textureSize:128,shadows:true,post:true,ssr:true,planar:512,physical:true,volumeSteps:12,beams:8}
 };
 export const QUALITY_PROFILES=Object.freeze(Object.fromEntries(Object.entries(profiles).map(([k,v])=>[k,Object.freeze(v)])));
 export function selectGraphicsProfile({requested='auto',width=1280,cores=8,software=false,reducedMotion=false}={}){
@@ -41,10 +41,79 @@ export function worldVisual(id){if(!Object.hasOwn(WORLD_VISUALS,id))throw new Ty
 export function seededRandom(seed){let n=2166136261;for(const ch of String(seed))n=Math.imul(n^ch.charCodeAt(0),16777619)>>>0;return()=>((n=(Math.imul(n,1664525)+1013904223)>>>0)/4294967296);}
 export function ridgedHeight(x,z,seed=0){let sum=0,amp=1,f=.045,norm=0;for(let i=0;i<5;i++){const wave=Math.sin(x*f+seed*.13+Math.sin(z*f*.8)*1.6)*Math.cos(z*f*1.13+x*f*.31);sum+=(1-Math.abs(wave))*amp;norm+=amp;amp*=.47;f*=2.03;}return (sum/norm-.48)*5;}
 export function terrainHeight(x,z,seed=0){const r=Math.hypot(x,z);return Math.max(0,Math.min(1,(r-13)/30))*ridgedHeight(x,z,seed)-.5;}
-export function computeFrameBudget(profile,{fps,drawCalls,triangles,textureCount}={}){
+// A device target is independent of effect tier: selecting a lower tier cannot
+// lower the acceptance bar. Touch/compact devices target 30, desktop 60.
+export function deviceFrameTarget({width=1280,coarsePointer=false}={}){
+ return width<900||coarsePointer?30:60;
+}
+export function computeFrameBudget(profile,{fps,p95FrameMs,drawCalls,triangles,textureCount,targetFps=profile.fps}={}){
  const limits={lightweight:{drawCalls:450,triangles:220000,textureCount:36},balanced:{drawCalls:700,triangles:550000,textureCount:70},cinematic:{drawCalls:1100,triangles:950000,textureCount:100}}[profile.id];
- const values={fps,drawCalls,triangles,textureCount};
- if(Object.values(values).some(x=>!Number.isFinite(x)))return {status:'UNMEASURED',limits};
- const checks={fps:fps>=profile.fps*.65,drawCalls:drawCalls<=limits.drawCalls,triangles:triangles<=limits.triangles,textureCount:textureCount<=limits.textureCount};
- return {status:Object.values(checks).every(Boolean)?'PASS':'FAIL',checks,limits};
+ if(!limits||![30,60].includes(targetFps))throw new TypeError('Known quality tier and 30/60 frame target required');
+ // No rounded FPS or 65 percent allowance; p95 also reveals stutter. A known
+ // failure remains a failure even if another measurement is absent.
+ const finite=v=>Number.isFinite(v)&&v>=0;
+ const checks={fps:finite(fps)?fps>=targetFps:null,p95FrameMs:finite(p95FrameMs)?p95FrameMs<=1000/targetFps*1.25:null,
+  drawCalls:finite(drawCalls)?drawCalls<=limits.drawCalls:null,triangles:finite(triangles)?triangles<=limits.triangles:null,textureCount:finite(textureCount)?textureCount<=limits.textureCount:null};
+ return {status:Object.values(checks).includes(false)?'FAIL':Object.values(checks).includes(null)?'UNMEASURED':'PASS',checks,limits:{...limits,targetFps,p95FrameMs:1000/targetFps*1.25}};
+}
+// Samples actual completed animation frames; use the high-water mark for draw
+// calls and triangles rather than letting one idle frame mask a heavy scene.
+export function createFrameMeasurement({windowMs=2000}={}){
+ if(!Number.isFinite(windowMs)||windowMs<1000||windowMs>10000)throw new TypeError('Invalid frame sample window');
+ let start=null,previous=null,intervals=[],peak={drawCalls:0,triangles:0,textureCount:0};
+ const reset=()=>{start=null;previous=null;intervals=[];peak={drawCalls:0,triangles:0,textureCount:0};};
+ return {reset,record({now,drawCalls,triangles,textureCount}){
+  if(![now,drawCalls,triangles,textureCount].every(x=>Number.isFinite(x)&&x>=0))throw new TypeError('Measured frame fields required');
+  if(previous!==null&&now<=previous)throw new TypeError('Frame timestamps must increase');
+  for(const [key,value] of Object.entries({drawCalls,triangles,textureCount}))peak[key]=Math.max(peak[key],value);
+  if(start===null){start=previous=now;return null;}
+  intervals.push(now-previous);previous=now;
+  if(now-start<windowMs)return null;
+  const durationMs=now-start,sorted=[...intervals].sort((a,b)=>a-b);
+  const result={sampleFrames:intervals.length+1,sampleDurationMs:durationMs,fps:intervals.length*1000/durationMs,p95FrameMs:sorted[Math.ceil(sorted.length*.95)-1],...peak};
+  reset();start=previous=now;return result;
+ }};
+}
+// A static position buffer plus uniforms replaces CPU rewrites and per-frame
+// particle buffer uploads. This is a WebGL vertex shader, not a WebGPU claim.
+export function createGpuParticleField(T,{positions,speeds,color=0xffffff,size=.12,opacity=.75,bottom=0,span=19,drift=.55,additive=false}={}){
+ if(!(positions instanceof Float32Array)||!(speeds instanceof Float32Array)||positions.length!==speeds.length*3||speeds.length===0||!Number.isFinite(span)||span<=0)throw new TypeError('Valid particle buffers required');
+ const phase=new Float32Array(speeds.length);for(let i=0;i<phase.length;i++)phase[i]=i;
+ const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(positions,3));g.setAttribute('aSpeed',new T.BufferAttribute(speeds,1));g.setAttribute('aPhase',new T.BufferAttribute(phase,1));g.computeBoundingBox();
+ g.boundingBox.min.y=bottom;g.boundingBox.max.y=bottom+span;g.boundingBox.min.x-=Math.abs(drift);g.boundingBox.max.x+=Math.abs(drift);g.boundingBox.min.z-=Math.abs(drift);g.boundingBox.max.z+=Math.abs(drift);
+ g.boundingSphere=g.boundingBox.getBoundingSphere(new T.Sphere());
+ const m=new T.ShaderMaterial({transparent:true,depthWrite:false,blending:additive?T.AdditiveBlending:T.NormalBlending,uniforms:{uTime:{value:0},uColor:{value:new T.Color(color)},uSize:{value:size},uOpacity:{value:opacity},uBottom:{value:bottom},uSpan:{value:span},uDrift:{value:drift},uHeight:{value:720}},vertexShader:`
+ attribute float aSpeed,aPhase;
+ uniform float uTime,uSize,uBottom,uSpan,uDrift,uHeight;
+ void main(){vec3 p=position;
+ p.x+=sin(uTime*.23+aPhase)*uDrift;p.z+=cos(uTime*.18+aPhase)*uDrift*.73;
+ p.y=uBottom+mod(position.y-uBottom+uTime*aSpeed,uSpan);
+ vec4 mv=modelViewMatrix*vec4(p,1.);
+ gl_Position=projectionMatrix*mv;
+ gl_PointSize=clamp(uSize*uHeight*.5*projectionMatrix[1][1]/max(.1,-mv.z),1.,48.);}
+ `,fragmentShader:`
+ uniform vec3 uColor;uniform float uOpacity;
+ void main(){float r=length(gl_PointCoord-vec2(.5));float alpha=1.-smoothstep(.28,.5,r);if(alpha<=0.)discard;gl_FragColor=vec4(uColor,alpha*uOpacity);
+ #include <tonemapping_fragment>
+ #include <colorspace_fragment>
+ }`});
+ const points=new T.Points(g,m),bufferSize=new T.Vector2();points.onBeforeRender=(renderer)=>{renderer.getDrawingBufferSize(bufferSize);m.uniforms.uHeight.value=bufferSize.y;};
+ points.userData.particleBackend='GPU_VERTEX_SHADER';
+ return {points,update:t=>{m.uniforms.uTime.value=t;}};
+}
+// Spatial batches preserve stable per-instance matrices and allow Three's frustum
+// culling to omit offscreen cells. Distant decorative batches are optional LOD.
+export function createSpatialInstanceBatches(T,root,geometry,material,transforms,name,{cellSize=36,threshold=128,detailDistance=null}={}){
+ if(!transforms.length){geometry.dispose();return [];}
+ const bins=new Map();for(const t of transforms){const key=transforms.length<threshold?'whole':Math.floor(t.p[0]/cellSize)+':'+Math.floor(t.p[2]/cellSize);let b=bins.get(key);if(!b)bins.set(key,b=[]);b.push(t);}
+ const batches=[],dummy=new T.Object3D();
+ for(const batch of bins.values()){
+  const mesh=new T.InstancedMesh(geometry,material,batch.length);
+  batch.forEach((t,i)=>{dummy.position.set(...t.p);dummy.rotation.set(...(t.r||[0,0,0]));dummy.scale.set(...(t.s||[1,1,1]));dummy.updateMatrix();mesh.setMatrixAt(i,dummy.matrix);});
+  mesh.instanceMatrix.needsUpdate=true;mesh.computeBoundingSphere();mesh.name=batches.length?name+'-cell-'+batches.length:name;mesh.castShadow=detailDistance===null;mesh.receiveShadow=true;
+  mesh.userData.detailDistance=detailDistance;root.add(mesh);batches.push(mesh);
+ }return batches;
+}
+export function applyDistanceDetail(batches,cameraPosition){
+ for(const mesh of batches){const limit=mesh.userData.detailDistance;if(limit===null||!mesh.boundingSphere)continue;const center=mesh.boundingSphere.center;const distance=Math.max(0,center.distanceTo(cameraPosition)-mesh.boundingSphere.radius);mesh.visible=distance<=(mesh.visible?limit+8:limit);}
 }

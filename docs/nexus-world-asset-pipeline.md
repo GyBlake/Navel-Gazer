@@ -32,7 +32,7 @@ The validator checks manifest structure, safe in-estate paths, file presence, SH
 
 The Commons world mounts its manifest after the procedural environment is created. The loader verifies hashes and imports GLB/glTF scenes through Three.js GLTFLoader. Failed or unavailable assets leave the procedural scene intact and publish `window.nexusWorldAssetQA` with the failure and fallback state.
 
-The renderer publishes `window.nexusRenderQA` once per second with FPS, draw calls, rendered triangles, geometry/texture counts, pixel ratio and world ID. These are runtime observations, not automated visual acceptance or proof of a target frame-rate on untested devices.
+The renderer publishes `window.nexusRenderQA` per approximately two-second observation window with unrounded FPS, p95 frame interval, peak draw calls, triangles and texture counts, pixel ratio and world ID. These are runtime observations, not automated visual acceptance or proof of a target frame-rate on untested devices.
 
 ## CinemaSwarm handoff
 

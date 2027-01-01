@@ -17,18 +17,20 @@ export function createCompanionAnimationController(root,clips){
  const mixer=clips.length?new AnimationMixer(root):null;
  const idle=clips.find(c=>/idle|rest|stand/i.test(c.name))??null;
  const walk=clips.find(c=>/^walk(?:ing)?$/i.test(c.name))??null;
- let current=null,disposed=false,moving=false,activeLoop=false;
+ let current=null,disposed=false,moving=false,activeLoop=false;const fading=new Map(),fadeSeconds=.15;
  const play=(name,{loop=false}={})=>{
   const clip=clips.find(c=>c.name===name);if(!mixer||!clip||disposed)return false;
-  if(current)current.stop();current=mixer.clipAction(clip);current.reset();
+  const next=mixer.clipAction(clip),previous=current;
+  if(previous===next)previous.stop();else if(previous){previous.fadeOut(fadeSeconds);fading.set(previous,mixer.time+fadeSeconds);}
+  fading.delete(next);current=next;current.reset();if(previous&&previous!==next)current.fadeIn(fadeSeconds);
   activeLoop=loop;current.setLoop(loop?LoopRepeat:LoopOnce,loop?Infinity:1);current.clampWhenFinished=!loop;current.play();return true;
  };
  const rest=()=>{const clip=moving&&walk?walk:idle;if(clip)return play(clip.name,{loop:true});current?.stop();current=null;return false;};
  const setMoving=value=>{const next=Boolean(value&&walk);if(next===moving)return;moving=next;if(!current||activeLoop)rest();};
  const onFinish=e=>{if(e.action===current&&idle)rest();};
  if(mixer){mixer.addEventListener('finished',onFinish);rest();}
- return {mixer,clips:clips.map(c=>({name:c.name,duration:c.duration})),idle:idle?.name??null,play,rest,setMoving,
-  dispose(){disposed=true;if(mixer){mixer.removeEventListener('finished',onFinish);mixer.stopAllAction();mixer.uncacheRoot(root);}}};
+ return {mixer,update(dt){if(!mixer||disposed||!Number.isFinite(dt)||dt<0)return;mixer.update(dt);for(const [action,until] of fading)if(mixer.time>=until){if(action!==current)action.stop();fading.delete(action);}},clips:clips.map(c=>({name:c.name,duration:c.duration})),idle:idle?.name??null,play,rest,setMoving,
+  dispose(){disposed=true;fading.clear();if(mixer){mixer.removeEventListener('finished',onFinish);mixer.stopAllAction();mixer.uncacheRoot(root);}}};
 }
 export function discoverCompanionExpressions(root){
  const targets=new Map();
