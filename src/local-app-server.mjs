@@ -1,6 +1,6 @@
 import { createServer } from 'node:http';
 import { promises as fs } from 'node:fs';
-import { randomUUID } from 'node:crypto';
+import { randomUUID, createHash } from 'node:crypto';
 import { homedir } from 'node:os';
 import { basename, dirname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -39,7 +39,12 @@ const STATIC_FILES = new Map([
   ['/app.mjs','app.mjs'],
   ['/life.html','life.html'],
   ['/life.css','life.css'],
-  ['/life.mjs','life.mjs']
+  ['/life.mjs','life.mjs'],
+  ['/world.html','world.html'],
+  ['/world.css','world.css'],
+  ['/world.mjs','world.mjs'],
+  ['/world-runtime.mjs','world-runtime.mjs'],
+  ...['world3d.html','world3d.css','world3d.mjs','world3d-runtime.mjs','world3d-shamayim.mjs','world3d-expansion.mjs','world3d-domains.mjs','world3d-assets.mjs','world3d-rings.mjs'].map(name=>['/'+name,name])
 ]);
 
 function sendJson(response, status, value) {
@@ -397,14 +402,27 @@ export async function createLocalAppServer({
     }
 
     const file=STATIC_FILES.get(url.pathname);
-    if (!file || method !== 'GET') return sendJson(response,404,{error:'Not found'});
+    // Explicit local-only browser modules and asset estate; never expose arbitrary src or node_modules.
+    const vendor=/^\/vendor\/three\/(?:build|examples\/jsm)\/(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_.-]+\.js$/.test(url.pathname);
+    const asset=/^\/assets\/worlds\/[A-Za-z0-9_-]+\/(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_-]+\.(?:json|glb|gltf)$/.test(url.pathname);
+    const publicModules=new Map([['/src/world-assets.mjs','../src/world-assets.mjs'],['/src/world-assets/glb.mjs','../src/world-assets/glb.mjs']]);
+    const modulePath=publicModules.get(url.pathname);
+    if ((!file&&!vendor&&!asset&&!modulePath) || method !== 'GET') return sendJson(response,404,{error:'Not found'});
     try {
-      const content=await fs.readFile(new URL('../app/'+file,import.meta.url));
-      const type=file.endsWith('.css')?'text/css; charset=utf-8':file.endsWith('.mjs')?'text/javascript; charset=utf-8':'text/html; charset=utf-8';
+      const resource=file?'../app/'+file:vendor?'../node_modules/three/'+url.pathname.slice('/vendor/three/'.length):modulePath||'..'+url.pathname;
+      const content=await fs.readFile(new URL(resource,import.meta.url));
+      const path=file||url.pathname;
+      const type=path.endsWith('.css')?'text/css; charset=utf-8':/\.(?:mjs|js)$/.test(path)?'text/javascript; charset=utf-8':path.endsWith('.json')||path.endsWith('.gltf')?'application/json; charset=utf-8':path.endsWith('.glb')?'model/gltf-binary':'text/html; charset=utf-8';
+      if(file==='world3d.html'){
+        const importMap=content.toString('utf8').match(/<script type="importmap">([^<]+)<\/script>/)?.[1];
+        if(!importMap)throw new Error('World import map missing');
+        const hash=createHash('sha256').update(importMap).digest('base64');
+        response.setHeader('content-security-policy',String(response.getHeader('content-security-policy')).replace("script-src 'self'","script-src 'self' 'sha256-"+hash+"'"));
+      }
       response.writeHead(200,{'content-type':type,'cache-control':'no-store','x-content-type-options':'nosniff'});
       response.end(content);
     } catch {
-      sendJson(response,500,{error:'Application assets unavailable'});
+      sendJson(response,404,{error:'Application assets unavailable'});
     }
   }
 

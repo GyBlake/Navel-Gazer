@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/GyBlake/Navel-Gazer/blob/main/specs/companion-simulation.v1.schema.json",
+  "title": "Nexus Companion Simulation State",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "entityId", "simulationTimeSeconds", "physiology", "consent", "verification"],
+  "properties": {
+    "schema": { "const": "nexus.companion-simulation.v1" },
+    "entityId": { "type": "string", "minLength": 1 },
+    "simulationTimeSeconds": { "type": "number", "minimum": 0 },
+    "physiology": { "type": "object", "additionalProperties": false, "required": ["emotionalActivation", "romanticAttraction", "sexualArousal", "stress", "fatigue", "relaxation", "ambientWarmth"], "properties": {
+      "emotionalActivation": { "$ref": "#/$defs/scalar" },
+      "romanticAttraction": { "$ref": "#/$defs/scalar" },
+      "sexualArousal": { "$ref": "#/$defs/scalar" },
+      "stress": { "$ref": "#/$defs/scalar" },
+      "fatigue": { "$ref": "#/$defs/scalar" },
+      "relaxation": { "$ref": "#/$defs/scalar" },
+      "ambientWarmth": { "$ref": "#/$defs/scalar" }
+    } },
+    "consent": { "type": "object", "additionalProperties": false, "required": ["status", "independentOfArousal"], "properties": {
+      "status": { "enum": ["NOT_ASKED", "GRANTED", "DECLINED", "WITHDRAWN"] },
+      "independentOfArousal": { "const": true },
+      "actorId": { "type": ["string", "null"] },
+      "updatedAt": { "type": ["string", "null"], "format": "date-time" }
+    } },
+    "verification": { "type": "object", "required": ["status"], "properties": {
+      "status": { "enum": ["PASS", "FAIL", "UNMEASURED", "BLOCKED", "INCONCLUSIVE"] }
+    } }
+  },
+  "$defs": { "scalar": { "type": "number", "minimum": 0, "maximum": 1 } }
+}

@@ -1,0 +1,46 @@
+{
+  "schema": "nexus.dependency-policy.v1",
+  "direction": "A literal module reference A -> B means A consumes B. B must be available no later than A. Within a stratum, topological order is dependency-first; feedback is allowed only as an explicit next-revision workflow edge.",
+  "strata": [
+    {
+      "id": "P0_PRIMITIVES",
+      "purpose": "Neutral foundation: identity, evidence envelope, resource shape, math, geometry and pure asset/media contracts.",
+      "patterns": ["^src/(bootstrap|capability|entity|evidence|extensions|hardware|interface|observability|resource|morphogenic-field|destiny-classification|veridex-media|world-assets)[.]mjs$", "^src/(math|structure)/.*[.]mjs$", "^src/world-assets/(manifest|glb)[.]mjs$", "^website/src/world-assets([.]mjs|/glb[.]mjs)$"]
+    },
+    {
+      "id": "P1_RELATION_CONTRACTS",
+      "purpose": "Provenance, event, state, policy and relationship contracts are defined before actors use them.",
+      "patterns": ["^src/(authorization|relationship|provenance|event|state|memory-lifecycle)[.]mjs$"]
+    },
+    {
+      "id": "P2_RUNTIME_SERVICES",
+      "purpose": "Bounded execution and durable local state; deterministic service primitives and context compiler.",
+      "patterns": ["^src/(runtime|resource-health|sync|persistence|memory|conversation-store|session|tool-router|mcp-manager|mcp-execution-broker|agent|agentic-topology|agent-lifecycle|parallel-stack|companion-[a-z-]+|angelic-gestation|ontological-trace|life-navigation|veridex|context-index|dependency-order)[.]mjs$", "^src/world-assets/(assemble|package)[.]mjs$", "^(app|website)/world-runtime[.]mjs$"]
+    },
+    {
+      "id": "P3_DOMAIN_COMPOSITION",
+      "purpose": "Domain models and independently bounded proposal cycles composed after primitives and contracts.",
+      "patterns": ["^src/(destiny-companion|continuous-supervisor)[.]mjs$", "^(app|website)/world3d-(runtime|rings)[.]mjs$"]
+    },
+    {
+      "id": "P4_ADAPTERS",
+      "purpose": "Adapters translate host, provider, renderer and cross-generator protocols; shared receipt handler precedes both transport entry points.",
+      "patterns": ["^src/(filesystem|http|ipc|cli-anything-bridge|ollama|veridex-preprocessors|veridex-analyzers|veridex-receipt-handler)[.]mjs$", "^adapters/.*[.]mjs$", "^(app|website)/world3d-(assets|domains|shamayim|expansion)[.]mjs$"]
+    },
+    {
+      "id": "P5_COMPOSITION",
+      "purpose": "System composition, application hosts and export facade aggregate services; never treated as upstream boot primitives.",
+      "patterns": ["^src/(system|reference|index|local-app-server|veridex-local-server)[.]mjs$"]
+    },
+    {
+      "id": "P6_ENTRYPOINTS",
+      "purpose": "Downstream application, user-facing and host-specific entry points; consume upstream components.",
+      "patterns": ["^bin/.*[.]mjs$", "^desktop/.*[.]cjs$", "^api/.*[.]mjs$", "^app/(app|life|world|world3d)[.]mjs$", "^website/(world|world3d)[.]mjs$", "^veridex([.]mjs|/.*[.]mjs)$"]
+    },
+    {
+      "id": "P7_VERIFICATION_BUILD",
+      "purpose": "Tests, build tools, verification and benchmarks inspect preceding implementation without becoming runtime dependencies.",
+      "patterns": ["^tests/.*[.]mjs$", "^benchmarks/.*[.]mjs$", "^scripts/.*[.]mjs$"]
+    }
+  ]
+}

@@ -102,3 +102,17 @@ test('model proposal endpoint rejects empty prompts',async()=>{
     assert.equal(response.status,400);
   });
 });
+
+test('Nexus entry points serve all integrated 3D modules and keep private source inaccessible', async()=>{
+ await withApp(async base=>{
+  const atlas=await fetch(base+'/world.html');assert.equal(atlas.status,200);assert.match(await atlas.text(),/href="\/world3d.html"/);
+  const world=await fetch(base+'/world3d.html');assert.equal(world.status,200);
+  assert.match(world.headers.get('content-security-policy'),/script-src 'self' 'sha256-/);
+  assert.doesNotMatch(world.headers.get('content-security-policy'),/unsafe-inline|jsdelivr/);
+  for(const route of ['/world3d.mjs','/world3d-shamayim.mjs','/world3d-domains.mjs','/world3d-expansion.mjs','/world3d-rings.mjs','/world3d-assets.mjs','/world3d-runtime.mjs','/src/world-assets.mjs','/src/world-assets/glb.mjs']){
+   const response=await fetch(base+route);assert.equal(response.status,200,route);assert.match(response.headers.get('content-type'),/javascript/);
+  }
+  const manifest=await fetch(base+'/assets/worlds/shamayim-harbor/manifest.json');assert.equal(manifest.status,200);assert.equal((await manifest.json()).worldId,'shamayim-harbor');
+  for(const route of ['/src/memory.mjs','/package.json','/vendor/three/package.json','/assets/worlds/shamayim-harbor/../private.json','/vendor/three/build/does-not-exist.js'])assert.equal((await fetch(base+route)).status,404,route);
+ });
+});

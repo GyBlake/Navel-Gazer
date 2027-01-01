@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/GyBlake/Navel-Gazer/blob/main/specs/companion-relations.v1.schema.json",
+  "title": "Nexus Companion Relationship Graph",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "entityId", "nodes", "edges", "policy"],
+  "properties": {
+    "schema": { "const": "nexus.companion-relations.v1" },
+    "entityId": { "type": "string", "minLength": 1 },
+    "nodes": { "type": "array", "items": { "type": "object", "required": ["id", "kind"], "properties": {
+      "id": { "type": "string" }, "kind": { "enum": ["agent", "user", "generator", "domain"] }, "label": { "type": "string" }
+    } } },
+    "edges": { "type": "array", "items": { "type": "object", "required": ["id", "from", "to", "kind", "state", "permissions"], "properties": {
+      "id": { "type": "string" }, "from": { "type": "string" }, "to": { "type": "string" },
+      "kind": { "enum": ["companion", "friendship", "collaboration", "generator-adapter", "ownership"] },
+      "state": { "enum": ["PROPOSED", "NEGOTIATING", "ACTIVE", "SUSPENDED", "REVOKED"] },
+      "permissions": { "type": "array", "items": { "type": "string" } },
+      "mutualAgreement": { "type": "boolean" },
+      "provenance": { "type": "string" }
+    } } },
+    "policy": {
+      "type": "object", "required": ["consentRequired", "connectionImpliesAuthorization", "revocationSupported"],
+      "properties": {
+        "consentRequired": { "const": true },
+        "connectionImpliesAuthorization": { "const": false },
+        "revocationSupported": { "const": true },
+        "arousalImpliesConsent": { "const": false }
+      }
+    }
+  }
+}

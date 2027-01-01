@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/GyBlake/Navel-Gazer/blob/main/specs/companion-hydration.v1.schema.json",
+  "title": "Nexus Companion Hydration and Continuity Cycle",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "entityId", "stage", "revision", "events", "continuity"],
+  "properties": {
+    "schema": { "const": "nexus.companion-hydration.v1" },
+    "entityId": { "type": "string", "minLength": 1 },
+    "stage": { "enum": ["CONCEIVED", "INCUBATING", "DEVELOPING", "EXAMINED", "MATERIALIZED", "LINEAGED"] },
+    "revision": { "type": "integer", "minimum": 0 },
+    "events": { "type": "array", "items": { "type": "object", "required": ["sequence", "stage", "timestamp"], "properties": {
+      "sequence": { "type": "integer", "minimum": 0 },
+      "stage": { "type": "string" },
+      "timestamp": { "type": "string", "format": "date-time" },
+      "evidence": { "type": "string" }
+    } } },
+    "continuity": { "type": "object", "required": ["identityRef", "lineagePreserved"], "properties": {
+      "identityRef": { "type": "string" },
+      "lineagePreserved": { "const": true },
+      "parentRevision": { "type": "integer", "minimum": 1 }
+    } }
+  }
+}

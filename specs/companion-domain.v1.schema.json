@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/GyBlake/Navel-Gazer/blob/main/specs/companion-domain.v1.schema.json",
+  "title": "Nexus Individuated Companion Domain",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "domainId", "ownerId", "entityId", "uri", "visibility", "state", "permissions", "continuity"],
+  "properties": {
+    "schema": { "const": "nexus.companion-domain.v1" },
+    "domainId": { "type": "string", "minLength": 1 },
+    "ownerId": { "type": "string", "minLength": 1 },
+    "entityId": { "type": "string", "minLength": 1 },
+    "uri": { "type": "string", "pattern": "^nexus://domains/[a-z0-9][a-z0-9-]*$" },
+    "visibility": { "enum": ["private", "shared", "public"] },
+    "state": { "enum": ["LOCAL_UNREGISTERED", "REGISTERED", "SUSPENDED", "REVOKED"] },
+    "permissions": { "type": "array", "uniqueItems": true, "items": { "type": "string" } },
+    "continuity": { "type": "object", "required": ["identityRef", "memoryExportable", "lineagePreserved"], "properties": {
+      "identityRef": { "type": "string" },
+      "memoryExportable": { "const": true },
+      "lineagePreserved": { "const": true },
+      "lastRevision": { "type": "integer", "minimum": 1 }
+    } }
+  }
+}
