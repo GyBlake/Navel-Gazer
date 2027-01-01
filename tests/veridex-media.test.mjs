@@ -34,3 +34,10 @@ test("a completed model analysis is recorded as INCONCLUSIVE, never PASS", () =>
   assert.equal(content.status, "INCONCLUSIVE");
   assert.match(content.detail, /advisory/);
 });
+
+test('intake receipts preserve the complete content fingerprint, not just a claim of hashing',()=>{
+ const digest='01'.repeat(32);
+ const checks=mediaEvidenceChecks({name:'note.txt',classification:classifyMediaFile({name:'note.txt'}),sha256:digest});
+ assert.ok(checks[0].detail.includes(digest));
+ assert.equal(checks[0].status,'PASS');
+});

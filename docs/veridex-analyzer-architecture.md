@@ -6,7 +6,7 @@ Analysis runs in the local Node runtime. The default provider is Ollama at http:
 
 ## Optional hosted adapter
 
-An OpenAI-compatible Chat Completions adapter is available only when explicitly selected with provider openai-compatible and hostedEnabled true. Credentials are read from the local process environment using VERIDEX_HOSTED_API_KEY and VERIDEX_HOSTED_MODEL. They are never embedded in browser code, source control, or receipts. Selecting hosted analysis is an explicit data-transfer decision.
+An OpenAI-compatible Chat Completions adapter is available only when explicitly selected with provider openai-compatible and hostedEnabled true. Credentials are read from the local process environment using VERIDEX_HOSTED_API_KEY and VERIDEX_HOSTED_MODEL. They are never embedded in browser code, source control, or receipts. Selecting hosted analysis is an explicit data-transfer decision. The local browser requests per-batch confirmation before sending prepared evidence to an enabled hosted adapter. Image payloads use the detected supported image MIME type; unsupported formats remain UNMEASURED.
 
 ## Modality preparation
 

@@ -84,3 +84,30 @@ test('Veridex API validates imported receipt aggregation against the engine', as
   assert.equal(res.body.statusMatches, true);
   assert.equal(res.body.expectedStatus, 'PASS');
 });
+
+test('receipt inspection rejects missing provenance and unknown declared status', async () => {
+  const fixture = { schema: 'veridex.receipt.v1', subject: 'fixture', observedAt: '2027-01-01T00:00:00Z',
+    status: 'PASS', checks: [{ id: 'check', status: 'FAIL', detail: 'Failed fixture.' }] };
+  for (const input of [{...fixture, observedAt: undefined}, {...fixture, status: 'UNKNOWN'}, {...fixture, status: undefined}]) {
+    const res = response();
+    await handler({ method: 'POST', body: {operation:'inspect-receipt',input} }, res);
+    assert.equal(res.statusCode,400);
+  }
+  const res = response();
+  await handler({ method:'POST',body:{operation:'inspect-receipt',input:fixture}},res);
+  assert.equal(res.statusCode,200);
+  assert.equal(res.body.expectedStatus,'FAIL');
+  assert.equal(res.body.declaredStatus,'PASS');
+  assert.equal(res.body.statusMatches,false);
+  assert.equal(res.body.receipt.observedAt,fixture.observedAt);
+});
+
+test('receipt API enforces its JSON limit and rejects unsupported methods', async () => {
+  const res = response();
+  await handler({ method:'POST', body:{operation:'verify-evidence',input:{data:'x'.repeat(128_000)}} },res);
+  assert.equal(res.statusCode,413);
+  const method = response();
+  await handler({method:'PUT'},method);
+  assert.equal(method.statusCode,405);
+  assert.equal(method.headers.allow,'GET, POST');
+});

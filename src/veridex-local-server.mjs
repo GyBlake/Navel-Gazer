@@ -1,38 +1,48 @@
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { resolve, extname } from 'node:path';
-import { pathToFileURL } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createVeridexAnalyzer } from './veridex-analyzers.mjs';
 import { classifyMediaFile } from './veridex-media.mjs';
-import veridexReceiptHandler from './veridex-receipt-handler.mjs';
-const ROOT=resolve(new URL('..',import.meta.url).pathname),MAX=100*1024*1024;
-const STATIC=new Map([['/','index.html'],['/index.html','index.html'],['/veridex.css','veridex.css'],['/veridex.mjs','veridex.mjs'],['/src/veridex-media.mjs','src/veridex-media.mjs']]);
+import veridexReceiptHandler, { MAX_RECEIPT_BODY_BYTES } from './veridex-receipt-handler.mjs';
+const ROOT=fileURLToPath(new URL('..',import.meta.url)),MAX=100*1024*1024;
+const STATIC=new Map([['/','index.html'],['/index.html','index.html'],['/veridex.css','veridex.css'],['/veridex.mjs','veridex.mjs'],['/src/veridex-media.mjs','src/veridex-media.mjs'],['/src/veridex.mjs','src/veridex.mjs'],['/src/evidence.mjs','src/evidence.mjs'],['/src/state.mjs','src/state.mjs'],['/veridex/','index.html'],['/veridex','index.html']]);
 const TYPES={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.mjs':'text/javascript; charset=utf-8'};
 function json(res,status,value){res.writeHead(status,{'content-type':'application/json; charset=utf-8','cache-control':'no-store','x-content-type-options':'nosniff'});res.end(JSON.stringify(value));}
-async function readBody(req){const chunks=[];let size=0;for await(const chunk of req){size+=chunk.length;if(size>MAX)throw Object.assign(new Error('Evidence exceeds 100 MB.'),{status:413});chunks.push(chunk);}return Buffer.concat(chunks);}
+async function readBody(req,limit=MAX){
+ const oversized=()=>Object.assign(new Error(limit===MAX_RECEIPT_BODY_BYTES?'Request exceeds the 128 KB limit.':'Evidence exceeds 100 MB.'),{status:413});
+ if(Number(req.headers['content-length'])>limit){req.resume();throw oversized();}
+ const chunks=[];let size=0;
+ for await(const chunk of req.iterator({destroyOnReturn:false})){
+  size+=chunk.length;if(size>limit){req.resume();throw oversized();}chunks.push(chunk);
+ }
+ return Buffer.concat(chunks);
+}
 export function createVeridexLocalServer({host='127.0.0.1',port=4319,analyzer=null}={}){
  if(!['127.0.0.1','::1','localhost'].includes(host))throw new TypeError('Veridex local service must bind to loopback only.');
  const hosted=process.env.VERIDEX_ANALYZER_PROVIDER==='openai-compatible'&&process.env.VERIDEX_HOSTED_ENABLED==='true';
  const engine=analyzer||createVeridexAnalyzer({provider:hosted?'openai-compatible':'ollama',hostedEnabled:hosted,localOptions:{endpoint:process.env.VERIDEX_OLLAMA_ENDPOINT||'http://127.0.0.1:11434'},hostedOptions:{endpoint:process.env.VERIDEX_HOSTED_ENDPOINT||'https://api.openai.com/v1'}});
  const server=createServer(async(req,res)=>{
-  res.setHeader('content-security-policy',"default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'");
+  res.setHeader('content-security-policy',"default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'");
   res.setHeader('referrer-policy','no-referrer');res.setHeader('x-content-type-options','nosniff');res.setHeader('cache-control','no-store');
-  const hostHeader=String(req.headers.host||'').split(':')[0].replace(/^\[|\]$/g,'').toLowerCase();
-  if(!['127.0.0.1','localhost','::1'].includes(hostHeader))return json(res,403,{error:'Loopback host only.'});
-  const origin=req.headers.origin;if(origin&&origin!=='http://127.0.0.1:'+port&&origin!=='http://localhost:'+port)return json(res,403,{error:'Cross-origin request rejected.'});
+  const authority=String(req.headers.host||'').toLowerCase();
+  const match=/^(127\.0\.0\.1|localhost|\[::1\])(?::(\d+))?$/.exec(authority);
+  const actualPort=server.address()?.port??port;
+  if(!match||Number(match[2]||80)!==actualPort)return json(res,403,{error:'Loopback host only.'});
+  const origin=req.headers.origin;if(origin&&origin!==new URL('http://'+authority).origin)return json(res,403,{error:'Cross-origin request rejected.'});
   const url=new URL(req.url||'/', 'http://127.0.0.1');
   if(url.pathname==='/api/veridex'){
    if(req.method==='GET')return await veridexReceiptHandler(req,res);
    if(req.method!=='POST')return json(res,405,{error:'Method not allowed.'});
-   if(req.headers['content-type']?.split(';')[0]!=='application/json')return json(res,415,{error:'Content-Type must be application/json.'});
-   try{const raw=await readBody(req);req.body=JSON.parse(raw.toString('utf8'));return await veridexReceiptHandler(req,res);}catch(error){return json(res,400,{error:error.message||'Invalid receipt request.'});}
+   if(req.headers['content-type']?.split(';')[0].trim().toLowerCase()!=='application/json')return json(res,415,{error:'Content-Type must be application/json.'});
+   try{const raw=await readBody(req,MAX_RECEIPT_BODY_BYTES);req.body=JSON.parse(raw.toString('utf8'));return await veridexReceiptHandler(req,res);}catch(error){return json(res,error.status||400,{error:error.message||'Invalid receipt request.'});}
   }
   if(req.method==='GET'&&url.pathname==='/api/analyzer-status'){
-   let available=false,models=[];try{const r=await fetch((process.env.VERIDEX_OLLAMA_ENDPOINT||'http://127.0.0.1:11434').replace(/\/+$/,'')+'/api/tags',{signal:AbortSignal.timeout(2500)});if(r.ok){const data=await r.json();available=true;models=(data.models||[]).map(x=>x.name).filter(Boolean);}}catch{}
-   return json(res,200,{provider:engine.provider,localRuntimeAvailable:available,models,selectedModel:process.env.VERIDEX_OLLAMA_MODEL||'qwen2.5vl:7b',hostedEnabled:hosted});
+   let available=false,models=[];if(engine.provider==='ollama')try{const r=await fetch((process.env.VERIDEX_OLLAMA_ENDPOINT||'http://127.0.0.1:11434').replace(/\/+$/,'')+'/api/tags',{signal:AbortSignal.timeout(2500)});if(r.ok){const data=await r.json();available=true;models=(data.models||[]).map(x=>x.name).filter(Boolean);}}catch{}
+   return json(res,200,{provider:engine.provider,localRuntimeAvailable:available,models,selectedModel:engine.model||(engine.provider==='openai-compatible'?process.env.VERIDEX_HOSTED_MODEL||null:process.env.VERIDEX_OLLAMA_MODEL||'qwen2.5vl:7b'),hostedEnabled:hosted});
   }
   if(req.method==='POST'&&url.pathname==='/api/analyze'){
-   if(req.headers['content-type']?.split(';')[0]!=='application/octet-stream')return json(res,415,{error:'Content-Type must be application/octet-stream.'});
+   if(req.headers['content-type']?.split(';')[0].trim().toLowerCase()!=='application/octet-stream')return json(res,415,{error:'Content-Type must be application/octet-stream.'});
    let name=String(req.headers['x-veridex-filename']||'evidence.bin').slice(0,255);try{name=decodeURIComponent(name);}catch{return json(res,400,{error:'Invalid filename encoding.'});}
    const mime=String(req.headers['x-veridex-mime']||'').slice(0,160),declared=String(req.headers['x-veridex-modality']||''),classification=classifyMediaFile({name,type:mime});
    if(!['image','audio','video','document','3d'].includes(declared)||classification.modality!==declared)return json(res,400,{error:'File modality does not match the recognized file type.'});

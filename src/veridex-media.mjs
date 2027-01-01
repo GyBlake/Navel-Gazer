@@ -26,7 +26,7 @@ export function mediaEvidenceChecks({ name, classification, sha256, metadata = {
   }
   const safeId = name.replace(/[^a-zA-Z0-9._-]+/g, "-").slice(0, 80) || "asset";
   return [
-    { id: "digest-" + safeId, status: "PASS", detail: "SHA-256 digest computed locally for the selected file. This fingerprint can detect later byte changes; it does not authenticate the source." },
+    { id: "digest-" + safeId, status: "PASS", detail: "SHA-256: " + sha256.toLowerCase() + ". Computed locally for the selected file. This fingerprint can detect later byte changes; it does not authenticate the source." },
     { id: "format-" + safeId, status: classification.recognized ? "PASS" : "INCONCLUSIVE", detail: classification.recognized ? "File type classified as " + classification.modality + " (" + (classification.extension || classification.mime || "recognized MIME") + "). This is format recognition, not content validation." : "The file type is not recognized by the current Veridex intake registry." },
     { id: "content-" + safeId, status: ["INCONCLUSIVE", "UNMEASURED"].includes(semanticStatus) ? semanticStatus : "UNMEASURED", detail: semanticDetail || "Semantic content analysis is not connected in this build. No OCR, transcription, scene understanding, document interpretation, or 3D geometry validation was performed." },
     ...(metadata.width && metadata.height ? [{ id: "dimensions-" + safeId, status: "PASS", detail: "Browser-reported image dimensions: " + metadata.width + " × " + metadata.height + " pixels." }] : []),
