@@ -47,6 +47,8 @@ domains using CinemaSwarm's canonical Studio importer; a repeated import was
 idempotent. This is not evidence of a live production Studio endpoint, fully
 authored scene assets, multiplayer or continuous autonomous external execution.
 
+Local Chromium traversed all nine semantic regions, activated a test companion, granted scoped context permission, acquired its ring, loaded the Harbor asset estate and restored avatar and ring after reload. Software rendering confirmed functional entry points, not target GPU performance or cinematic visual acceptance.
+
 All production changes remain subject to review. No default-branch merge,
 deployment promotion or branch deletion is part of this candidate.
 

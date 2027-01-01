@@ -53,5 +53,5 @@ test('public and local Nexus runtimes share identical reviewed code, with separa
  }
  assert.match(await read('app/world3d.html'),/\/vendor\/three\/build\/three.module.js/);
  assert.match(await read('website/world3d.html'),/https:\/\/cdn.jsdelivr.net\/npm\/three@0.180.0/);
- assert.match(await read('website/world3d.mjs'),/if\(!previewOnly\)\{try\{const saved=JSON.parse\(localStorage/);
+ assert.match(await read('website/world3d.mjs'),/if\(!previewOnly\)\{\s*try\{\s*const raw=localStorage.getItem/);
 });
