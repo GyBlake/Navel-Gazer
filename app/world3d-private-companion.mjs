@@ -1,6 +1,6 @@
 // A user-selected GLB is kept in memory only. No uploads, storage, seed export
 // or third-party model generation. Existing lifecycle/permission state is untouched.
-import {LoadingManager,Box3,Vector3,Group,AnimationMixer} from 'three';
+import {LoadingManager,Box3,Vector3,Group,AnimationMixer,LoopOnce,LoopRepeat} from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {inspectGlb} from '../src/world-assets/glb.mjs';
 export const PRIVATE_COMPANION_LIMITS=Object.freeze({bytes:20*1024*1024,triangles:150000,nodes:1500,instances:1800});
@@ -11,6 +11,35 @@ export function inspectPrivateCompanion(bytes){
  for(const e of report.extensionsRequired)if(!/^KHR_materials_[A-Za-z0-9_]+$|^KHR_texture_transform$|^KHR_mesh_quantization$|^EXT_mesh_gpu_instancing$/.test(e))throw Error('Companion requires an unsupported extension');
  return report;
 }
+// Private assets may offer articulation without granting permissions. Animation
+// selection uses the imported clip names, with one-shot gestures returning to idle.
+export function createCompanionAnimationController(root,clips){
+ const mixer=clips.length?new AnimationMixer(root):null;
+ const idle=clips.find(c=>/idle|rest|stand/i.test(c.name))??null;
+ const walk=clips.find(c=>/^walk(?:ing)?$/i.test(c.name))??null;
+ let current=null,disposed=false,moving=false,activeLoop=false;
+ const play=(name,{loop=false}={})=>{
+  const clip=clips.find(c=>c.name===name);if(!mixer||!clip||disposed)return false;
+  if(current)current.stop();current=mixer.clipAction(clip);current.reset();
+  activeLoop=loop;current.setLoop(loop?LoopRepeat:LoopOnce,loop?Infinity:1);current.clampWhenFinished=!loop;current.play();return true;
+ };
+ const rest=()=>{const clip=moving&&walk?walk:idle;if(clip)return play(clip.name,{loop:true});current?.stop();current=null;return false;};
+ const setMoving=value=>{const next=Boolean(value&&walk);if(next===moving)return;moving=next;if(!current||activeLoop)rest();};
+ const onFinish=e=>{if(e.action===current&&idle)rest();};
+ if(mixer){mixer.addEventListener('finished',onFinish);rest();}
+ return {mixer,clips:clips.map(c=>({name:c.name,duration:c.duration})),idle:idle?.name??null,play,rest,setMoving,
+  dispose(){disposed=true;if(mixer){mixer.removeEventListener('finished',onFinish);mixer.stopAllAction();mixer.uncacheRoot(root);}}};
+}
+export function discoverCompanionExpressions(root){
+ const targets=new Map();
+ root.traverse(o=>{if(!o.isMesh||!o.morphTargetDictionary||!o.morphTargetInfluences)return;
+  for(const [name,index] of Object.entries(o.morphTargetDictionary)){
+   if(!Number.isInteger(index)||index<0||index>=o.morphTargetInfluences.length)continue;
+   const list=targets.get(name)??[];list.push({mesh:o,index});targets.set(name,list);
+  }
+ });
+ return {names:[...targets.keys()].slice(0,24),set(name,value){if(!Number.isFinite(value)||!targets.has(name))return false;for(const {mesh,index} of targets.get(name))mesh.morphTargetInfluences[index]=Math.max(0,Math.min(1,value));return true;}};
+}
 export async function loadPrivateCompanion(bytes){
  const report=inspectPrivateCompanion(bytes),manager=new LoadingManager();
  manager.setURLModifier(uri=>{if(uri.startsWith('blob:')||uri.startsWith('data:'))return uri;throw Error('External companion resource blocked');});
@@ -20,7 +49,7 @@ export async function loadPrivateCompanion(bytes){
  const pivot=new Group();pivot.name='private-companion-model';pivot.add(gltf.scene);
  const scale=2.38/size.y;gltf.scene.scale.multiplyScalar(scale);gltf.scene.position.sub(new Vector3(center.x,bounds.min.y,center.z).multiplyScalar(scale));
  gltf.scene.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});
- const clip=gltf.animations.find(c=>/idle|rest|stand/i.test(c.name))??null;
- const mixer=clip?new AnimationMixer(gltf.scene):null;if(mixer)mixer.clipAction(clip).play();
- return {pivot,report,mixer,animated:Boolean(mixer)};
+ const animation=createCompanionAnimationController(gltf.scene,gltf.animations);
+ let skinnedMeshes=0;gltf.scene.traverse(o=>{if(o.isSkinnedMesh)skinnedMeshes++;});
+ return {pivot,report,animation,expressions:discoverCompanionExpressions(gltf.scene),mixer:animation.mixer,animated:Boolean(animation.mixer),skinnedMeshes};
 }

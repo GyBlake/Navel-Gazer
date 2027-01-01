@@ -68,12 +68,12 @@ export function buildShamayimHarbor(root,T,{quality="auto"}={}){
   for(const p of [[-43,8,12],[-34,17,10],[-45,-19,11],[42,8,13],[36,19,10],[46,-17,12],[27,13,9]])palm(...p);
   // Luminous crystalline dolphin companion, built from articulated smooth forms.
   const dolphin=group(11,4,-14);
-  const crystal=mat(0x61d9ee,.13,.42,{transparent:true,opacity:.92,transmission:software?0:.32,thickness:1.1,ior:1.32,emissive:0x075d91,emissiveIntensity:.38});
+  const crystal=mat(0x61d9ee,.13,.42,{transparent:true,opacity:.92,transmission:software?0:.32,thickness:1.1,ior:1.32,emissive:0x075d91,emissiveIntensity:.38,...(software?{}:{clearcoat:1,clearcoatRoughness:.14,iridescence:.65,iridescenceIOR:1.33})});
   const body=add(new T.SphereGeometry(1,software?20:48,software?14:32),crystal,0,0,0,dolphin);body.scale.set(5.5,1.55,1.65);body.rotation.z=-.12;
   const belly=add(new T.SphereGeometry(1,32,20),mat(0xc8f4ed,.22,.12,{emissive:0x397b8b,emissiveIntensity:.2}),.1,-.65,.08,dolphin);belly.scale.set(4.6,.75,1.35);
   const rostrum=add(new T.ConeGeometry(.75,4.1,32),crystal,5.1,-.25,0,dolphin);rostrum.rotation.z=-Math.PI/2;rostrum.scale.set(.72,.55,.7);
   const dorsal=add(new T.ConeGeometry(1.55,3.4,4),crystal,-.1,1.55,0,dolphin);dorsal.rotation.z=-.15;dorsal.scale.set(.8,1,.85);
-  for(const side of [-1,1]){const fin=add(new T.ConeGeometry(.9,3.3,4),crystal,1,-1.15,side*1.05,dolphin);fin.rotation.z=side*.65;fin.rotation.x=side*.4;const eye=add(new T.SphereGeometry(.19,20,16),mat(0x061c31,.08,.2,{emissive:0x1b8db7,emissiveIntensity:.7}),3.2,.42,side*1.34,dolphin);const glint=add(new T.SphereGeometry(.06,12,10),white,3.24,.49,side*1.48,dolphin);}
+  const flippers=[];for(const side of [-1,1]){const fin=add(new T.ConeGeometry(.9,3.3,4),crystal,1,-1.15,side*1.05,dolphin);fin.rotation.z=side*.65;fin.rotation.x=side*.4;flippers.push({fin,side});const eye=add(new T.SphereGeometry(.19,20,16),mat(0x061c31,.08,.2,{emissive:0x1b8db7,emissiveIntensity:.7}),3.2,.42,side*1.34,dolphin);const glint=add(new T.SphereGeometry(.06,12,10),white,3.24,.49,side*1.48,dolphin);}
   const tail=group(-5.1,0,0,dolphin);const fluke1=add(new T.ConeGeometry(1.1,3.4,4),crystal,-.7,.65,.8,tail);fluke1.rotation.z=-.9;const fluke2=add(new T.ConeGeometry(1.1,3.4,4),crystal,-.7,.65,-.8,tail);fluke2.rotation.z=-.9;
   // Gold filigree, luminous seams and floating motes.
   for(let i=0;i<7;i++){const line=add(new T.TorusGeometry(1,.035,6,64),gold,-2.8+i*.9,.15,0,dolphin);line.scale.set(1.1,1.65,.8);line.rotation.y=Math.PI/2;}
@@ -83,6 +83,6 @@ export function buildShamayimHarbor(root,T,{quality="auto"}={}){
   const glows=[];for(const [x,z] of [[-21,-24],[19,-29],[-38,-42],[38,-44]]){if(software)continue;const l=new T.PointLight(0x5bcde5,12,28);l.position.set(x,5,z);root.add(l);glows.push(l);}
   const expansion=buildHarborExpansion(root,T,{quality:software?'software':compact?'low':'auto'});
   root.userData.harborSystems=expansion.systems;
-  root.userData.harborUpdate=(dt,t)=>{expansion.update(dt,t);waveMat.uniforms.uTime.value=t;beamMaterial.uniforms.uPulse.value=t;waves.position.y=-.55+Math.sin(t*.7)*.025;dolphin.position.y=4+Math.sin(t*1.25)*.7;dolphin.position.x=11+Math.sin(t*.32)*1.3;dolphin.rotation.z=Math.sin(t*.8)*.035;tail.rotation.y=Math.sin(t*2.1)*.34;for(let i=0;i<boats.length;i++){boats[i].position.y=-.15+Math.sin(t*.8+i)*.08;boats[i].rotation.z=Math.sin(t*.5+i)*.018;}for(let i=0;i<glows.length;i++)glows[i].intensity=10+Math.sin(t*1.7+i)*3;};
+  root.userData.harborUpdate=(dt,t)=>{expansion.update(dt,t);waveMat.uniforms.uTime.value=t;beamMaterial.uniforms.uPulse.value=t;waves.position.y=-.55+Math.sin(t*.7)*.025;dolphin.position.y=4+Math.sin(t*1.25)*.7;dolphin.position.x=11+Math.sin(t*.32)*1.3;dolphin.rotation.z=Math.sin(t*.8)*.035;tail.rotation.y=Math.sin(t*2.1)*.34;for(const {fin,side} of flippers)fin.rotation.x=side*(.4+.16*Math.sin(t*2.1+.4));for(let i=0;i<boats.length;i++){boats[i].position.y=-.15+Math.sin(t*.8+i)*.08;boats[i].rotation.z=Math.sin(t*.5+i)*.018;}for(let i=0;i<glows.length;i++)glows[i].intensity=10+Math.sin(t*1.7+i)*3;};
   return {dolphin,water:waves,city,palace};
 }

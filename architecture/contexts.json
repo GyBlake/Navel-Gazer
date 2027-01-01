@@ -261,7 +261,7 @@
         "performance"
       ],
       "patterns": [
-        "^(assets|worlds)/.*$|^website/assets/.*$|^schemas/nexus-world-assets.*$|^(src|website/src)/world-assets([.]mjs|/.*)$|^(app|website)/world3d-(assets|shamayim|expansion|graphics|environment|art|private-companion)[.]mjs$|^scripts/(validate-world-assets|sync-nexus-preview|compile-nexus-landmarks)[.]mjs$|^docs/(nexus-world-asset-pipeline|shamayim-harbor-visual-upgrade|world-asset-pipeline|nexus-shared-graphics|nexus-cinematic-estate)[.]md$|^tests/(world-asset-estate|world-asset-package|world-assets|world3d-graphics|nexus-cinematic-estate)[.]test[.]mjs$"
+        "^(assets|worlds)/.*$|^website/assets/.*$|^schemas/nexus-world-assets.*$|^(src|website/src)/world-assets([.]mjs|/.*)$|^(app|website)/world3d-(assets|shamayim|expansion|graphics|environment|art|private-companion)[.]mjs$|^scripts/(validate-world-assets|sync-nexus-preview|compile-nexus-landmarks)[.]mjs$|^docs/(nexus-world-asset-pipeline|shamayim-harbor-visual-upgrade|world-asset-pipeline|nexus-shared-graphics|nexus-cinematic-estate|nexus-phase-iii)[.]md$|^tests/(world-asset-estate|world-asset-package|world-assets|world3d-graphics|nexus-cinematic-estate|world3d-companion-phase3)[.]test[.]mjs$"
       ],
       "entrypoints": [
         "worlds/shamayim-harbor/world.manifest.json",

@@ -2,9 +2,9 @@
 
 Functional context does not determine temporal precedence. The table lists literal module prerequisites before their consumers. Same-stratum modules are topologically ordered. Tests/build tools are downstream.
 
-- **modules:** 166
-- **observedModuleReferences:** 263
-- **ordered:** 166
+- **modules:** 167
+- **observedModuleReferences:** 266
+- **ordered:** 167
 - **strata:** 8
 - **workflows:** 5
 
@@ -173,9 +173,10 @@ Functional context does not determine temporal precedence. The table lists liter
 | 161 | P7_VERIFICATION_BUILD | [tests/world-preview.test.mjs](../tests/world-preview.test.mjs) | — |
 | 162 | P7_VERIFICATION_BUILD | [tests/world-runtime.test.mjs](../tests/world-runtime.test.mjs) | app/world-runtime.mjs |
 | 163 | P7_VERIFICATION_BUILD | [tests/world3d-cinemaswarm-launch.test.mjs](../tests/world3d-cinemaswarm-launch.test.mjs) | app/world3d-runtime.mjs |
-| 164 | P7_VERIFICATION_BUILD | [tests/world3d-graphics.test.mjs](../tests/world3d-graphics.test.mjs) | app/world-runtime.mjs, app/world3d-companions.mjs, app/world3d-environment.mjs, app/world3d-graphics.mjs |
-| 165 | P7_VERIFICATION_BUILD | [tests/world3d-rings.test.mjs](../tests/world3d-rings.test.mjs) | app/world3d-rings.mjs, app/world3d-runtime.mjs |
-| 166 | P7_VERIFICATION_BUILD | [tests/world3d-runtime.test.mjs](../tests/world3d-runtime.test.mjs) | — |
+| 164 | P7_VERIFICATION_BUILD | [tests/world3d-companion-phase3.test.mjs](../tests/world3d-companion-phase3.test.mjs) | app/world3d-companions.mjs, app/world3d-graphics.mjs, app/world3d-private-companion.mjs |
+| 165 | P7_VERIFICATION_BUILD | [tests/world3d-graphics.test.mjs](../tests/world3d-graphics.test.mjs) | app/world-runtime.mjs, app/world3d-companions.mjs, app/world3d-environment.mjs, app/world3d-graphics.mjs |
+| 166 | P7_VERIFICATION_BUILD | [tests/world3d-rings.test.mjs](../tests/world3d-rings.test.mjs) | app/world3d-rings.mjs, app/world3d-runtime.mjs |
+| 167 | P7_VERIFICATION_BUILD | [tests/world3d-runtime.test.mjs](../tests/world3d-runtime.test.mjs) | — |
 
 ## context-gestation
 

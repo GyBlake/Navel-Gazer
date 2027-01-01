@@ -1,5 +1,28 @@
+import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 // Public procedural visualization only. Lifecycle and permissions remain in runtime.
 // No private character reference, identity archive or model is included.
+export function batchRigidCompanionMeshes(T,root,{exclude=new Set()}={}){
+ let before=0,after=0;
+ root.traverse(o=>{if(o.isMesh)before++;});
+ const visit=parent=>{
+  for(const child of [...parent.children])if(child.isGroup)visit(child);
+  const buckets=new Map();
+  for(const child of [...parent.children]){
+   if(!child.isMesh||child.isSkinnedMesh||child.isInstancedMesh||Array.isArray(child.material)||exclude.has(child)||child.children.length)continue;
+   const attrs=Object.keys(child.geometry.attributes).sort().join(',');
+   const key=child.material.uuid+'|'+attrs+'|'+Boolean(child.geometry.index)+'|'+child.castShadow+'|'+child.receiveShadow;
+   const arr=buckets.get(key)??[];arr.push(child);buckets.set(key,arr);
+  }
+  for(const items of buckets.values()){
+   if(items.length<2)continue;
+   const parts=items.map(o=>{o.updateMatrix();return o.geometry.clone().applyMatrix4(o.matrix);});
+   const merged=mergeGeometries(parts);for(const g of parts)g.dispose();if(!merged)continue;
+   const first=items[0],mesh=new T.Mesh(merged,first.material);mesh.name='rigid-companion-batch';mesh.castShadow=first.castShadow;mesh.receiveShadow=first.receiveShadow;
+   for(const o of items){parent.remove(o);o.geometry.dispose();}parent.add(mesh);
+  }
+ };
+ visit(root);root.traverse(o=>{if(o.isMesh)after++;});return {before,after};
+}
 export function buildCompanionEmbodiment(T,profile,{includePtolo=true}={}){
  const root=new T.Group(),siren=new T.Group(),ptolo=new T.Group();root.name='companion-embodiments';siren.name='siren-embodiment';ptolo.name='ptolo-companion';root.add(siren);if(includePtolo)root.add(ptolo);
  const detail=profile.id==='lightweight'?14:24;
@@ -31,13 +54,13 @@ export function buildCompanionEmbodiment(T,profile,{includePtolo=true}={}){
  limb(siren,light,[side*.22,1.82,.14],[side*.10,1.59,.26],.015,.014);limb(siren,light,[side*.10,1.59,.26],[side*.23,1.39,.17],.012,.014);limb(leg,light,[side*.025,-.60,.079],[side*.035,-.9,.065],.012,.009);
  }
  ell(siren,light,0,1.73,.27,.044,.06,.024);siren.scale.setScalar(1.42);
- const crystal=mat(0x55c7e5,{metalness:.45,roughness:.2,emissive:0x054b77,emissiveIntensity:.38}),pale=mat(0xbeeefa,{metalness:.18});
+ const crystal=profile.physical?new T.MeshPhysicalMaterial({color:0x35b8dd,metalness:.44,roughness:.22,clearcoat:1,clearcoatRoughness:.13,iridescence:.7,iridescenceIOR:1.3,emissive:0x07416c,emissiveIntensity:.38}):mat(0x55c7e5,{metalness:.45,roughness:.2,emissive:0x054b77,emissiveIntensity:.38}),pale=mat(0xbeeefa,{metalness:.18});
  ell(ptolo,crystal,0,0,0,.48,.47,1.40);ell(ptolo,pale,0,-.21,.06,.39,.21,1.08);ell(ptolo,crystal,0,-.12,1.15,.18,.18,.52);
- for(const side of [-1,1]){ell(ptolo,black,side*.408,.09,.65,.045,.047,.047);const fin=ell(ptolo,crystal,side*.53,-.20,.13,.43,.09,.29);fin.rotation.y=side*.35;}
+ const flippers=[];for(const side of [-1,1]){ell(ptolo,black,side*.408,.09,.65,.045,.047,.047);const fin=ell(ptolo,crystal,side*.53,-.20,.13,.43,.09,.29);fin.rotation.y=side*.35;flippers.push(fin);}
  const dorsal=ell(ptolo,crystal,0,.45,-.21,.08,.45,.37);dorsal.rotation.x=-.42;
  const tail=new T.Group();tail.position.z=-1.27;ptolo.add(tail);ell(tail,crystal,0,0,-.37,.16,.14,.45);for(const side of [-1,1]){const f=ell(tail,crystal,side*.30,0,-.65,.42,.075,.23);f.rotation.y=side*.25;}
  for(let i=0;i<4;i++){const seam=new T.Mesh(new T.TorusGeometry(.38,.016,6,24),light);seam.position.z=-.55+i*.29;ptolo.add(seam);}
- siren.position.set(4,0,3);ptolo.position.set(6,2.4,2);const target=new T.Vector3();
- return {root,siren,ptolo,update(dt,t,avatar){if(avatar){target.copy(avatar.position).add(new T.Vector3(3,0,-1.8));const d=target.distanceTo(siren.position);siren.position.lerp(target,Math.min(1,dt*2));if(d>.3)siren.rotation.y=Math.atan2(target.x-siren.position.x,target.z-siren.position.z);for(let i=0;i<2;i++){arms[i].rotation.x=Math.sin(t*7+i*Math.PI)*Math.min(.35,d*.12);legs[i].rotation.x=-arms[i].rotation.x;}}else{siren.rotation.y=.08*Math.sin(t*.6);for(let i=0;i<2;i++)arms[i].rotation.x=.025*Math.sin(t*1.2+i);}
- ptolo.position.set(siren.position.x+2.6+Math.sin(t*.8)*.45,siren.position.y+2.1+Math.sin(t*1.7)*.28,siren.position.z-.8);ptolo.rotation.y=.6+Math.sin(t*.43)*.25;tail.rotation.x=Math.sin(t*3.3)*.36;}};
+ siren.position.set(4,0,3);ptolo.position.set(6,2.4,2);const target=new T.Vector3();const batching=batchRigidCompanionMeshes(T,root,{exclude:new Set(flippers)});
+ return {root,siren,ptolo,batching,update(dt,t,avatar){if(avatar){target.copy(avatar.position).add(new T.Vector3(3,0,-1.8));const d=target.distanceTo(siren.position);siren.position.lerp(target,Math.min(1,dt*2));if(d>.3)siren.rotation.y=Math.atan2(target.x-siren.position.x,target.z-siren.position.z);for(let i=0;i<2;i++){arms[i].rotation.x=Math.sin(t*7+i*Math.PI)*Math.min(.35,d*.12);legs[i].rotation.x=-arms[i].rotation.x;}}else{siren.rotation.y=.08*Math.sin(t*.6);for(let i=0;i<2;i++)arms[i].rotation.x=.025*Math.sin(t*1.2+i);}
+ ptolo.position.set(siren.position.x+2.6+Math.sin(t*.8)*.45,siren.position.y+2.1+Math.sin(t*1.7)*.28,siren.position.z-.8);ptolo.rotation.y=.6+Math.sin(t*.43)*.25;tail.rotation.x=Math.sin(t*3.3)*.36;for(let i=0;i<flippers.length;i++)flippers[i].rotation.z=(i?1:-1)*(.18+.13*Math.sin(t*3.3+.3));}};
 }

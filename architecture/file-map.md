@@ -2,10 +2,10 @@
 
 Do not edit this view directly. See [Context policy](contexts.json) and [Architecture](README.md).
 
-- **files:** 327
+- **files:** 329
 - **contexts:** 15
 - **workflows:** 5
-- **relations:** 403
+- **relations:** 406
 - **exactMirrors:** 37
 - **surfaceVariants:** 3
 
@@ -269,6 +269,7 @@ Validate authored bytes and provenance, assemble scenes and tier graphics qualit
 | [assets/worlds/workshop/manifest.json](../assets/worlds/workshop/manifest.json) | estate | repository | — |
 | [assets/worlds/workshop/signature-landmark.glb](../assets/worlds/workshop/signature-landmark.glb) | estate | repository | — |
 | [docs/nexus-cinematic-estate.md](../docs/nexus-cinematic-estate.md) | documentation | repository | — |
+| [docs/nexus-phase-iii.md](../docs/nexus-phase-iii.md) | documentation | repository | — |
 | [docs/nexus-shared-graphics.md](../docs/nexus-shared-graphics.md) | documentation | repository | — |
 | [docs/nexus-world-asset-pipeline.md](../docs/nexus-world-asset-pipeline.md) | documentation | repository | — |
 | [docs/shamayim-harbor-visual-upgrade.md](../docs/shamayim-harbor-visual-upgrade.md) | documentation | repository | — |
@@ -286,6 +287,7 @@ Validate authored bytes and provenance, assemble scenes and tier graphics qualit
 | [tests/world-asset-estate.test.mjs](../tests/world-asset-estate.test.mjs) | test | verification | — |
 | [tests/world-asset-package.test.mjs](../tests/world-asset-package.test.mjs) | test | verification | — |
 | [tests/world-assets.test.mjs](../tests/world-assets.test.mjs) | test | verification | — |
+| [tests/world3d-companion-phase3.test.mjs](../tests/world3d-companion-phase3.test.mjs) | test | verification | — |
 | [tests/world3d-graphics.test.mjs](../tests/world3d-graphics.test.mjs) | test | verification | — |
 | [website/assets/worlds/agora/manifest.json](../website/assets/worlds/agora/manifest.json) | implementation | public-surface | exact-mirror → assets/worlds/agora/manifest.json |
 | [website/assets/worlds/agora/signature-landmark.glb](../website/assets/worlds/agora/signature-landmark.glb) | implementation | public-surface | exact-mirror → assets/worlds/agora/signature-landmark.glb |
