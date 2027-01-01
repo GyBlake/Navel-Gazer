@@ -2,8 +2,9 @@
 import {Reflector} from 'https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/objects/Reflector.js';
 import {buildHarborExpansion} from './world3d-expansion.mjs';
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-export function buildShamayimHarbor(root,T){
-  const mat=(color,roughness=.55,metalness=.05,extra={})=>new T.MeshPhysicalMaterial({color,roughness,metalness,clearcoat:.22,clearcoatRoughness:.3,...extra});
+export function buildShamayimHarbor(root,T,{quality='auto'}={}){
+  const compact=quality==='low'||(quality==='auto'&&window.innerWidth<760);
+  const mat=(color,roughness=.55,metalness=.05,extra={})=>{if(!compact)return new T.MeshPhysicalMaterial({color,roughness,metalness,clearcoat:.22,clearcoatRoughness:.3,...extra});const {clearcoat,clearcoatRoughness,transmission,thickness,ior,...lightweight}=extra;return new T.MeshStandardMaterial({color,roughness,metalness,...lightweight});};
   const gold=mat(0xd6ad62,.24,.78),stone=mat(0xc6b58e,.82),white=mat(0xf0e6cf,.3,.12),dark=mat(0x172a31,.35,.2),leaf=mat(0x174e42,.72),wood=mat(0x60452f,.75),glass=mat(0x7ec9dc,.14,.35,{transmission:.15,transparent:true,opacity:.88});
   // Deterministic procedural PBR surface set: albedo, roughness and height detail.
   function makeSurfaceSet(base,variation,repeatX=4,repeatY=4){
@@ -23,14 +24,14 @@ export function buildShamayimHarbor(root,T){
   const add=(geo,m,x,y,z,parent=root)=>{const o=new T.Mesh(geo,m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o;};
   const group=(x=0,y=0,z=0,parent=root)=>{const g=new T.Group();g.position.set(x,y,z);parent.add(g);return g;};
   // Deep lagoon with a moving, Fresnel-lit surface.
-  const waterGeo=new T.PlaneGeometry(260,220,100,100);waterGeo.rotateX(-Math.PI/2);
-  const water=new T.MeshPhysicalMaterial({color:0x087d91,roughness:.19,metalness:.32,clearcoat:1,clearcoatRoughness:.08,transparent:true,opacity:.94});
+  const waterGeo=new T.PlaneGeometry(260,220,compact?20:100,compact?20:100);waterGeo.rotateX(-Math.PI/2);
+  const water=mat(0x087d91,.19,.32,{clearcoat:1,clearcoatRoughness:.08,transparent:true,opacity:.94});
   const sea=add(waterGeo,water,0,-.72,-35);sea.receiveShadow=true;
   // Planar water reflection, kept at a bounded 512px target for browser budgets.
-  const reflection=new Reflector(new T.PlaneGeometry(170,130),{clipBias:.003,textureWidth:window.innerWidth<760?256:512,textureHeight:window.innerWidth<760?256:512,color:0x8bbfc2});
-  reflection.rotation.x=-Math.PI/2;reflection.position.set(0,-.635,-35);reflection.renderOrder=1;root.add(reflection);
+  if(!compact){const reflection=new Reflector(new T.PlaneGeometry(170,130),{clipBias:.003,textureWidth:window.innerWidth<760?256:512,textureHeight:window.innerWidth<760?256:512,color:0x8bbfc2});
+  reflection.rotation.x=-Math.PI/2;reflection.position.set(0,-.635,-35);reflection.renderOrder=1;root.add(reflection);}
 
-  const waveGeo=new T.PlaneGeometry(230,190,110,90);waveGeo.rotateX(-Math.PI/2);
+  const waveGeo=new T.PlaneGeometry(230,190,compact?32:110,compact?26:90);waveGeo.rotateX(-Math.PI/2);
   const waveMat=new T.ShaderMaterial({transparent:true,uniforms:{uTime:{value:0},uDeep:{value:new T.Color(0x063c58)},uShallow:{value:new T.Color(0x27c7c1)}},vertexShader:`uniform float uTime; varying vec3 vWorld; varying float vWave; void main(){vec3 p=position; float w=sin(p.x*.12+uTime*1.1)*.11+cos(p.z*.16-uTime*.8)*.075+sin((p.x+p.z)*.055+uTime*.65)*.09; p.y+=w; vWave=w; vec4 world=modelMatrix*vec4(p,1.0); vWorld=world.xyz; gl_Position=projectionMatrix*viewMatrix*world;}`,fragmentShader:`uniform vec3 uDeep; uniform vec3 uShallow; uniform float uTime; varying vec3 vWorld; varying float vWave; void main(){float bands=sin(vWorld.x*.24+vWorld.z*.17+uTime*1.7)*.5+.5; float fres=pow(1.0-abs(normalize(cross(dFdx(vWorld),dFdy(vWorld))).y),2.0); vec3 c=mix(uDeep,uShallow,clamp(.25+bands*.24+fres*.42,0.0,1.0)); float glint=smoothstep(.94,1.0,sin(vWorld.x*.9+vWorld.z*.7+uTime*2.0)*.5+.5); c+=vec3(.55,.8,.72)*glint*.38; gl_FragColor=vec4(c,.72);}`,side:T.DoubleSide,depthWrite:false});
   const waves=add(waveGeo,waveMat,0,-.57,-35);waves.renderOrder=2;
   // Crescent beach and pale limestone harbor foundations.
@@ -38,7 +39,7 @@ export function buildShamayimHarbor(root,T){
   const promenade=add(new T.TorusGeometry(37,.55,10,120,Math.PI*1.15),gold,0,-.35,-37);promenade.rotation.x=Math.PI/2;promenade.rotation.z=Math.PI*.92;
   // Moon, halo and a field of distant stars.
   const moon=add(new T.SphereGeometry(5.4,48,40),mat(0xffe5ad,.3,.02,{emissive:0x9c6931,emissiveIntensity:.22}),24,28,-74);
-  const moonLight=new T.PointLight(0xffdca0,115,170,1.7);moonLight.position.set(24,26,-67);root.add(moonLight);
+  const moonLight=new T.PointLight(0xffdca0,115,170,1.7);moonLight.position.set(24,26,-67);if(!compact)root.add(moonLight);
   const halo=add(new T.TorusGeometry(7.3,.075,8,100),gold,24,28,-74);halo.rotation.x=.28;halo.rotation.y=.38;
   const starGeo=new T.BufferGeometry(),starPos=[];let seed=811;const rnd=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};for(let i=0;i<520;i++)starPos.push((rnd()-.5)*210,18+rnd()*75,-100-rnd()*95);starGeo.setAttribute('position',new T.Float32BufferAttribute(starPos,3));root.add(new T.Points(starGeo,new T.PointsMaterial({color:0xd9eaff,size:.42,transparent:true,opacity:.82,sizeAttenuation:true})));
   // Harbor city: layered towers, balconies, arches, warm windows and bridges.
@@ -60,7 +61,7 @@ export function buildShamayimHarbor(root,T){
   function boat(x,z,s=1){const g=group(x,-.15,z);const hull=add(new T.CapsuleGeometry(1.3,6.2,5,12),dark,0,0,0,g);hull.rotation.z=Math.PI/2;hull.scale.set(s,.55*s,.9*s);const deck=add(new T.BoxGeometry(5*s,1.2*s,2.6*s),white,0,.7*s,0,g);for(const dx of [-1.2,1.2])add(new T.CylinderGeometry(.08,.1,5*s,8),gold,dx,3*s,0,g);const mast=add(new T.CylinderGeometry(.07,.12,7*s,8),gold,0,4*s,0,g);const sail=add(new T.PlaneGeometry(3*s,4*s),white,.3*s,4.5*s,0,g);sail.rotation.y=-.2;return g;}
   const boats=[boat(-34,-12,.95),boat(32,-22,.78),boat(-5,-4,.55)];
   // Palms with curved trunks, layered fronds and warm ground lanterns.
-  function palm(x,z,h=10){const g=group(x,-.4,z);const trunk=add(new T.CylinderGeometry(.24,.42,h,10),wood,0,h/2,0,g);trunk.rotation.z=-.08;for(let k=0;k<9;k++){const a=k*Math.PI*2/9,fr=add(new T.ConeGeometry(.48,h*.43,7),leaf,Math.cos(a)*1.65,h*.94+Math.sin(a)*.35,Math.sin(a)*1.65,g);fr.scale.set(.8,.2,1.9);fr.rotation.z=Math.cos(a)*-.35;fr.rotation.y=-a;}const lamp=add(new T.SphereGeometry(.34,12,10),mat(0xffc66e,.25,.1,{emissive:0xff9b39,emissiveIntensity:1.7}),0,1.1,0,g);const light=new T.PointLight(0xffb85c,4,10);light.position.set(0,1.3,0);g.add(light);}
+  function palm(x,z,h=10){const g=group(x,-.4,z);const trunk=add(new T.CylinderGeometry(.24,.42,h,10),wood,0,h/2,0,g);trunk.rotation.z=-.08;for(let k=0;k<9;k++){const a=k*Math.PI*2/9,fr=add(new T.ConeGeometry(.48,h*.43,7),leaf,Math.cos(a)*1.65,h*.94+Math.sin(a)*.35,Math.sin(a)*1.65,g);fr.scale.set(.8,.2,1.9);fr.rotation.z=Math.cos(a)*-.35;fr.rotation.y=-a;}const lamp=add(new T.SphereGeometry(.34,12,10),mat(0xffc66e,.25,.1,{emissive:0xff9b39,emissiveIntensity:1.7}),0,1.1,0,g);const light=new T.PointLight(0xffb85c,4,10);light.position.set(0,1.3,0);if(!compact)g.add(light);}
   for(const p of [[-43,8,12],[-34,17,10],[-45,-19,11],[42,8,13],[36,19,10],[46,-17,12],[27,13,9]])palm(...p);
   // Luminous crystalline dolphin companion, built from articulated smooth forms.
   const dolphin=group(11,4,-14);
@@ -75,9 +76,9 @@ export function buildShamayimHarbor(root,T){
   for(let i=0;i<7;i++){const line=add(new T.TorusGeometry(1,.035,6,64),gold,-2.8+i*.9,.15,0,dolphin);line.scale.set(1.1,1.65,.8);line.rotation.y=Math.PI/2;}
   const moteGeometry=new T.IcosahedronGeometry(.095,1),moteMaterial=new T.MeshBasicMaterial({color:0x9deeff}),motesObj=new T.InstancedMesh(moteGeometry,moteMaterial,160),moteDummy=new T.Object3D();for(let i=0;i<160;i++){const a=rnd()*Math.PI*2,r=3+rnd()*8;moteDummy.position.set(Math.cos(a)*r,rnd()*8-2,Math.sin(a)*r-12);const s=.45+rnd()*1.1;moteDummy.scale.setScalar(s);moteDummy.updateMatrix();motesObj.setMatrixAt(i,moteDummy.matrix);}motesObj.instanceMatrix.needsUpdate=true;root.add(motesObj);
   // Reflected light columns and foreground glimmer.
-  const beamMaterial=new T.ShaderMaterial({transparent:true,depthWrite:false,side:T.DoubleSide,uniforms:{uColor:{value:new T.Color(0x72d9e8)},uPulse:{value:0}},vertexShader:'varying vec3 vLocal;void main(){vLocal=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',fragmentShader:'uniform vec3 uColor;uniform float uPulse;varying vec3 vLocal;void main(){float radial=1.0-smoothstep(.04,.42,length(vLocal.xz));float height=abs(vLocal.y)/12.0;float vertical=1.0-smoothstep(.72,1.0,height);float shafts=pow(max(0.0,sin(vLocal.y*1.8+uPulse)*.5+.5),5.0);float alpha=(.018+shafts*.04)*radial*vertical;gl_FragColor=vec4(uColor,alpha);}' });for(let i=0;i<8;i++){const x=-30+i*8;const beam=add(new T.CylinderGeometry(.06,.42,24,16,12,true),beamMaterial,x,11,-51);beam.material.depthWrite=false;}
-  const glows=[];for(const [x,z] of [[-21,-24],[19,-29],[-38,-42],[38,-44]]){const l=new T.PointLight(0x5bcde5,12,28);l.position.set(x,5,z);root.add(l);glows.push(l);}
-  const expansion=buildHarborExpansion(root,T,{quality:window.innerWidth<760?'low':'auto'});
+  const beamMaterial=new T.ShaderMaterial({transparent:true,depthWrite:false,side:T.DoubleSide,uniforms:{uColor:{value:new T.Color(0x72d9e8)},uPulse:{value:0}},vertexShader:'varying vec3 vLocal;void main(){vLocal=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',fragmentShader:'uniform vec3 uColor;uniform float uPulse;varying vec3 vLocal;void main(){float radial=1.0-smoothstep(.04,.42,length(vLocal.xz));float height=abs(vLocal.y)/12.0;float vertical=1.0-smoothstep(.72,1.0,height);float shafts=pow(max(0.0,sin(vLocal.y*1.8+uPulse)*.5+.5),5.0);float alpha=(.018+shafts*.04)*radial*vertical;gl_FragColor=vec4(uColor,alpha);}' });for(let i=0;i<(compact?3:8);i++){const x=-30+i*(compact?22:8);const beam=add(new T.CylinderGeometry(.06,.42,24,16,12,true),beamMaterial,x,11,-51);beam.material.depthWrite=false;}
+  const glows=[];for(const [x,z] of [[-21,-24],[19,-29],[-38,-42],[38,-44]]){const l=new T.PointLight(0x5bcde5,12,28);l.position.set(x,5,z);if(!compact){root.add(l);glows.push(l);}}
+  const expansion=buildHarborExpansion(root,T,{quality:compact?'low':'high'});
   root.userData.harborSystems=expansion.systems;
   root.userData.harborUpdate=(dt,t)=>{expansion.update(dt,t);waveMat.uniforms.uTime.value=t;beamMaterial.uniforms.uPulse.value=t;waves.position.y=-.55+Math.sin(t*.7)*.025;dolphin.position.y=4+Math.sin(t*1.25)*.7;dolphin.position.x=11+Math.sin(t*.32)*1.3;dolphin.rotation.z=Math.sin(t*.8)*.035;tail.rotation.y=Math.sin(t*2.1)*.34;for(let i=0;i<boats.length;i++){boats[i].position.y=-.15+Math.sin(t*.8+i)*.08;boats[i].rotation.z=Math.sin(t*.5+i)*.018;}for(let i=0;i<glows.length;i++)glows[i].intensity=10+Math.sin(t*1.7+i)*3;};
   return {dolphin,water:waves,city,palace};

@@ -9,3 +9,5 @@
 .harbor-preview .tools button{min-height:44px}
 #loading a{color:var(--mint);padding:12px}
 @media(max-width:700px){.harbor-preview .shell{min-height:0}.harbor-preview .preview-controls{bottom:10px;left:8px;right:8px;gap:5px;flex-wrap:wrap}.harbor-preview .preview-controls span{flex-basis:100%}.harbor-preview .preview-controls a{font-size:10px}.harbor-preview .tools{bottom:72px}.harbor-preview .world-title h1{font-size:clamp(26px,7vw,36px)}.harbor-preview .world-title p{font-size:11px;max-width:260px}.harbor-preview .panel{bottom:130px}}
+
+@media(max-width:700px){.harbor-preview #preview-quality{display:none}}

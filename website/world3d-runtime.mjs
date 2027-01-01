@@ -29,3 +29,7 @@ export function resolveWorld3DEntry({search='',saved=null}={}){
   if(harbor)state=enterSemanticWorld(state,'commons');
   return {previewOnly,state};
 }
+
+export function selectWorld3DQuality({previewOnly=false,requestedQuality='auto',compactDevice=false}={}){
+  return compactDevice||(previewOnly&&requestedQuality!=='high')?'lightweight':'high';
+}

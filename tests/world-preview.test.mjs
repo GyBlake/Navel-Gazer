@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {createWorld3DState,createAvatar,resolveWorld3DEntry} from '../app/world3d-runtime.mjs';
+import {createWorld3DState,createAvatar,resolveWorld3DEntry,selectWorld3DQuality} from '../app/world3d-runtime.mjs';
 const read = path => readFile(new URL('../'+path, import.meta.url), 'utf8');
 
 test('website exposes direct Harbor entry and resolves Three.js addon imports', async () => {
@@ -47,4 +47,11 @@ test('public and local surfaces contain identical reviewed world modules and Atl
 test('Harbor development branch alone opts out of Git auto-deployment',async()=>{
   const {git}=JSON.parse(await read('vercel.json'));
   assert.deepEqual(git.deploymentEnabled,{'feat/shamayim-harbor-visual-upgrade-20261220':false});
+});
+
+test('default Harbor preview uses conservative direct rendering, while capable desktops may request high quality',()=>{
+  assert.equal(selectWorld3DQuality({previewOnly:true}),'lightweight');
+  assert.equal(selectWorld3DQuality({previewOnly:true,requestedQuality:'high'}),'high');
+  assert.equal(selectWorld3DQuality({previewOnly:true,requestedQuality:'high',compactDevice:true}),'lightweight');
+  assert.equal(selectWorld3DQuality({}),'high');
 });
