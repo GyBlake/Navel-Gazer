@@ -1,0 +1,13 @@
+# Nexus shared graphics architecture
+Review candidate, not a production release. Source: app/; website/ mirrors it via the sync script.
+## Layering
+1. Canonical nine-world identity: world-runtime.mjs; graphic contracts, profile and budgets: world3d-graphics.mjs.
+2. Shared deterministic rendering environment: world3d-environment.mjs (eight generated realms). The commons retains its authored Shamayim Harbor adapter and manifest assembly. Domain landmarks remain individually authored.
+3. Public procedural companions: world3d-companions.mjs. These visual stand-ins are not approved photoreal meshes or a private character archive. They cannot activate an agent or grant permissions.
+4. world3d.mjs composes scene, tier selection, navigation, post-processing, resource disposal, shared frame observations and CinemaSwarm handoff.
+5. Mirror and context-index validation, node tests and browser verification before any production merge.
+## Graphics rubric
+18 named entries (PBR materials and PBR textures counted separately). Lightweight: instancing, emissive surfaces, PBR standard materials and textures, procedural ridged terrain, foliage, particles, city, multicomponent wave shader, approximate light shafts. Balanced adds clearcoat, planar reflectors, bounded procedural cloud/vapor density sampling, bloom, grading and horizontal highlight streaks. Cinematic additionally enables SSR. Density sampling, light shafts and wave spectra are artistic approximations, not physically accurate simulation, volumetric path tracing, or a calibrated ocean spectrum. Harbor uses its separate authored approximations and profile mapping. Actual quality is device-dependent; quality-gated features are not active on all tiers.
+## Verification
+Open /world3d.html?world=gate&preview=1 or use any canonical region ID (shamayim-harbor aliases commons). Preview is read-only; drag, zoom, domain selection and world-seed download work without changing saved play state. Normal play retains local avatar, agent lifecycle, permissions, ring marketplace, and explicit studio handoff. Low-performance detection chooses lightweight for software rendering or small displays; sustained poor frame observations can decrease resolution. Quality selector is bounded by detected device constraints.
+The runtime reports sampled frame rate, aggregate draw calls, triangles, texture count, coverage and budget in window.nexusRenderQA. This is local telemetry, not a certified GPU benchmark. The authored GLB manifest is still empty; no licensed production character or environment meshes are implied. No private source assets are included. Browser visual QA and physical-device performance need separate observations; cinematic may be too expensive for some devices.

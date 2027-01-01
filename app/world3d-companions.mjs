@@ -1,0 +1,35 @@
+// Public procedural visualization only. Lifecycle and permissions remain in runtime.
+// No private character reference, identity archive or model is included.
+export function buildCompanionEmbodiment(T,profile,{includePtolo=true}={}){
+ const root=new T.Group(),siren=new T.Group(),ptolo=new T.Group();root.name='companion-embodiments';siren.name='siren-embodiment';ptolo.name='ptolo-companion';root.add(siren);if(includePtolo)root.add(ptolo);
+ const detail=profile.id==='lightweight'?10:18;
+ const mat=(color,extra={})=>new T.MeshStandardMaterial({color,roughness:.48,metalness:.05,...extra});
+ const skin=mat(0x805035,{roughness:.8}),hair=mat(0x171722,{roughness:.88}),armor=mat(0x708ba4,{metalness:.68,roughness:.28}),dark=mat(0x142d46,{metalness:.35}),silver=mat(0xc6d6e0,{metalness:.72}),light=mat(0x64dcff,{emissive:0x2dbcf8,emissiveIntensity:1.5}),black=mat(0x16151b),white=mat(0xe3d3c4);
+ function ell(parent,m,x,y,z,a,b,c){const o=new T.Mesh(new T.SphereGeometry(1,detail,Math.max(8,detail-2)),m);o.position.set(x,y,z);o.scale.set(a,b,c);parent.add(o);return o;}
+ function limb(parent,m,a,b,r1,r2){const v=new T.Vector3(...b).sub(new T.Vector3(...a)),o=new T.Mesh(new T.CylinderGeometry(r2,r1,v.length(),detail),m);o.position.copy(new T.Vector3(...a).addScaledVector(v,.5));o.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),v.normalize());parent.add(o);return o;}
+ // Model faces +Z; armor silhouette and locks are a stylized, provisional rig.
+ const torso=new T.Mesh(new T.LatheGeometry([[.22,1.08],[.30,1.16],[.26,1.38],[.32,1.60],[.40,1.79],[.29,1.9],[.14,1.94]].map(p=>new T.Vector2(...p)),detail),dark);siren.add(torso);
+ ell(siren,armor,0,1.67,.09,.34,.32,.18);ell(siren,silver,0,1.34,.025,.24,.18,.16);ell(siren,armor,0,1.12,0,.29,.19,.2);
+ limb(siren,skin,[0,1.86,0],[0,2.07,0],.11,.115);ell(siren,skin,0,2.21,0,.215,.265,.19);
+ ell(siren,hair,0,2.35,-.025,.226,.155,.203);ell(siren,skin,0,2.18,.179,.052,.071,.045);
+ for(const side of [-1,1]){ell(siren,skin,side*.218,2.2,-.005,.035,.075,.043);ell(siren,white,side*.081,2.247,.169,.055,.024,.02);ell(siren,black,side*.081,2.247,.188,.026,.024,.009);ell(siren,hair,side*.078,2.286,.174,.058,.012,.014);ell(siren,silver,side*.227,2.154,.006,.024,.031,.024);}
+ ell(siren,mat(0x713d3f),0,2.108,.172,.065,.017,.014);ell(siren,light,0,2.327,.181,.034,.047,.017);
+ const locks=profile.id==='lightweight'?20:34;
+ for(let i=0;i<locks;i++){const a=i/(locks-1)*Math.PI*1.68+.66,x=Math.cos(a)*.215,z=-Math.abs(Math.sin(a))*.21-.018,h=1.0+(i%5)*.10;const points=[new T.Vector3(x,2.39,z),new T.Vector3(x*1.22,2.02,z-.06),new T.Vector3(x*1.62,1.65,z-.11),new T.Vector3(x*1.36,2.39-h,z-.18)];const curve=new T.CatmullRomCurve3(points);const o=new T.Mesh(new T.TubeGeometry(curve,profile.id==='lightweight'?7:13,.024,5,false),hair);siren.add(o);if(i%4===0){const q=curve.getPoint(.82);ell(siren,silver,q.x,q.y,q.z,.027,.045,.027);}}
+ const arms=[],legs=[];
+ for(const side of [-1,1]){
+ const arm=new T.Group();arm.position.set(side*.35,1.79,0);siren.add(arm);arms.push(arm);ell(arm,armor,side*.046,-.047,0,.13,.145,.115);limb(arm,dark,[side*.08,-.1,0],[side*.13,-.42,0],.086,.07);ell(arm,silver,side*.13,-.43,0,.085,.08,.083);limb(arm,armor,[side*.13,-.43,0],[side*.14,-.73,.035],.088,.056);ell(arm,skin,side*.14,-.79,.036,.067,.11,.044);
+ const leg=new T.Group();leg.position.set(side*.15,1.13,0);siren.add(leg);legs.push(leg);limb(leg,armor,[0,0,0],[side*.025,-.49,.01],.135,.092);ell(leg,dark,side*.025,-.52,.015,.103,.103,.10);limb(leg,dark,[side*.025,-.55,.01],[side*.035,-1.0,0],.092,.067);ell(leg,silver,side*.035,-.97,.075,.09,.115,.17);
+ limb(siren,light,[side*.22,1.82,.14],[side*.10,1.59,.26],.015,.014);limb(siren,light,[side*.10,1.59,.26],[side*.23,1.39,.17],.012,.014);limb(leg,light,[side*.025,-.60,.079],[side*.035,-.9,.065],.012,.009);
+ }
+ ell(siren,light,0,1.73,.27,.044,.06,.024);siren.scale.setScalar(1.42);
+ const crystal=mat(0x55c7e5,{metalness:.45,roughness:.2,emissive:0x054b77,emissiveIntensity:.38}),pale=mat(0xbeeefa,{metalness:.18});
+ ell(ptolo,crystal,0,0,0,.48,.47,1.40);ell(ptolo,pale,0,-.21,.06,.39,.21,1.08);ell(ptolo,crystal,0,-.12,1.15,.18,.18,.52);
+ for(const side of [-1,1]){ell(ptolo,black,side*.408,.09,.65,.045,.047,.047);const fin=ell(ptolo,crystal,side*.53,-.20,.13,.43,.09,.29);fin.rotation.y=side*.35;}
+ const dorsal=ell(ptolo,crystal,0,.45,-.21,.08,.45,.37);dorsal.rotation.x=-.42;
+ const tail=new T.Group();tail.position.z=-1.27;ptolo.add(tail);ell(tail,crystal,0,0,-.37,.16,.14,.45);for(const side of [-1,1]){const f=ell(tail,crystal,side*.30,0,-.65,.42,.075,.23);f.rotation.y=side*.25;}
+ for(let i=0;i<4;i++){const seam=new T.Mesh(new T.TorusGeometry(.38,.016,6,24),light);seam.position.z=-.55+i*.29;ptolo.add(seam);}
+ siren.position.set(4,0,3);ptolo.position.set(6,2.4,2);const target=new T.Vector3();
+ return {root,siren,ptolo,update(dt,t,avatar){if(avatar){target.copy(avatar.position).add(new T.Vector3(3,0,-1.8));const d=target.distanceTo(siren.position);siren.position.lerp(target,Math.min(1,dt*2));if(d>.3)siren.rotation.y=Math.atan2(target.x-siren.position.x,target.z-siren.position.z);for(let i=0;i<2;i++){arms[i].rotation.x=Math.sin(t*7+i*Math.PI)*Math.min(.35,d*.12);legs[i].rotation.x=-arms[i].rotation.x;}}else{siren.rotation.y=.08*Math.sin(t*.6);for(let i=0;i<2;i++)arms[i].rotation.x=.025*Math.sin(t*1.2+i);}
+ ptolo.position.set(siren.position.x+2.6+Math.sin(t*.8)*.45,siren.position.y+2.1+Math.sin(t*1.7)*.28,siren.position.z-.8);ptolo.rotation.y=.6+Math.sin(t*.43)*.25;tail.rotation.x=Math.sin(t*3.3)*.36;}};
+}

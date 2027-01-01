@@ -10,15 +10,16 @@ digraph NexusContextMold {
   "continuity" [label="State, memory and lineage\nPERSIST • 18 files"];
   "agent" [label="Agent identity, gestation and initiative\nHYDRATE • 43 files"];
   "semantic" [label="Mathematics, semantic space and world genome\nMODEL • 14 files"];
-  "world" [label="Playable Nexus and marketplace\nEXECUTE • 27 files"];
-  "assets" [label="World assets, rendering and geometric mold\nASSEMBLE • 25 files"];
+  "world" [label="Playable Nexus and marketplace\nEXECUTE • 29 files"];
+  "assets" [label="World assets, rendering and geometric mold\nASSEMBLE • 31 files"];
   "verification" [label="Veridex and evidence\nVERIFY • 23 files"];
   "handoff" [label="CinemaSwarm and generator interoperability\nHANDOFF • 4 files"];
   "experience" [label="Local assistant, life navigation and visual system\nINTERACT • 14 files"];
   "transport" [label="Local host and transport boundaries\nSERVE • 11 files"];
-  "delivery" [label="Build, QA and release\nDELIVER • 16 files"];
+  "delivery" [label="Build, QA and release\nDELIVER • 17 files"];
   "composition" [label="System composition and API facades\nCOMPOSE • 6 files"];
   origin -> "context" [style=dashed,label="navigation"];
+  "assets" -> "world" [label="2"];
   "composition" -> "agent" [label="3"];
   "composition" -> "context" [label="1"];
   "composition" -> "continuity" [label="9"];
@@ -58,5 +59,5 @@ digraph NexusContextMold {
   "transport" -> "substrate" [label="4"];
   "verification" -> "continuity" [label="2"];
   "verification" -> "substrate" [label="2"];
-  "world" -> "assets" [label="4"];
+  "world" -> "assets" [label="8"];
 }

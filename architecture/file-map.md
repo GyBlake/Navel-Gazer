@@ -2,11 +2,11 @@
 
 Do not edit this view directly. See [Context policy](contexts.json) and [Architecture](README.md).
 
-- **files:** 269
+- **files:** 278
 - **contexts:** 15
 - **workflows:** 5
-- **relations:** 349
-- **exactMirrors:** 15
+- **relations:** 364
+- **exactMirrors:** 18
 - **surfaceVariants:** 3
 
 ## Context and relational architecture · INDEX
@@ -211,6 +211,7 @@ Navigate nine regions, maintain local avatar state, market exchange and bounded 
 | [app/world.css](../app/world.css) | implementation | local-runtime | — |
 | [app/world.html](../app/world.html) | implementation | local-runtime | — |
 | [app/world.mjs](../app/world.mjs) | implementation | local-runtime | — |
+| [app/world3d-companions.mjs](../app/world3d-companions.mjs) | implementation | local-runtime | — |
 | [app/world3d-domains.mjs](../app/world3d-domains.mjs) | implementation | local-runtime | — |
 | [app/world3d-rings.mjs](../app/world3d-rings.mjs) | implementation | local-runtime | — |
 | [app/world3d-runtime.mjs](../app/world3d-runtime.mjs) | implementation | local-runtime | — |
@@ -228,6 +229,7 @@ Navigate nine regions, maintain local avatar state, market exchange and bounded 
 | [website/world.css](../website/world.css) | implementation | public-surface | exact-mirror → app/world.css |
 | [website/world.html](../website/world.html) | implementation | public-surface | exact-mirror → app/world.html |
 | [website/world.mjs](../website/world.mjs) | implementation | public-surface | exact-mirror → app/world.mjs |
+| [website/world3d-companions.mjs](../website/world3d-companions.mjs) | implementation | public-surface | exact-mirror → app/world3d-companions.mjs |
 | [website/world3d-domains.mjs](../website/world3d-domains.mjs) | implementation | public-surface | exact-mirror → app/world3d-domains.mjs |
 | [website/world3d-rings.mjs](../website/world3d-rings.mjs) | implementation | public-surface | exact-mirror → app/world3d-rings.mjs |
 | [website/world3d-runtime.mjs](../website/world3d-runtime.mjs) | implementation | public-surface | exact-mirror → app/world3d-runtime.mjs |
@@ -242,9 +244,12 @@ Validate authored bytes and provenance, assemble scenes and tier graphics qualit
 | Path | Role | Surface | Source alias |
 |---|---|---|---|
 | [app/world3d-assets.mjs](../app/world3d-assets.mjs) | implementation | local-runtime | — |
+| [app/world3d-environment.mjs](../app/world3d-environment.mjs) | implementation | local-runtime | — |
 | [app/world3d-expansion.mjs](../app/world3d-expansion.mjs) | implementation | local-runtime | — |
+| [app/world3d-graphics.mjs](../app/world3d-graphics.mjs) | implementation | local-runtime | — |
 | [app/world3d-shamayim.mjs](../app/world3d-shamayim.mjs) | implementation | local-runtime | — |
 | [assets/worlds/shamayim-harbor/manifest.json](../assets/worlds/shamayim-harbor/manifest.json) | estate | repository | — |
+| [docs/nexus-shared-graphics.md](../docs/nexus-shared-graphics.md) | documentation | repository | — |
 | [docs/nexus-world-asset-pipeline.md](../docs/nexus-world-asset-pipeline.md) | documentation | repository | — |
 | [docs/shamayim-harbor-visual-upgrade.md](../docs/shamayim-harbor-visual-upgrade.md) | documentation | repository | — |
 | [docs/world-asset-pipeline.md](../docs/world-asset-pipeline.md) | documentation | repository | — |
@@ -259,11 +264,14 @@ Validate authored bytes and provenance, assemble scenes and tier graphics qualit
 | [tests/world-asset-estate.test.mjs](../tests/world-asset-estate.test.mjs) | test | verification | — |
 | [tests/world-asset-package.test.mjs](../tests/world-asset-package.test.mjs) | test | verification | — |
 | [tests/world-assets.test.mjs](../tests/world-assets.test.mjs) | test | verification | — |
+| [tests/world3d-graphics.test.mjs](../tests/world3d-graphics.test.mjs) | test | verification | — |
 | [website/assets/worlds/shamayim-harbor/manifest.json](../website/assets/worlds/shamayim-harbor/manifest.json) | implementation | public-surface | exact-mirror → assets/worlds/shamayim-harbor/manifest.json |
 | [website/src/world-assets.mjs](../website/src/world-assets.mjs) | implementation | public-surface | exact-mirror → src/world-assets.mjs |
 | [website/src/world-assets/glb.mjs](../website/src/world-assets/glb.mjs) | implementation | public-surface | exact-mirror → src/world-assets/glb.mjs |
 | [website/world3d-assets.mjs](../website/world3d-assets.mjs) | implementation | public-surface | exact-mirror → app/world3d-assets.mjs |
+| [website/world3d-environment.mjs](../website/world3d-environment.mjs) | implementation | public-surface | exact-mirror → app/world3d-environment.mjs |
 | [website/world3d-expansion.mjs](../website/world3d-expansion.mjs) | implementation | public-surface | exact-mirror → app/world3d-expansion.mjs |
+| [website/world3d-graphics.mjs](../website/world3d-graphics.mjs) | implementation | public-surface | exact-mirror → app/world3d-graphics.mjs |
 | [website/world3d-shamayim.mjs](../website/world3d-shamayim.mjs) | implementation | public-surface | exact-mirror → app/world3d-shamayim.mjs |
 | [worlds/shamayim-harbor/world.manifest.json](../worlds/shamayim-harbor/world.manifest.json) | estate | repository | — |
 
@@ -367,6 +375,7 @@ Reconcile, build, test and release without conflating review candidates with dep
 | [package-lock.json](../package-lock.json) | build-control | repository | — |
 | [package.json](../package.json) | build-control | repository | — |
 | [README.md](../README.md) | guidance | repository | — |
+| [vercel.json](../vercel.json) | implementation | repository | — |
 | [website/index.html](../website/index.html) | implementation | public-surface | — |
 | [website/styles.css](../website/styles.css) | implementation | public-surface | — |
 
