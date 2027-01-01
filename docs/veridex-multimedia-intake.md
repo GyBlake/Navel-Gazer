@@ -2,7 +2,7 @@
 
 ## Intake and receipts
 
-Veridex recognizes common image, audio, video, document, and 3D formats. Browser intake computes SHA-256 fingerprints and metadata exposed by the browser. The local workspace can send the file to the loopback-only analyzer service for semantic analysis. The hosted web preview remains intake-only unless the user opens the local workspace.
+Veridex recognizes common image, audio, video, document, and 3D formats. Browser intake computes SHA-256 fingerprints and metadata exposed by the browser. The browser runs the same canonical receipt engine locally, retaining full digests in exported receipts without sending filenames, fingerprints, or metadata to the hosted receipt API. The local workspace can send the file to the loopback-only analyzer service for semantic analysis. The hosted web preview remains intake-only unless the user opens the local workspace.
 
 Limits: up to 20 files per batch and 100 MB per file. A SHA-256 digest is a content fingerprint, not proof of authorship, authenticity, safety, or correctness.
 
@@ -34,6 +34,10 @@ Hosted analysis is disabled by default. To enable it, set VERIDEX_ANALYZER_PROVI
 - Missing tools, unsupported formats, provider failures, malformed model output, and unavailable models remain UNMEASURED.
 - Model observations are advisory, not proof of authenticity, authorship, malware safety, legal status, or factual correctness.
 - Model confidence is self-reported and is not calibrated.
+
+## Workspace and verification
+
+The root workspace is canonical; the older /veridex/ route directs to it. The receipt API accepts JSON requests of up to 128 KB and imported receipts must supply their original observation timestamp, declared status, and checks. Inconsistent declared statuses are reported rather than silently trusted. Browser intake receipts stay available even if the hosted receipt endpoint is unreachable.
 
 ## Privacy and handling
 

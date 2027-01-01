@@ -3,7 +3,7 @@
 Functional context does not determine temporal precedence. The table lists literal module prerequisites before their consumers. Same-stratum modules are topologically ordered. Tests/build tools are downstream.
 
 - **modules:** 153
-- **observedModuleReferences:** 232
+- **observedModuleReferences:** 233
 - **ordered:** 153
 - **strata:** 8
 - **workflows:** 5
@@ -103,7 +103,7 @@ Functional context does not determine temporal precedence. The table lists liter
 | 91 | P6_ENTRYPOINTS | [bin/nexus-context.mjs](../bin/nexus-context.mjs) | src/context-index.mjs, src/dependency-order.mjs |
 | 92 | P6_ENTRYPOINTS | [bin/nexus.mjs](../bin/nexus.mjs) | src/bootstrap.mjs, src/reference.mjs, src/relationship.mjs, src/state.mjs |
 | 93 | P6_ENTRYPOINTS | [desktop/main.cjs](../desktop/main.cjs) | src/local-app-server.mjs |
-| 94 | P6_ENTRYPOINTS | [veridex.mjs](../veridex.mjs) | src/veridex-media.mjs |
+| 94 | P6_ENTRYPOINTS | [veridex.mjs](../veridex.mjs) | src/veridex-media.mjs, src/veridex.mjs |
 | 95 | P6_ENTRYPOINTS | [veridex/veridex.mjs](../veridex/veridex.mjs) | — |
 | 96 | P6_ENTRYPOINTS | [website/world.mjs](../website/world.mjs) | website/world-runtime.mjs |
 | 97 | P6_ENTRYPOINTS | [website/world3d.mjs](../website/world3d.mjs) | website/world-runtime.mjs, website/world3d-assets.mjs, website/world3d-domains.mjs, website/world3d-rings.mjs, website/world3d-runtime.mjs, website/world3d-shamayim.mjs |

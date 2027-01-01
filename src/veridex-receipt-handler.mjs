@@ -1,6 +1,6 @@
-import { createVerificationReceipt, verifyEvidence, verifyTransition } from './veridex.mjs';
+import { createVerificationReceipt, verifyEvidence, verifyTransition, VERIDEX_STATUS } from './veridex.mjs';
 
-const MAX_BODY_BYTES = 128_000;
+export const MAX_RECEIPT_BODY_BYTES = 128_000;
 const send = (res, status, body) => {
   res.statusCode = status;
   res.setHeader('content-type', 'application/json; charset=utf-8');
@@ -40,7 +40,7 @@ export default async function handler(req, res) {
   try {
     const input = req.body;
     if (!input || typeof input !== 'object' || Array.isArray(input)) return bad(res, 400, 'A JSON object is required.');
-    if (Buffer.byteLength(JSON.stringify(input), 'utf8') > MAX_BODY_BYTES) return bad(res, 413, 'Request exceeds the 128 KB limit.');
+    if (Buffer.byteLength(JSON.stringify(input), 'utf8') > MAX_RECEIPT_BODY_BYTES) return bad(res, 413, 'Request exceeds the 128 KB limit.');
     const { operation, input: payload } = input;
     if (!payload || typeof payload !== 'object' || Array.isArray(payload)) return bad(res, 400, 'Verification input must be a JSON object.');
     if (operation === 'verify-evidence') {
@@ -55,6 +55,10 @@ export default async function handler(req, res) {
     }
     if (operation === 'inspect-receipt') {
       if (payload.schema !== 'veridex.receipt.v1') return bad(res, 400, 'Unsupported receipt schema.');
+      // Imported evidence must provide its own timestamp and declared outcome.
+      // Never synthesize missing provenance or silently accept an unknown status.
+      if (typeof payload.observedAt !== 'string') return bad(res, 400, 'Imported receipt requires observedAt.');
+      if (!Object.values(VERIDEX_STATUS).includes(payload.status)) return bad(res, 400, 'Imported receipt requires a recognized declared status.');
       const canonical = createVerificationReceipt({ subject: payload.subject, observedAt: payload.observedAt, checks: payload.checks });
       return send(res, 200, { receipt: canonical, expectedStatus: canonical.status, declaredStatus: payload.status, statusMatches: payload.status === canonical.status });
     }

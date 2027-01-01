@@ -48,3 +48,12 @@ test("multimodal intake exposes all five media classes and local-only file handl
   assert.match(mediaModule, /Semantic content analysis is not connected/);
   assert.match(script, /operation: "inspect-receipt"/);
 });
+
+test('media intake assembles a canonical local receipt without submitting derived media metadata', () => {
+  const intake = script.slice(script.indexOf('async function inspectMediaFiles('));
+  assert.match(script, /import \{ createVerificationReceipt \} from "\.\/src\/veridex\.mjs"/);
+  assert.match(intake, /createVerificationReceipt\(/);
+  assert.doesNotMatch(intake, /apiRequest\(/);
+  assert.match(intake, /window\.confirm\(/);
+  assert.match(intake, /latestMediaReceipt = null/);
+});

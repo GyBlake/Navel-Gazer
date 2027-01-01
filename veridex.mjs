@@ -1,6 +1,6 @@
+import { createVerificationReceipt } from "./src/veridex.mjs";
 import { classifyMediaFile, mediaEvidenceChecks, VERIDEX_MEDIA_LIMITS } from "./src/veridex-media.mjs";
 const $ = (selector) => document.querySelector(selector);
-const statuses = new Set(["PASS", "FAIL", "UNMEASURED", "BLOCKED", "INCONCLUSIVE"]);
 const receipts = [];
 const statusClass = (value) => String(value || "invalid").toLowerCase();
 
@@ -41,7 +41,9 @@ function render() {
       ? "Engine-computed status is " + receipt.aggregateExpected + "; imported status was " + String(receipt.declaredStatus) + ". The receipt's declared outcome does not match its checks."
       : receipt.imported
         ? "Receipt structure and status aggregation were validated by the Veridex engine. The underlying evidence has not been independently authenticated."
-        : "Receipt returned by the live Veridex engine.";
+        : receipt.localMedia
+          ? "Receipt assembled locally by the shared Veridex engine. File bytes, fingerprints, names, and metadata were not sent to the hosted receipt API."
+          : "Receipt returned by the live Veridex engine.";
     node.querySelector(".receipt-summary").textContent = summary;
     node.querySelector(".check-total").textContent = receipt.checks.length + " checks";
     const checksNode = node.querySelector(".checks");
@@ -70,7 +72,8 @@ async function apiRequest(body) {
   const response = await fetch("/api/veridex", {
     method: "POST",
     headers: { "content-type": "application/json" },
-    body: encoded
+    body: encoded,
+    signal: AbortSignal.timeout(15000)
   });
   const data = await response.json().catch(() => ({}));
   if (!response.ok) throw new Error(data.error || "Veridex API request failed.");
@@ -179,7 +182,7 @@ runButton.addEventListener("click", async () => {
 });
 
 const mode = $(".mode");
-fetch("/api/veridex?selftest=1")
+fetch("/api/veridex?selftest=1", { signal: AbortSignal.timeout(10000) })
   .then((response) => {
     if (!response.ok) throw new Error("Engine health request failed.");
     return response.json();
@@ -204,18 +207,32 @@ const mediaDrop = $("#media-dropzone");
 const mediaAssets = $("#media-assets");
 const mediaNotice = $("#media-notice");
 let latestMediaReceipt = null;
+let mediaBusy = false;
+const localWorkspace = ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname);
+const analyzerStatus = localWorkspace
+  ? fetch("/api/analyzer-status", { signal: AbortSignal.timeout(5000) }).then(response => {
+    if (!response.ok) throw new Error("Local analyzer status unavailable.");
+    return response.json();
+  }).catch(() => null)
+  : Promise.resolve(null);
 
-if (["localhost", "127.0.0.1", "[::1]"].includes(location.hostname)) {
-  fetch("/api/analyzer-status").then(response => response.json()).then(status => {
+if (localWorkspace) {
+  analyzerStatus.then(status => {
+    if (!status) {
+      mediaNotice.textContent = "Local analyzer status unavailable. Browser fingerprinting is still available.";
+      return;
+    }
     if (status.provider === "ollama") {
       const modelReady = (status.models || []).some(model => model === status.selectedModel || model.startsWith(status.selectedModel + ":"));
       mediaNotice.textContent = status.localRuntimeAvailable
         ? (modelReady ? "Local Ollama connected · " + status.selectedModel + ". Files stay on this device." : "Ollama is running, but " + status.selectedModel + " is not installed. Pull the model to enable semantic analysis.")
         : "Local Ollama is not running. Fingerprinting is available; semantic analysis remains UNMEASURED until the local model runtime is started.";
+    } else if (status.provider === "openai-compatible" && status.hostedEnabled) {
+      mediaNotice.textContent = "Hosted analysis is configured. You will be asked before prepared evidence is sent off this device.";
     } else {
-      mediaNotice.textContent = "Hosted analysis is explicitly enabled for this local workspace. Prepared evidence may leave this device.";
+      mediaNotice.textContent = "No analyzer is enabled. Browser fingerprinting remains available.";
     }
-  }).catch(() => {});
+  });
 }
 
 function formatBytes(bytes) {
@@ -315,6 +332,17 @@ function renderMediaAssets(assets) {
 }
 async function processMediaFiles(fileList) {
   const files = [...fileList];
+  if (!files.length || mediaBusy) return;
+  mediaBusy = true;
+  $("#choose-media").disabled = true;
+  try { await inspectMediaFiles(files); }
+  finally {
+    mediaBusy = false;
+    $("#choose-media").disabled = false;
+  }
+}
+
+async function inspectMediaFiles(files) {
   if (!files.length) return;
   if (files.length > VERIDEX_MEDIA_LIMITS.maxFiles) {
     mediaNotice.textContent = "Selection rejected: choose no more than " + VERIDEX_MEDIA_LIMITS.maxFiles + " files at a time.";
@@ -328,6 +356,13 @@ async function processMediaFiles(fileList) {
   if (!globalThis.crypto?.subtle) {
     mediaNotice.textContent = "Secure browser hashing is unavailable. Open Veridex in a secure browser context and try again.";
     return;
+  }
+  latestMediaReceipt = null;
+  if ($("#download-media-receipt")) $("#download-media-receipt").disabled = true;
+  const status = await analyzerStatus;
+  let analyzeLocally = localWorkspace && status?.provider === "ollama" && status.localRuntimeAvailable;
+  if (localWorkspace && status?.provider === "openai-compatible" && status.hostedEnabled) {
+    analyzeLocally = window.confirm("Hosted analysis will send prepared text or images from this selected batch to the configured external provider. Continue? Cancel keeps evidence in browser-only intake.");
   }
   const assets = [];
   const checks = [];
@@ -345,7 +380,7 @@ async function processMediaFiles(fileList) {
         extension: classification.extension, sha256: digest, metadata
       };
       let semanticAnalysis = null;
-      if (["localhost", "127.0.0.1", "[::1]"].includes(location.hostname)) {
+      if (analyzeLocally && classification.recognized && file.size > 0) {
         try {
           const response = await fetch("/api/analyze", {
             method: "POST",
@@ -355,7 +390,8 @@ async function processMediaFiles(fileList) {
               "x-veridex-mime": file.type || "",
               "x-veridex-modality": classification.modality
             },
-            body: file
+            body: file,
+            signal: AbortSignal.timeout(240000)
           });
           const payload = await response.json().catch(() => ({}));
           if (!response.ok) throw new Error(payload.error || "Local analyzer request failed.");
@@ -384,25 +420,22 @@ async function processMediaFiles(fileList) {
     mediaNotice.textContent = "No file could be inspected.";
     return;
   }
-  const precedence = ["FAIL", "BLOCKED", "INCONCLUSIVE", "UNMEASURED"];
-  const status = precedence.find(value => checks.some(check => check.status === value)) || "PASS";
-  const receipt = {
-    schema: "veridex.receipt.v1",
-    subject: "Multimedia intake · " + assets.length + " asset" + (assets.length === 1 ? "" : "s"),
-    observedAt: new Date().toISOString(), status, checks
-  };
   try {
-    const verified = await apiRequest({ operation: "inspect-receipt", input: receipt });
-    latestMediaReceipt = verified.receipt;
-    receipts.unshift({ ...verified.receipt, aggregateMatch: verified.statusMatches, imported: false });
+    // Execute the same canonical receipt engine in the browser. No filename,
+    // digest, metadata or model observation is posted to the hosted API.
+    const receipt = createVerificationReceipt({
+      subject: "Multimedia intake · " + assets.length + " asset" + (assets.length === 1 ? "" : "s"),
+      checks
+    });
+    latestMediaReceipt = receipt;
+    receipts.unshift({ ...receipt, localMedia: true });
     render();
     renderMediaAssets(assets);
     const semanticChecks = checks.filter(check => check.id.startsWith("content-"));
     const analyzed = semanticChecks.filter(check => check.status === "INCONCLUSIVE").length;
     const unmeasured = semanticChecks.filter(check => check.status === "UNMEASURED").length;
-    const localMode = ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname);
-    mediaNotice.textContent = assets.length + " asset(s) fingerprinted locally. Veridex generated a " + verified.receipt.status + " receipt. " +
-      (localMode ? analyzed + " AI analysis result(s) are INCONCLUSIVE; " + unmeasured + " remain UNMEASURED. Model output is advisory." : "Open the local workspace to run private semantic analysis. No media was sent to a hosted analyzer.");
+    mediaNotice.textContent = assets.length + " asset(s) fingerprinted locally. Veridex generated a " + receipt.status + " local receipt. " +
+      (localWorkspace ? analyzed + " AI analysis result(s) are INCONCLUSIVE; " + unmeasured + " remain UNMEASURED. Model output is advisory." : "Open the local workspace for private semantic analysis. No file or receipt metadata was sent to the hosted engine.");
     if (!$("#download-media-receipt")) {
       const button = document.createElement("button");
       button.id = "download-media-receipt";
@@ -421,8 +454,9 @@ async function processMediaFiles(fileList) {
       });
       mediaNotice.insertAdjacentElement("afterend", button);
     }
+    $("#download-media-receipt").disabled = false;
   } catch (error) {
-    mediaNotice.textContent = "Files were fingerprinted locally, but the Veridex receipt engine could not validate the intake receipt: " + error.message;
+    mediaNotice.textContent = "Files were fingerprinted locally, but the local receipt engine could not assemble the intake receipt: " + error.message;
     renderMediaAssets(assets);
   }
 }
