@@ -312,14 +312,20 @@
         "import",
         "production",
         "studio",
-        "interop"
+        "interop",
+        "noosphere",
+        "objective",
+        "deliverable",
+        "production-cycle"
       ],
       "patterns": [
-        "^adapters/cinema-swarm/.*$|^docs/cinema-swarm-world-seed-adapter[.]md$|^tests/(cinema-swarm-world-seed|world3d-cinemaswarm-launch)[.]test[.]mjs$"
+        "^adapters/cinema-swarm/.*$|^docs/cinema-swarm-world-seed-adapter[.]md$|^tests/(cinema-swarm-world-seed|world3d-cinemaswarm-launch)[.]test[.]mjs$",
+        "^src/cross-domain-cycle[.]mjs$|^bin/nexus-cycle[.]mjs$|^tests/cross-domain-cycle[.]test[.]mjs$|^docs/noosphere-production-cycle[.]md$"
       ],
       "entrypoints": [
         "adapters/cinema-swarm/world-seed.mjs",
-        "tests/world3d-cinemaswarm-launch.test.mjs"
+        "tests/world3d-cinemaswarm-launch.test.mjs",
+        "bin/nexus-cycle.mjs"
       ]
     },
     {
@@ -884,6 +890,70 @@
       "feedback": {
         "from": "REVIEW_RELEASE",
         "to": "ORIENT",
+        "mode": "next-revision"
+      }
+    },
+    {
+      "id": "noosphere-cycle",
+      "description": "Bounded objective, authorized proposal, actual CinemaSwarm assembly, Veridex technical audit, durable knowledge return; market and release remain independently gated.",
+      "stages": [
+        {
+          "id": "OBJECTIVE",
+          "contexts": [
+            "governance",
+            "context"
+          ],
+          "requires": [],
+          "produces": "Explicit scoped objective and measurable acceptance criteria"
+        },
+        {
+          "id": "AUTHORIZE",
+          "contexts": [
+            "relationship",
+            "agent"
+          ],
+          "requires": [
+            "OBJECTIVE"
+          ],
+          "produces": "Host authorization and durable proposal receipt"
+        },
+        {
+          "id": "PRODUCE",
+          "contexts": [
+            "handoff",
+            "assets"
+          ],
+          "requires": [
+            "AUTHORIZE"
+          ],
+          "produces": "Versioned seed, canonical Studio import, storyboard and CinemaSwarm MP4"
+        },
+        {
+          "id": "VERIFY",
+          "contexts": [
+            "verification"
+          ],
+          "requires": [
+            "PRODUCE"
+          ],
+          "produces": "Independent technical measurements and artifact-bound Veridex receipt"
+        },
+        {
+          "id": "RETURN",
+          "contexts": [
+            "continuity",
+            "semantic",
+            "handoff"
+          ],
+          "requires": [
+            "VERIFY"
+          ],
+          "produces": "Durable knowledge event, source lineage, pending contribution and local seal"
+        }
+      ],
+      "feedback": {
+        "from": "RETURN",
+        "to": "OBJECTIVE",
         "mode": "next-revision"
       }
     }

@@ -1,0 +1,40 @@
+name: Noosphere cross-domain cycle
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  local-pilot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          path: nexus
+      - uses: actions/checkout@v5
+        with:
+          repository: GyBlake/CinemaSwarm
+          ref: a2858475d02a8e844513fd5a2ef16c1ef9f04d7a
+          path: cinema
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Install local media tools
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-dejavu-core
+      - name: Run and independently inspect the local closed cycle
+        working-directory: nexus
+        run: |
+          set -eu
+          dir="$RUNNER_TEMP/noosphere-pilot"
+          node bin/nexus-cycle.mjs run ../cinema "$dir" --authorize-local
+          node bin/nexus-cycle.mjs inspect "$dir"
+          if node bin/nexus-cycle.mjs run ../cinema "$dir" --authorize-local; then
+            echo "Duplicate execution unexpectedly accepted"; exit 1
+          fi
+          node bin/nexus-cycle.mjs inspect "$dir"
+          printf tamper >> "$dir/noosphere.mp4"
+          if node bin/nexus-cycle.mjs inspect "$dir"; then
+            echo "Tampered media unexpectedly accepted"; exit 1
+          fi
