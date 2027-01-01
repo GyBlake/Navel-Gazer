@@ -17,3 +17,19 @@ export function createWorld3DState({avatar=null,agent=createAgentProfileState(),
 export function enterSemanticWorld(s,id,now=new Date().toISOString()){if(!byId.has(id))throw new TypeError('Unknown region');if(id===s.currentRegionId)return s;const history=[...s.worldHistory,{from:s.currentRegionId,to:id,at:now,worldId:'nexus-world:'+id}],agent=Object.freeze({...s.agent,primaryDomain:id});return{...s,agent,currentRegionId:id,worldHistory:history,revision:s.revision+1,worldSeed:createCinemaSwarmWorldSeed(byId.get(id),{agent,revision:history.length+1,now})};}
 export function regionById(id){return byId.get(id)||REGIONS[0];}
 export {REGIONS};
+
+// A preview is a fresh, non-persistent view of the Harbor. Never mutate saved
+// identities, permissions, or the frozen agent returned by the constructor.
+export function resolveWorld3DEntry({search='',saved=null}={}){
+  const query=new URLSearchParams(search);
+  const previewOnly=query.get('preview')==='1';
+  const harbor=previewOnly||['shamayim-harbor','commons'].includes(query.get('world'));
+  const valid=saved?.schema===WORLD3D_SCHEMA&&saved.agent&&byId.has(saved.currentRegionId)&&Array.isArray(saved.worldHistory);
+  let state=!previewOnly&&valid?saved:createWorld3DState();
+  if(harbor)state=enterSemanticWorld(state,'commons');
+  return {previewOnly,state};
+}
+
+export function selectWorld3DQuality({previewOnly=false,requestedQuality='auto',compactDevice=false}={}){
+  return compactDevice||(previewOnly&&requestedQuality!=='high')?'lightweight':'high';
+}
