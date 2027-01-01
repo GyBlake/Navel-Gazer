@@ -1,33 +1,50 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-
+import {createWorld3DState,createAvatar,resolveWorld3DEntry} from '../app/world3d-runtime.mjs';
 const read = path => readFile(new URL('../'+path, import.meta.url), 'utf8');
 
-test('website exposes a direct Shamayim Harbor entry point', async () => {
-  const [landing, page] = await Promise.all([read('website/index.html'), read('website/world3d.html')]);
-  assert.match(landing, /\/world3d\.html\?world=shamayim-harbor&amp;preview=1/);
-  assert.match(page, /<title>Shamayim Harbor \| Nexus World<\/title>/);
-  assert.match(page, /href="\/world3d\.css"/);
-  assert.match(page, /src="\/world3d\.mjs"/);
+test('website exposes direct Harbor entry and resolves Three.js addon imports', async () => {
+  const [landing,page] = await Promise.all([read('website/index.html'),read('app/world3d.html')]);
+  assert.match(landing,/\/world3d\.html\?world=shamayim-harbor&amp;preview=1/);
+  assert.match(page, /<script type="importmap">/);
+  assert.match(page, /"three":"https:\/\/cdn\.jsdelivr\.net\/npm\/three@0\.180\.0\/build\/three\.module\.js"/);
+  assert.match(page, /import\('\/world3d\.mjs'\)\.catch/);
+  assert.match(page, /href="\/world\.html"/);
 });
 
-test('direct preview opens Harbor without requiring or following a saved avatar', async () => {
-  const runtime = await read('website/world3d.mjs');
-  assert.match(runtime, /\['shamayim-harbor','commons'\]/);
-  assert.match(runtime, /previewOnly=new URLSearchParams\(location\.search\)\.get\('preview'\)==='1'/);
-  assert.match(runtime, /if\(state\.avatar&&!previewOnly\)avatarMesh\(\)/);
-  assert.match(runtime, /if\(!avatar\|\|previewOnly\)return;/);
-  assert.match(runtime, /if\(previewOnly\)\{camera\.position\.set\(0,10,28\);camera\.lookAt\(0,5,-38\);\}/);
-  assert.match(runtime, /hidden=Boolean\(state\.avatar\)\|\|previewOnly/);
+test('fresh preview enters Harbor without mutating the frozen agent or requiring an avatar', () => {
+  const {previewOnly,state}=resolveWorld3DEntry({search:'?world=shamayim-harbor&preview=1'});
+  assert.equal(previewOnly,true);
+  assert.equal(state.currentRegionId,'commons');
+  assert.equal(state.agent.primaryDomain,'commons');
+  assert.equal(state.avatar,null);
+  assert.ok(Object.isFrozen(state.agent));
 });
 
-test('website preview bundles every runtime module it imports', async () => {
-  const names = ['world3d-shamayim.mjs', 'world-runtime.mjs', 'world3d-runtime.mjs'];
-  for (const name of names) {
-    const [app, website] = await Promise.all([read('app/'+name), read('website/'+name)]);
-    assert.equal(website, app, name+' must be the same reviewed runtime module');
-  }
-  const runtime = await read('website/world3d.mjs');
-  for (const name of names) assert.ok(runtime.includes("'./"+name+"'"), 'missing '+name+' import');
+test('preview ignores saved identity and leaves it byte-for-byte unchanged', () => {
+  const saved=createWorld3DState({avatar:createAvatar({name:'Existing visitor'})});
+  const before=JSON.stringify(saved);
+  const {state}=resolveWorld3DEntry({search:'?world=shamayim-harbor&preview=1',saved});
+  assert.equal(state.avatar,null);
+  assert.equal(state.currentRegionId,'commons');
+  assert.equal(JSON.stringify(saved),before);
+  assert.equal(resolveWorld3DEntry({search:'',saved}).state,saved);
+  assert.equal(resolveWorld3DEntry({search:'?world=shamayim-harbor',saved}).state.avatar,saved.avatar);
+});
+
+test('public and local surfaces contain identical reviewed world modules and Atlas',async()=>{
+  const names=['world3d.html','world3d.css','world3d.mjs','world3d-shamayim.mjs','world3d-expansion.mjs','world-runtime.mjs','world3d-runtime.mjs','world.html','world.mjs','world.css'];
+  for(const name of names)assert.equal(await read('website/'+name),await read('app/'+name),name);
+  const runtime=await read('app/world3d.mjs');
+  assert.match(runtime,/function save\(\)\{if\(previewOnly\)return;/);
+  assert.match(runtime,/if\(state\.avatar&&!previewOnly\)avatarMesh\(\)/);
+  assert.match(runtime,/hidden=Boolean\(state\.avatar\)\|\|previewOnly/);
+  assert.match(runtime,/SSRPass/);
+  assert.match(await read('app/world3d-shamayim.mjs'),/world3d-expansion\.mjs/);
+});
+
+test('Harbor development branch alone opts out of Git auto-deployment',async()=>{
+  const {git}=JSON.parse(await read('vercel.json'));
+  assert.deepEqual(git.deploymentEnabled,{'feat/shamayim-harbor-visual-upgrade-20261220':false});
 });
