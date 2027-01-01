@@ -109,10 +109,10 @@ test('Nexus entry points serve all integrated 3D modules and keep private source
   const world=await fetch(base+'/world3d.html');assert.equal(world.status,200);
   assert.match(world.headers.get('content-security-policy'),/script-src 'self' 'sha256-/);
   assert.doesNotMatch(world.headers.get('content-security-policy'),/unsafe-inline|jsdelivr/);
-  for(const route of ['/world3d.mjs','/world3d-shamayim.mjs','/world3d-domains.mjs','/world3d-expansion.mjs','/world3d-rings.mjs','/world3d-assets.mjs','/world3d-runtime.mjs','/src/world-assets.mjs','/src/world-assets/glb.mjs']){
+  for(const route of ['/world3d.mjs','/world3d-shamayim.mjs','/world3d-domains.mjs','/world3d-expansion.mjs','/world3d-rings.mjs','/world3d-assets.mjs','/world3d-graphics.mjs','/world3d-environment.mjs','/world3d-companions.mjs','/world3d-art.mjs','/world3d-private-companion.mjs','/world3d-runtime.mjs','/src/world-assets.mjs','/src/world-assets/glb.mjs']){
    const response=await fetch(base+route);assert.equal(response.status,200,route);assert.match(response.headers.get('content-type'),/javascript/);
   }
-  const manifest=await fetch(base+'/assets/worlds/shamayim-harbor/manifest.json');assert.equal(manifest.status,200);assert.equal((await manifest.json()).worldId,'shamayim-harbor');
+  for(const worldId of ['gate','agora','forge','market','archive','athenaeum','observatory','shamayim-harbor','workshop']){const manifest=await fetch(base+'/assets/worlds/'+worldId+'/manifest.json');assert.equal(manifest.status,200);const m=await manifest.json();assert.equal(m.worldId,worldId);const glb=await fetch(base+m.assets[0].uri);assert.equal(glb.status,200);assert.equal(glb.headers.get('content-type'),'model/gltf-binary');assert.equal(new DataView(await glb.arrayBuffer()).getUint32(0,true),0x46546c67);}
   for(const route of ['/src/memory.mjs','/package.json','/vendor/three/package.json','/assets/worlds/shamayim-harbor/../private.json','/vendor/three/build/does-not-exist.js'])assert.equal((await fetch(base+route)).status,404,route);
  });
 });

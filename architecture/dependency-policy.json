@@ -25,7 +25,7 @@
     {
       "id": "P4_ADAPTERS",
       "purpose": "Adapters translate host, provider, renderer and cross-generator protocols; shared receipt handler precedes both transport entry points.",
-      "patterns": ["^src/(filesystem|http|ipc|cli-anything-bridge|ollama|veridex-preprocessors|veridex-analyzers|veridex-receipt-handler)[.]mjs$", "^adapters/.*[.]mjs$", "^(app|website)/world3d-(assets|domains|shamayim|expansion|environment|companions)[.]mjs$"]
+      "patterns": ["^src/(filesystem|http|ipc|cli-anything-bridge|ollama|veridex-preprocessors|veridex-analyzers|veridex-receipt-handler)[.]mjs$", "^adapters/.*[.]mjs$", "^(app|website)/world3d-(assets|domains|shamayim|expansion|environment|companions|art|private-companion)[.]mjs$"]
     },
     {
       "id": "P5_COMPOSITION",

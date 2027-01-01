@@ -1,0 +1,56 @@
+{
+  "schema": "nexus.world-assets.v1",
+  "worldId": "gate",
+  "revision": 2,
+  "units": "meters",
+  "coordinateSystem": "right-handed-y-up",
+  "budgets": {
+    "maxTriangles": 60000,
+    "maxTextureDimension": 1024,
+    "maxAssets": 8
+  },
+  "assets": [
+    {
+      "id": "gate-signature-landmark",
+      "kind": "environment",
+      "format": "glb",
+      "uri": "/assets/worlds/gate/signature-landmark.glb",
+      "license": {
+        "spdx": "Apache-2.0",
+        "source": "scripts/compile-nexus-landmarks.mjs",
+        "author": "Navel-Gazer contributors",
+        "attribution": "Original Nexus landmark geometry, repository Apache-2.0 license"
+      },
+      "provenance": {
+        "origin": "Authored procedural hard-surface geometry; no external assets",
+        "createdAt": "2027-01-01T00:00:00.000Z",
+        "sha256": "ae866b6bc35b4e2a9c3f07eda994adb4ee4c7f835ec6528dd343308643531400"
+      },
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "quality": {
+        "triangles": 6144,
+        "maxTextureDimension": 0
+      }
+    }
+  ],
+  "scene": {
+    "assembly": "verified-asset-with-procedural-fallback",
+    "visualCanon": "monolith"
+  }
+}

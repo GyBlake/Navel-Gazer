@@ -4,7 +4,7 @@
     "id": "nexus-world:commons",
     "name": "Shamayim Harbor",
     "domainId": "commons",
-    "revision": 3,
+    "revision": 4,
     "units": "meters",
     "coordinateSystem": "right-handed-y-up",
     "spawn": {
@@ -13,7 +13,26 @@
       "z": 13
     }
   },
-  "assets": [],
+  "assets": [
+    {
+      "id": "commons-signature-landmark",
+      "format": "glb",
+      "uri": "/assets/worlds/shamayim-harbor/signature-landmark.glb",
+      "sha256": "8a0a405764ba54e4e3c5c5cc3f4dd19212c487a46ea365638a2041f7291f1912",
+      "license": {
+        "spdx": "Apache-2.0",
+        "source": "scripts/compile-nexus-landmarks.mjs",
+        "author": "Navel-Gazer contributors",
+        "attribution": "Original Nexus landmark geometry, repository Apache-2.0 license"
+      },
+      "provenance": {
+        "source": "Authored procedural hard-surface geometry; no external assets",
+        "creator": "Navel-Gazer contributors",
+        "createdAt": "2027-01-01T00:00:00.000Z"
+      },
+      "triangleCount": 11792
+    }
+  ],
   "placements": [
     {
       "id": "harbor-water",
@@ -169,6 +188,38 @@
       },
       "quality": {
         "triangleBudget": 6000
+      }
+    },
+    {
+      "id": "commons-signature-landmark",
+      "kind": "architecture",
+      "assetId": "commons-signature-landmark",
+      "transform": {
+        "position": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "scale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        }
+      },
+      "quality": {
+        "triangleBudget": 11792
+      },
+      "proceduralFallback": {
+        "factory": "harbor-promenade",
+        "parameters": {
+          "domainId": "commons",
+          "architecture": "harbor"
+        }
       }
     }
   ],

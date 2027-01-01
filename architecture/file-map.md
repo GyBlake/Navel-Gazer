@@ -2,11 +2,11 @@
 
 Do not edit this view directly. See [Context policy](contexts.json) and [Architecture](README.md).
 
-- **files:** 278
+- **files:** 327
 - **contexts:** 15
 - **workflows:** 5
-- **relations:** 364
-- **exactMirrors:** 18
+- **relations:** 403
+- **exactMirrors:** 37
 - **surfaceVariants:** 3
 
 ## Context and relational architecture · INDEX
@@ -243,17 +243,38 @@ Validate authored bytes and provenance, assemble scenes and tier graphics qualit
 
 | Path | Role | Surface | Source alias |
 |---|---|---|---|
+| [app/world3d-art.mjs](../app/world3d-art.mjs) | implementation | local-runtime | — |
 | [app/world3d-assets.mjs](../app/world3d-assets.mjs) | implementation | local-runtime | — |
 | [app/world3d-environment.mjs](../app/world3d-environment.mjs) | implementation | local-runtime | — |
 | [app/world3d-expansion.mjs](../app/world3d-expansion.mjs) | implementation | local-runtime | — |
 | [app/world3d-graphics.mjs](../app/world3d-graphics.mjs) | implementation | local-runtime | — |
+| [app/world3d-private-companion.mjs](../app/world3d-private-companion.mjs) | implementation | local-runtime | — |
 | [app/world3d-shamayim.mjs](../app/world3d-shamayim.mjs) | implementation | local-runtime | — |
+| [assets/worlds/agora/manifest.json](../assets/worlds/agora/manifest.json) | estate | repository | — |
+| [assets/worlds/agora/signature-landmark.glb](../assets/worlds/agora/signature-landmark.glb) | estate | repository | — |
+| [assets/worlds/archive/manifest.json](../assets/worlds/archive/manifest.json) | estate | repository | — |
+| [assets/worlds/archive/signature-landmark.glb](../assets/worlds/archive/signature-landmark.glb) | estate | repository | — |
+| [assets/worlds/athenaeum/manifest.json](../assets/worlds/athenaeum/manifest.json) | estate | repository | — |
+| [assets/worlds/athenaeum/signature-landmark.glb](../assets/worlds/athenaeum/signature-landmark.glb) | estate | repository | — |
+| [assets/worlds/forge/manifest.json](../assets/worlds/forge/manifest.json) | estate | repository | — |
+| [assets/worlds/forge/signature-landmark.glb](../assets/worlds/forge/signature-landmark.glb) | estate | repository | — |
+| [assets/worlds/gate/manifest.json](../assets/worlds/gate/manifest.json) | estate | repository | — |
+| [assets/worlds/gate/signature-landmark.glb](../assets/worlds/gate/signature-landmark.glb) | estate | repository | — |
+| [assets/worlds/market/manifest.json](../assets/worlds/market/manifest.json) | estate | repository | — |
+| [assets/worlds/market/signature-landmark.glb](../assets/worlds/market/signature-landmark.glb) | estate | repository | — |
+| [assets/worlds/observatory/manifest.json](../assets/worlds/observatory/manifest.json) | estate | repository | — |
+| [assets/worlds/observatory/signature-landmark.glb](../assets/worlds/observatory/signature-landmark.glb) | estate | repository | — |
 | [assets/worlds/shamayim-harbor/manifest.json](../assets/worlds/shamayim-harbor/manifest.json) | estate | repository | — |
+| [assets/worlds/shamayim-harbor/signature-landmark.glb](../assets/worlds/shamayim-harbor/signature-landmark.glb) | estate | repository | — |
+| [assets/worlds/workshop/manifest.json](../assets/worlds/workshop/manifest.json) | estate | repository | — |
+| [assets/worlds/workshop/signature-landmark.glb](../assets/worlds/workshop/signature-landmark.glb) | estate | repository | — |
+| [docs/nexus-cinematic-estate.md](../docs/nexus-cinematic-estate.md) | documentation | repository | — |
 | [docs/nexus-shared-graphics.md](../docs/nexus-shared-graphics.md) | documentation | repository | — |
 | [docs/nexus-world-asset-pipeline.md](../docs/nexus-world-asset-pipeline.md) | documentation | repository | — |
 | [docs/shamayim-harbor-visual-upgrade.md](../docs/shamayim-harbor-visual-upgrade.md) | documentation | repository | — |
 | [docs/world-asset-pipeline.md](../docs/world-asset-pipeline.md) | documentation | repository | — |
 | [schemas/nexus-world-assets-v1.schema.json](../schemas/nexus-world-assets-v1.schema.json) | contract | repository | — |
+| [scripts/compile-nexus-landmarks.mjs](../scripts/compile-nexus-landmarks.mjs) | build-control | repository | — |
 | [scripts/sync-nexus-preview.mjs](../scripts/sync-nexus-preview.mjs) | build-control | repository | — |
 | [scripts/validate-world-assets.mjs](../scripts/validate-world-assets.mjs) | build-control | repository | — |
 | [src/world-assets.mjs](../src/world-assets.mjs) | implementation | local-runtime | — |
@@ -261,19 +282,47 @@ Validate authored bytes and provenance, assemble scenes and tier graphics qualit
 | [src/world-assets/glb.mjs](../src/world-assets/glb.mjs) | implementation | local-runtime | — |
 | [src/world-assets/manifest.mjs](../src/world-assets/manifest.mjs) | implementation | local-runtime | — |
 | [src/world-assets/package.mjs](../src/world-assets/package.mjs) | implementation | local-runtime | — |
+| [tests/nexus-cinematic-estate.test.mjs](../tests/nexus-cinematic-estate.test.mjs) | test | verification | — |
 | [tests/world-asset-estate.test.mjs](../tests/world-asset-estate.test.mjs) | test | verification | — |
 | [tests/world-asset-package.test.mjs](../tests/world-asset-package.test.mjs) | test | verification | — |
 | [tests/world-assets.test.mjs](../tests/world-assets.test.mjs) | test | verification | — |
 | [tests/world3d-graphics.test.mjs](../tests/world3d-graphics.test.mjs) | test | verification | — |
+| [website/assets/worlds/agora/manifest.json](../website/assets/worlds/agora/manifest.json) | implementation | public-surface | exact-mirror → assets/worlds/agora/manifest.json |
+| [website/assets/worlds/agora/signature-landmark.glb](../website/assets/worlds/agora/signature-landmark.glb) | implementation | public-surface | exact-mirror → assets/worlds/agora/signature-landmark.glb |
+| [website/assets/worlds/archive/manifest.json](../website/assets/worlds/archive/manifest.json) | implementation | public-surface | exact-mirror → assets/worlds/archive/manifest.json |
+| [website/assets/worlds/archive/signature-landmark.glb](../website/assets/worlds/archive/signature-landmark.glb) | implementation | public-surface | exact-mirror → assets/worlds/archive/signature-landmark.glb |
+| [website/assets/worlds/athenaeum/manifest.json](../website/assets/worlds/athenaeum/manifest.json) | implementation | public-surface | exact-mirror → assets/worlds/athenaeum/manifest.json |
+| [website/assets/worlds/athenaeum/signature-landmark.glb](../website/assets/worlds/athenaeum/signature-landmark.glb) | implementation | public-surface | exact-mirror → assets/worlds/athenaeum/signature-landmark.glb |
+| [website/assets/worlds/forge/manifest.json](../website/assets/worlds/forge/manifest.json) | implementation | public-surface | exact-mirror → assets/worlds/forge/manifest.json |
+| [website/assets/worlds/forge/signature-landmark.glb](../website/assets/worlds/forge/signature-landmark.glb) | implementation | public-surface | exact-mirror → assets/worlds/forge/signature-landmark.glb |
+| [website/assets/worlds/gate/manifest.json](../website/assets/worlds/gate/manifest.json) | implementation | public-surface | exact-mirror → assets/worlds/gate/manifest.json |
+| [website/assets/worlds/gate/signature-landmark.glb](../website/assets/worlds/gate/signature-landmark.glb) | implementation | public-surface | exact-mirror → assets/worlds/gate/signature-landmark.glb |
+| [website/assets/worlds/market/manifest.json](../website/assets/worlds/market/manifest.json) | implementation | public-surface | exact-mirror → assets/worlds/market/manifest.json |
+| [website/assets/worlds/market/signature-landmark.glb](../website/assets/worlds/market/signature-landmark.glb) | implementation | public-surface | exact-mirror → assets/worlds/market/signature-landmark.glb |
+| [website/assets/worlds/observatory/manifest.json](../website/assets/worlds/observatory/manifest.json) | implementation | public-surface | exact-mirror → assets/worlds/observatory/manifest.json |
+| [website/assets/worlds/observatory/signature-landmark.glb](../website/assets/worlds/observatory/signature-landmark.glb) | implementation | public-surface | exact-mirror → assets/worlds/observatory/signature-landmark.glb |
 | [website/assets/worlds/shamayim-harbor/manifest.json](../website/assets/worlds/shamayim-harbor/manifest.json) | implementation | public-surface | exact-mirror → assets/worlds/shamayim-harbor/manifest.json |
+| [website/assets/worlds/shamayim-harbor/signature-landmark.glb](../website/assets/worlds/shamayim-harbor/signature-landmark.glb) | implementation | public-surface | exact-mirror → assets/worlds/shamayim-harbor/signature-landmark.glb |
+| [website/assets/worlds/workshop/manifest.json](../website/assets/worlds/workshop/manifest.json) | implementation | public-surface | exact-mirror → assets/worlds/workshop/manifest.json |
+| [website/assets/worlds/workshop/signature-landmark.glb](../website/assets/worlds/workshop/signature-landmark.glb) | implementation | public-surface | exact-mirror → assets/worlds/workshop/signature-landmark.glb |
 | [website/src/world-assets.mjs](../website/src/world-assets.mjs) | implementation | public-surface | exact-mirror → src/world-assets.mjs |
 | [website/src/world-assets/glb.mjs](../website/src/world-assets/glb.mjs) | implementation | public-surface | exact-mirror → src/world-assets/glb.mjs |
+| [website/world3d-art.mjs](../website/world3d-art.mjs) | implementation | public-surface | exact-mirror → app/world3d-art.mjs |
 | [website/world3d-assets.mjs](../website/world3d-assets.mjs) | implementation | public-surface | exact-mirror → app/world3d-assets.mjs |
 | [website/world3d-environment.mjs](../website/world3d-environment.mjs) | implementation | public-surface | exact-mirror → app/world3d-environment.mjs |
 | [website/world3d-expansion.mjs](../website/world3d-expansion.mjs) | implementation | public-surface | exact-mirror → app/world3d-expansion.mjs |
 | [website/world3d-graphics.mjs](../website/world3d-graphics.mjs) | implementation | public-surface | exact-mirror → app/world3d-graphics.mjs |
+| [website/world3d-private-companion.mjs](../website/world3d-private-companion.mjs) | implementation | public-surface | exact-mirror → app/world3d-private-companion.mjs |
 | [website/world3d-shamayim.mjs](../website/world3d-shamayim.mjs) | implementation | public-surface | exact-mirror → app/world3d-shamayim.mjs |
+| [worlds/agora/world.manifest.json](../worlds/agora/world.manifest.json) | estate | repository | — |
+| [worlds/archive/world.manifest.json](../worlds/archive/world.manifest.json) | estate | repository | — |
+| [worlds/athenaeum/world.manifest.json](../worlds/athenaeum/world.manifest.json) | estate | repository | — |
+| [worlds/forge/world.manifest.json](../worlds/forge/world.manifest.json) | estate | repository | — |
+| [worlds/gate/world.manifest.json](../worlds/gate/world.manifest.json) | estate | repository | — |
+| [worlds/market/world.manifest.json](../worlds/market/world.manifest.json) | estate | repository | — |
+| [worlds/observatory/world.manifest.json](../worlds/observatory/world.manifest.json) | estate | repository | — |
 | [worlds/shamayim-harbor/world.manifest.json](../worlds/shamayim-harbor/world.manifest.json) | estate | repository | — |
+| [worlds/workshop/world.manifest.json](../worlds/workshop/world.manifest.json) | estate | repository | — |
 
 ## Veridex and evidence · VERIFY
 

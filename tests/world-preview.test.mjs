@@ -48,7 +48,7 @@ test('every Nexus domain uses an authored landmark module in app and website bui
 });
 
 test('public and local Nexus runtimes share identical reviewed code, with separate import maps',async()=>{
- for(const name of ['world3d.mjs','world3d-assets.mjs','world3d-rings.mjs','world3d-expansion.mjs','world3d-graphics.mjs','world3d-environment.mjs','world3d-companions.mjs','world3d.css','world.html','world.mjs','world.css']){
+ for(const name of ['world3d.mjs','world3d-assets.mjs','world3d-rings.mjs','world3d-expansion.mjs','world3d-graphics.mjs','world3d-environment.mjs','world3d-companions.mjs','world3d-art.mjs','world3d-private-companion.mjs','world3d.css','world.html','world.mjs','world.css']){
   assert.equal(await read('website/'+name),await read('app/'+name),name);
  }
  assert.match(await read('app/world3d.html'),/\/vendor\/three\/build\/three.module.js/);

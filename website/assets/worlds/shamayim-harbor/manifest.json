@@ -1,18 +1,56 @@
 {
   "schema": "nexus.world-assets.v1",
   "worldId": "shamayim-harbor",
-  "revision": 1,
+  "revision": 2,
   "units": "meters",
   "coordinateSystem": "right-handed-y-up",
   "budgets": {
-    "maxTriangles": 1200000,
-    "maxTextureDimension": 4096,
-    "maxAssets": 80
+    "maxTriangles": 60000,
+    "maxTextureDimension": 1024,
+    "maxAssets": 8
   },
-  "assets": [],
+  "assets": [
+    {
+      "id": "commons-signature-landmark",
+      "kind": "environment",
+      "format": "glb",
+      "uri": "/assets/worlds/shamayim-harbor/signature-landmark.glb",
+      "license": {
+        "spdx": "Apache-2.0",
+        "source": "scripts/compile-nexus-landmarks.mjs",
+        "author": "Navel-Gazer contributors",
+        "attribution": "Original Nexus landmark geometry, repository Apache-2.0 license"
+      },
+      "provenance": {
+        "origin": "Authored procedural hard-surface geometry; no external assets",
+        "createdAt": "2027-01-01T00:00:00.000Z",
+        "sha256": "8a0a405764ba54e4e3c5c5cc3f4dd19212c487a46ea365638a2041f7291f1912"
+      },
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "quality": {
+        "triangles": 11792,
+        "maxTextureDimension": 0
+      }
+    }
+  ],
   "scene": {
-    "assembly": "manifest-first-with-procedural-fallback",
-    "visualCanon": "moonlit-caribbean-harbor-crystalline-blue-gold-dolphin",
-    "fallbackModule": "/world3d-shamayim.mjs"
+    "assembly": "verified-asset-with-procedural-fallback",
+    "visualCanon": "harbor"
   }
 }

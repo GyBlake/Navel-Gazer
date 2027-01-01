@@ -1,0 +1,249 @@
+{
+  "schema": "nexus.world-manifest.v1",
+  "world": {
+    "id": "nexus-world:athenaeum",
+    "name": "The Athenaeum",
+    "domainId": "athenaeum",
+    "revision": 2,
+    "units": "meters",
+    "coordinateSystem": "right-handed-y-up",
+    "spawn": {
+      "x": 0,
+      "y": 0,
+      "z": 13
+    }
+  },
+  "assets": [
+    {
+      "id": "athenaeum-signature-landmark",
+      "format": "glb",
+      "uri": "/assets/worlds/athenaeum/signature-landmark.glb",
+      "sha256": "f7e6eb79c903ecefb4d23e5eda3379f7bfbd7f38b01bbf8c26eb9a3b1352c961",
+      "license": {
+        "spdx": "Apache-2.0",
+        "source": "scripts/compile-nexus-landmarks.mjs",
+        "author": "Navel-Gazer contributors",
+        "attribution": "Original Nexus landmark geometry, repository Apache-2.0 license"
+      },
+      "provenance": {
+        "source": "Authored procedural hard-surface geometry; no external assets",
+        "creator": "Navel-Gazer contributors",
+        "createdAt": "2027-01-01T00:00:00.000Z"
+      },
+      "triangleCount": 16116
+    }
+  ],
+  "placements": [
+    {
+      "id": "athenaeum-terrain",
+      "kind": "terrain",
+      "procedural": {
+        "factory": "ridged-terrain",
+        "parameters": {
+          "domainId": "athenaeum",
+          "architecture": "temple"
+        }
+      },
+      "transform": {
+        "position": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "scale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        }
+      }
+    },
+    {
+      "id": "athenaeum-city",
+      "kind": "city",
+      "procedural": {
+        "factory": "procedural-city",
+        "parameters": {
+          "domainId": "athenaeum",
+          "architecture": "temple"
+        }
+      },
+      "transform": {
+        "position": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "scale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        }
+      }
+    },
+    {
+      "id": "athenaeum-foliage",
+      "kind": "foliage",
+      "procedural": {
+        "factory": "instanced-foliage",
+        "parameters": {
+          "domainId": "athenaeum",
+          "architecture": "temple"
+        }
+      },
+      "transform": {
+        "position": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "scale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        }
+      }
+    },
+    {
+      "id": "athenaeum-water",
+      "kind": "water",
+      "procedural": {
+        "factory": "wave-basin",
+        "parameters": {
+          "domainId": "athenaeum",
+          "architecture": "temple"
+        }
+      },
+      "transform": {
+        "position": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "scale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        }
+      }
+    },
+    {
+      "id": "athenaeum-sky",
+      "kind": "sky",
+      "procedural": {
+        "factory": "art-directed-sky",
+        "parameters": {
+          "domainId": "athenaeum",
+          "architecture": "temple"
+        }
+      },
+      "transform": {
+        "position": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "scale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        }
+      }
+    },
+    {
+      "id": "athenaeum-companion",
+      "kind": "companion",
+      "procedural": {
+        "factory": "procedural-companion",
+        "parameters": {
+          "domainId": "athenaeum",
+          "architecture": "temple"
+        }
+      },
+      "transform": {
+        "position": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "scale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        }
+      }
+    },
+    {
+      "id": "athenaeum-signature-landmark",
+      "kind": "architecture",
+      "assetId": "athenaeum-signature-landmark",
+      "transform": {
+        "position": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "scale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        }
+      },
+      "quality": {
+        "triangleBudget": 16116
+      },
+      "proceduralFallback": {
+        "factory": "domain-landmark",
+        "parameters": {
+          "domainId": "athenaeum",
+          "architecture": "temple"
+        }
+      }
+    }
+  ],
+  "qualityBudgets": {
+    "maxDrawCalls": 450,
+    "maxTriangles": 220000,
+    "maxTextureBytes": 134217728,
+    "maxFrameTimeMs": 41.67
+  },
+  "provenance": {
+    "source": "Navel-Gazer original environment and landmark package",
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "visualCanon": "temple"
+  }
+}
