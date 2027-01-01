@@ -2,10 +2,10 @@
 
 Do not edit this view directly. See [Context policy](contexts.json) and [Architecture](README.md).
 
-- **files:** 269
+- **files:** 275
 - **contexts:** 15
-- **workflows:** 5
-- **relations:** 349
+- **workflows:** 6
+- **relations:** 364
 - **exactMirrors:** 15
 - **surfaceVariants:** 3
 
@@ -303,9 +303,14 @@ Preserve versioned world seed, provenance and explicit destination confirmation 
 
 | Path | Role | Surface | Source alias |
 |---|---|---|---|
+| [adapters/cinema-swarm/render-noosphere.py](../adapters/cinema-swarm/render-noosphere.py) | implementation | repository | — |
 | [adapters/cinema-swarm/world-seed.mjs](../adapters/cinema-swarm/world-seed.mjs) | implementation | repository | — |
+| [bin/nexus-cycle.mjs](../bin/nexus-cycle.mjs) | implementation | local-runtime | — |
 | [docs/cinema-swarm-world-seed-adapter.md](../docs/cinema-swarm-world-seed-adapter.md) | documentation | repository | — |
+| [docs/noosphere-production-cycle.md](../docs/noosphere-production-cycle.md) | documentation | repository | — |
+| [src/cross-domain-cycle.mjs](../src/cross-domain-cycle.mjs) | implementation | local-runtime | — |
 | [tests/cinema-swarm-world-seed.test.mjs](../tests/cinema-swarm-world-seed.test.mjs) | test | verification | — |
+| [tests/cross-domain-cycle.test.mjs](../tests/cross-domain-cycle.test.mjs) | test | verification | — |
 | [tests/world3d-cinemaswarm-launch.test.mjs](../tests/world3d-cinemaswarm-launch.test.mjs) | test | verification | — |
 
 ## Local assistant, life navigation and visual system · INTERACT
@@ -357,6 +362,7 @@ Reconcile, build, test and release without conflating review candidates with dep
 | [.github/workflows/ci.yml](../.github/workflows/ci.yml) | build-control | repository | — |
 | [.github/workflows/dependency-review.yml](../.github/workflows/dependency-review.yml) | build-control | repository | — |
 | [.github/workflows/desktop-build.yml](../.github/workflows/desktop-build.yml) | build-control | repository | — |
+| [.github/workflows/noosphere-cycle.yml](../.github/workflows/noosphere-cycle.yml) | build-control | repository | — |
 | [.github/workflows/pages.yml](../.github/workflows/pages.yml) | build-control | repository | — |
 | [.gitignore](../.gitignore) | guidance | repository | — |
 | [docs/community-website.md](../docs/community-website.md) | documentation | repository | — |

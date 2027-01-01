@@ -2,11 +2,11 @@
 
 Functional context does not determine temporal precedence. The table lists literal module prerequisites before their consumers. Same-stratum modules are topologically ordered. Tests/build tools are downstream.
 
-- **modules:** 153
-- **observedModuleReferences:** 232
-- **ordered:** 153
+- **modules:** 156
+- **observedModuleReferences:** 243
+- **ordered:** 156
 - **strata:** 8
-- **workflows:** 5
+- **workflows:** 6
 
 | Sequence | Stratum | Module | Direct prerequisites |
 |---:|---|---|---|
@@ -94,75 +94,78 @@ Functional context does not determine temporal precedence. The table lists liter
 | 82 | P5_COMPOSITION | [src/reference.mjs](../src/reference.mjs) | src/authorization.mjs, src/capability.mjs, src/resource.mjs, src/runtime.mjs, src/system.mjs |
 | 83 | P5_COMPOSITION | [src/index.mjs](../src/index.mjs) | src/agent.mjs, src/authorization.mjs, src/bootstrap.mjs, src/capability.mjs, src/cli-anything-bridge.mjs, src/context-index.mjs, src/continuous-supervisor.mjs, src/conversation-store.mjs, src/entity.mjs, src/event.mjs, src/evidence.mjs, src/extensions.mjs, src/filesystem.mjs, src/hardware.mjs, src/http.mjs, src/interface.mjs, src/ipc.mjs, src/local-app-server.mjs, src/math/complex.mjs, src/math/linear-algebra.mjs, src/math/spectral.mjs, src/memory.mjs, src/observability.mjs, src/ollama.mjs, src/persistence.mjs, src/provenance.mjs, src/reference.mjs, src/relationship.mjs, src/resource-health.mjs, src/resource.mjs, src/runtime.mjs, src/session.mjs, src/state.mjs, src/structure/weighted-graph.mjs, src/sync.mjs, src/system.mjs, src/tool-router.mjs, src/veridex.mjs |
 | 84 | P5_COMPOSITION | [src/veridex-local-server.mjs](../src/veridex-local-server.mjs) | src/veridex-analyzers.mjs, src/veridex-media.mjs, src/veridex-receipt-handler.mjs |
-| 85 | P6_ENTRYPOINTS | [api/veridex.mjs](../api/veridex.mjs) | src/veridex-receipt-handler.mjs |
-| 86 | P6_ENTRYPOINTS | [app/app.mjs](../app/app.mjs) | — |
-| 87 | P6_ENTRYPOINTS | [app/life.mjs](../app/life.mjs) | — |
-| 88 | P6_ENTRYPOINTS | [app/world.mjs](../app/world.mjs) | app/world-runtime.mjs |
-| 89 | P6_ENTRYPOINTS | [app/world3d.mjs](../app/world3d.mjs) | app/world-runtime.mjs, app/world3d-assets.mjs, app/world3d-domains.mjs, app/world3d-rings.mjs, app/world3d-runtime.mjs, app/world3d-shamayim.mjs |
-| 90 | P6_ENTRYPOINTS | [bin/nexus-cli-anything-bridge.mjs](../bin/nexus-cli-anything-bridge.mjs) | src/cli-anything-bridge.mjs |
-| 91 | P6_ENTRYPOINTS | [bin/nexus-context.mjs](../bin/nexus-context.mjs) | src/context-index.mjs, src/dependency-order.mjs |
-| 92 | P6_ENTRYPOINTS | [bin/nexus.mjs](../bin/nexus.mjs) | src/bootstrap.mjs, src/reference.mjs, src/relationship.mjs, src/state.mjs |
-| 93 | P6_ENTRYPOINTS | [desktop/main.cjs](../desktop/main.cjs) | src/local-app-server.mjs |
-| 94 | P6_ENTRYPOINTS | [veridex.mjs](../veridex.mjs) | src/veridex-media.mjs |
-| 95 | P6_ENTRYPOINTS | [veridex/veridex.mjs](../veridex/veridex.mjs) | — |
-| 96 | P6_ENTRYPOINTS | [website/world.mjs](../website/world.mjs) | website/world-runtime.mjs |
-| 97 | P6_ENTRYPOINTS | [website/world3d.mjs](../website/world3d.mjs) | website/world-runtime.mjs, website/world3d-assets.mjs, website/world3d-domains.mjs, website/world3d-rings.mjs, website/world3d-runtime.mjs, website/world3d-shamayim.mjs |
-| 98 | P7_VERIFICATION_BUILD | [benchmarks/context-routing.mjs](../benchmarks/context-routing.mjs) | src/context-index.mjs |
-| 99 | P7_VERIFICATION_BUILD | [benchmarks/math-baseline.mjs](../benchmarks/math-baseline.mjs) | src/math/linear-algebra.mjs, src/math/spectral.mjs, src/structure/weighted-graph.mjs |
-| 100 | P7_VERIFICATION_BUILD | [benchmarks/runtime-baseline.mjs](../benchmarks/runtime-baseline.mjs) | src/authorization.mjs, src/provenance.mjs, src/state.mjs |
-| 101 | P7_VERIFICATION_BUILD | [scripts/context-index.mjs](../scripts/context-index.mjs) | src/context-index.mjs, src/dependency-order.mjs |
-| 102 | P7_VERIFICATION_BUILD | [scripts/sync-nexus-preview.mjs](../scripts/sync-nexus-preview.mjs) | — |
-| 103 | P7_VERIFICATION_BUILD | [scripts/validate-world-assets.mjs](../scripts/validate-world-assets.mjs) | src/world-assets.mjs, src/world-assets/glb.mjs |
-| 104 | P7_VERIFICATION_BUILD | [tests/agent-lifecycle.test.mjs](../tests/agent-lifecycle.test.mjs) | src/agent-lifecycle.mjs |
-| 105 | P7_VERIFICATION_BUILD | [tests/agent.test.mjs](../tests/agent.test.mjs) | src/agent.mjs, src/ollama.mjs |
-| 106 | P7_VERIFICATION_BUILD | [tests/agentic-topology.test.mjs](../tests/agentic-topology.test.mjs) | src/agentic-topology.mjs |
-| 107 | P7_VERIFICATION_BUILD | [tests/angelic-gestation.test.mjs](../tests/angelic-gestation.test.mjs) | src/angelic-gestation.mjs |
-| 108 | P7_VERIFICATION_BUILD | [tests/authorization-cache.test.mjs](../tests/authorization-cache.test.mjs) | src/authorization.mjs |
-| 109 | P7_VERIFICATION_BUILD | [tests/bootstrap.test.mjs](../tests/bootstrap.test.mjs) | src/bootstrap.mjs |
-| 110 | P7_VERIFICATION_BUILD | [tests/cinema-swarm-world-seed.test.mjs](../tests/cinema-swarm-world-seed.test.mjs) | adapters/cinema-swarm/world-seed.mjs |
-| 111 | P7_VERIFICATION_BUILD | [tests/cli-anything-bridge.test.mjs](../tests/cli-anything-bridge.test.mjs) | src/cli-anything-bridge.mjs |
-| 112 | P7_VERIFICATION_BUILD | [tests/companion-genesis.test.mjs](../tests/companion-genesis.test.mjs) | src/companion-domain.mjs, src/companion-hydration.mjs, src/companion-relations.mjs, src/companion-sandbox.mjs, src/companion-simulation.mjs |
-| 113 | P7_VERIFICATION_BUILD | [tests/context-index.test.mjs](../tests/context-index.test.mjs) | src/context-index.mjs |
-| 114 | P7_VERIFICATION_BUILD | [tests/continuous-supervisor.test.mjs](../tests/continuous-supervisor.test.mjs) | src/continuous-supervisor.mjs |
-| 115 | P7_VERIFICATION_BUILD | [tests/conversation-store.test.mjs](../tests/conversation-store.test.mjs) | src/agent.mjs, src/conversation-store.mjs, src/session.mjs |
-| 116 | P7_VERIFICATION_BUILD | [tests/dependency-order.test.mjs](../tests/dependency-order.test.mjs) | api/veridex.mjs, src/dependency-order.mjs, src/veridex-receipt-handler.mjs |
-| 117 | P7_VERIFICATION_BUILD | [tests/destiny-companion.test.mjs](../tests/destiny-companion.test.mjs) | src/destiny-companion.mjs, src/ontological-trace.mjs |
-| 118 | P7_VERIFICATION_BUILD | [tests/filesystem.test.mjs](../tests/filesystem.test.mjs) | src/authorization.mjs, src/event.mjs, src/filesystem.mjs |
-| 119 | P7_VERIFICATION_BUILD | [tests/foundation.test.mjs](../tests/foundation.test.mjs) | src/authorization.mjs, src/capability.mjs, src/entity.mjs, src/event.mjs, src/evidence.mjs, src/extensions.mjs, src/interface.mjs, src/observability.mjs, src/persistence.mjs, src/provenance.mjs, src/resource.mjs, src/runtime.mjs, src/sync.mjs, src/system.mjs |
-| 120 | P7_VERIFICATION_BUILD | [tests/hardware.test.mjs](../tests/hardware.test.mjs) | src/hardware.mjs |
-| 121 | P7_VERIFICATION_BUILD | [tests/integration/core.test.mjs](../tests/integration/core.test.mjs) | src/evidence.mjs, src/index.mjs |
-| 122 | P7_VERIFICATION_BUILD | [tests/life-navigation-api.test.mjs](../tests/life-navigation-api.test.mjs) | src/local-app-server.mjs |
-| 123 | P7_VERIFICATION_BUILD | [tests/life-navigation.test.mjs](../tests/life-navigation.test.mjs) | src/life-navigation.mjs |
-| 124 | P7_VERIFICATION_BUILD | [tests/local-app-server.test.mjs](../tests/local-app-server.test.mjs) | src/local-app-server.mjs |
-| 125 | P7_VERIFICATION_BUILD | [tests/math-substrate.test.mjs](../tests/math-substrate.test.mjs) | src/math/complex.mjs, src/math/linear-algebra.mjs, src/math/spectral.mjs, src/structure/weighted-graph.mjs |
-| 126 | P7_VERIFICATION_BUILD | [tests/mcp-execution-broker.test.mjs](../tests/mcp-execution-broker.test.mjs) | src/mcp-execution-broker.mjs |
-| 127 | P7_VERIFICATION_BUILD | [tests/mcp-manager.test.mjs](../tests/mcp-manager.test.mjs) | src/mcp-manager.mjs |
-| 128 | P7_VERIFICATION_BUILD | [tests/memory-lifecycle.test.mjs](../tests/memory-lifecycle.test.mjs) | src/memory-lifecycle.mjs |
-| 129 | P7_VERIFICATION_BUILD | [tests/memory.test.mjs](../tests/memory.test.mjs) | src/memory.mjs |
-| 130 | P7_VERIFICATION_BUILD | [tests/parallel-stack.test.mjs](../tests/parallel-stack.test.mjs) | src/parallel-stack.mjs |
-| 131 | P7_VERIFICATION_BUILD | [tests/public-boundary.test.mjs](../tests/public-boundary.test.mjs) | — |
-| 132 | P7_VERIFICATION_BUILD | [tests/reference.test.mjs](../tests/reference.test.mjs) | src/reference.mjs |
-| 133 | P7_VERIFICATION_BUILD | [tests/relationship.test.mjs](../tests/relationship.test.mjs) | src/relationship.mjs |
-| 134 | P7_VERIFICATION_BUILD | [tests/resource-health.test.mjs](../tests/resource-health.test.mjs) | src/event.mjs, src/resource-health.mjs, src/resource.mjs |
-| 135 | P7_VERIFICATION_BUILD | [tests/runtime-invariants.test.mjs](../tests/runtime-invariants.test.mjs) | src/provenance.mjs |
-| 136 | P7_VERIFICATION_BUILD | [tests/session.test.mjs](../tests/session.test.mjs) | src/agent.mjs, src/memory.mjs, src/session.mjs |
-| 137 | P7_VERIFICATION_BUILD | [tests/state.test.mjs](../tests/state.test.mjs) | src/evidence.mjs, src/state.mjs |
-| 138 | P7_VERIFICATION_BUILD | [tests/tool-router.test.mjs](../tests/tool-router.test.mjs) | src/authorization.mjs, src/capability.mjs, src/event.mjs, src/runtime.mjs, src/tool-router.mjs |
-| 139 | P7_VERIFICATION_BUILD | [tests/transport.test.mjs](../tests/transport.test.mjs) | src/http.mjs, src/ipc.mjs, src/system.mjs |
-| 140 | P7_VERIFICATION_BUILD | [tests/veridex-analyzers.test.mjs](../tests/veridex-analyzers.test.mjs) | src/veridex-analyzers.mjs, src/veridex-preprocessors.mjs |
-| 141 | P7_VERIFICATION_BUILD | [tests/veridex-api.test.mjs](../tests/veridex-api.test.mjs) | api/veridex.mjs |
-| 142 | P7_VERIFICATION_BUILD | [tests/veridex-local-server.test.mjs](../tests/veridex-local-server.test.mjs) | src/veridex-local-server.mjs |
-| 143 | P7_VERIFICATION_BUILD | [tests/veridex-media.test.mjs](../tests/veridex-media.test.mjs) | src/veridex-media.mjs |
-| 144 | P7_VERIFICATION_BUILD | [tests/veridex-ui.test.mjs](../tests/veridex-ui.test.mjs) | — |
-| 145 | P7_VERIFICATION_BUILD | [tests/veridex.test.mjs](../tests/veridex.test.mjs) | src/evidence.mjs, src/state.mjs, src/veridex.mjs |
-| 146 | P7_VERIFICATION_BUILD | [tests/world-asset-estate.test.mjs](../tests/world-asset-estate.test.mjs) | src/world-assets.mjs |
-| 147 | P7_VERIFICATION_BUILD | [tests/world-asset-package.test.mjs](../tests/world-asset-package.test.mjs) | src/world-assets/assemble.mjs, src/world-assets/package.mjs |
-| 148 | P7_VERIFICATION_BUILD | [tests/world-assets.test.mjs](../tests/world-assets.test.mjs) | src/world-assets/assemble.mjs, src/world-assets/glb.mjs, src/world-assets/manifest.mjs |
-| 149 | P7_VERIFICATION_BUILD | [tests/world-preview.test.mjs](../tests/world-preview.test.mjs) | — |
-| 150 | P7_VERIFICATION_BUILD | [tests/world-runtime.test.mjs](../tests/world-runtime.test.mjs) | app/world-runtime.mjs |
-| 151 | P7_VERIFICATION_BUILD | [tests/world3d-cinemaswarm-launch.test.mjs](../tests/world3d-cinemaswarm-launch.test.mjs) | app/world3d-runtime.mjs |
-| 152 | P7_VERIFICATION_BUILD | [tests/world3d-rings.test.mjs](../tests/world3d-rings.test.mjs) | app/world3d-rings.mjs, app/world3d-runtime.mjs |
-| 153 | P7_VERIFICATION_BUILD | [tests/world3d-runtime.test.mjs](../tests/world3d-runtime.test.mjs) | — |
+| 85 | P5_COMPOSITION | [src/cross-domain-cycle.mjs](../src/cross-domain-cycle.mjs) | adapters/cinema-swarm/world-seed.mjs, app/world-runtime.mjs, src/authorization.mjs, src/continuous-supervisor.mjs, src/event.mjs, src/evidence.mjs, src/provenance.mjs, src/veridex-local-server.mjs, src/veridex.mjs |
+| 86 | P6_ENTRYPOINTS | [api/veridex.mjs](../api/veridex.mjs) | src/veridex-receipt-handler.mjs |
+| 87 | P6_ENTRYPOINTS | [app/app.mjs](../app/app.mjs) | — |
+| 88 | P6_ENTRYPOINTS | [app/life.mjs](../app/life.mjs) | — |
+| 89 | P6_ENTRYPOINTS | [app/world.mjs](../app/world.mjs) | app/world-runtime.mjs |
+| 90 | P6_ENTRYPOINTS | [app/world3d.mjs](../app/world3d.mjs) | app/world-runtime.mjs, app/world3d-assets.mjs, app/world3d-domains.mjs, app/world3d-rings.mjs, app/world3d-runtime.mjs, app/world3d-shamayim.mjs |
+| 91 | P6_ENTRYPOINTS | [bin/nexus-cli-anything-bridge.mjs](../bin/nexus-cli-anything-bridge.mjs) | src/cli-anything-bridge.mjs |
+| 92 | P6_ENTRYPOINTS | [bin/nexus-context.mjs](../bin/nexus-context.mjs) | src/context-index.mjs, src/dependency-order.mjs |
+| 93 | P6_ENTRYPOINTS | [bin/nexus-cycle.mjs](../bin/nexus-cycle.mjs) | src/cross-domain-cycle.mjs |
+| 94 | P6_ENTRYPOINTS | [bin/nexus.mjs](../bin/nexus.mjs) | src/bootstrap.mjs, src/reference.mjs, src/relationship.mjs, src/state.mjs |
+| 95 | P6_ENTRYPOINTS | [desktop/main.cjs](../desktop/main.cjs) | src/local-app-server.mjs |
+| 96 | P6_ENTRYPOINTS | [veridex.mjs](../veridex.mjs) | src/veridex-media.mjs |
+| 97 | P6_ENTRYPOINTS | [veridex/veridex.mjs](../veridex/veridex.mjs) | — |
+| 98 | P6_ENTRYPOINTS | [website/world.mjs](../website/world.mjs) | website/world-runtime.mjs |
+| 99 | P6_ENTRYPOINTS | [website/world3d.mjs](../website/world3d.mjs) | website/world-runtime.mjs, website/world3d-assets.mjs, website/world3d-domains.mjs, website/world3d-rings.mjs, website/world3d-runtime.mjs, website/world3d-shamayim.mjs |
+| 100 | P7_VERIFICATION_BUILD | [benchmarks/context-routing.mjs](../benchmarks/context-routing.mjs) | src/context-index.mjs |
+| 101 | P7_VERIFICATION_BUILD | [benchmarks/math-baseline.mjs](../benchmarks/math-baseline.mjs) | src/math/linear-algebra.mjs, src/math/spectral.mjs, src/structure/weighted-graph.mjs |
+| 102 | P7_VERIFICATION_BUILD | [benchmarks/runtime-baseline.mjs](../benchmarks/runtime-baseline.mjs) | src/authorization.mjs, src/provenance.mjs, src/state.mjs |
+| 103 | P7_VERIFICATION_BUILD | [scripts/context-index.mjs](../scripts/context-index.mjs) | src/context-index.mjs, src/dependency-order.mjs |
+| 104 | P7_VERIFICATION_BUILD | [scripts/sync-nexus-preview.mjs](../scripts/sync-nexus-preview.mjs) | — |
+| 105 | P7_VERIFICATION_BUILD | [scripts/validate-world-assets.mjs](../scripts/validate-world-assets.mjs) | src/world-assets.mjs, src/world-assets/glb.mjs |
+| 106 | P7_VERIFICATION_BUILD | [tests/agent-lifecycle.test.mjs](../tests/agent-lifecycle.test.mjs) | src/agent-lifecycle.mjs |
+| 107 | P7_VERIFICATION_BUILD | [tests/agent.test.mjs](../tests/agent.test.mjs) | src/agent.mjs, src/ollama.mjs |
+| 108 | P7_VERIFICATION_BUILD | [tests/agentic-topology.test.mjs](../tests/agentic-topology.test.mjs) | src/agentic-topology.mjs |
+| 109 | P7_VERIFICATION_BUILD | [tests/angelic-gestation.test.mjs](../tests/angelic-gestation.test.mjs) | src/angelic-gestation.mjs |
+| 110 | P7_VERIFICATION_BUILD | [tests/authorization-cache.test.mjs](../tests/authorization-cache.test.mjs) | src/authorization.mjs |
+| 111 | P7_VERIFICATION_BUILD | [tests/bootstrap.test.mjs](../tests/bootstrap.test.mjs) | src/bootstrap.mjs |
+| 112 | P7_VERIFICATION_BUILD | [tests/cinema-swarm-world-seed.test.mjs](../tests/cinema-swarm-world-seed.test.mjs) | adapters/cinema-swarm/world-seed.mjs |
+| 113 | P7_VERIFICATION_BUILD | [tests/cli-anything-bridge.test.mjs](../tests/cli-anything-bridge.test.mjs) | src/cli-anything-bridge.mjs |
+| 114 | P7_VERIFICATION_BUILD | [tests/companion-genesis.test.mjs](../tests/companion-genesis.test.mjs) | src/companion-domain.mjs, src/companion-hydration.mjs, src/companion-relations.mjs, src/companion-sandbox.mjs, src/companion-simulation.mjs |
+| 115 | P7_VERIFICATION_BUILD | [tests/context-index.test.mjs](../tests/context-index.test.mjs) | src/context-index.mjs |
+| 116 | P7_VERIFICATION_BUILD | [tests/continuous-supervisor.test.mjs](../tests/continuous-supervisor.test.mjs) | src/continuous-supervisor.mjs |
+| 117 | P7_VERIFICATION_BUILD | [tests/conversation-store.test.mjs](../tests/conversation-store.test.mjs) | src/agent.mjs, src/conversation-store.mjs, src/session.mjs |
+| 118 | P7_VERIFICATION_BUILD | [tests/cross-domain-cycle.test.mjs](../tests/cross-domain-cycle.test.mjs) | src/cross-domain-cycle.mjs |
+| 119 | P7_VERIFICATION_BUILD | [tests/dependency-order.test.mjs](../tests/dependency-order.test.mjs) | api/veridex.mjs, src/dependency-order.mjs, src/veridex-receipt-handler.mjs |
+| 120 | P7_VERIFICATION_BUILD | [tests/destiny-companion.test.mjs](../tests/destiny-companion.test.mjs) | src/destiny-companion.mjs, src/ontological-trace.mjs |
+| 121 | P7_VERIFICATION_BUILD | [tests/filesystem.test.mjs](../tests/filesystem.test.mjs) | src/authorization.mjs, src/event.mjs, src/filesystem.mjs |
+| 122 | P7_VERIFICATION_BUILD | [tests/foundation.test.mjs](../tests/foundation.test.mjs) | src/authorization.mjs, src/capability.mjs, src/entity.mjs, src/event.mjs, src/evidence.mjs, src/extensions.mjs, src/interface.mjs, src/observability.mjs, src/persistence.mjs, src/provenance.mjs, src/resource.mjs, src/runtime.mjs, src/sync.mjs, src/system.mjs |
+| 123 | P7_VERIFICATION_BUILD | [tests/hardware.test.mjs](../tests/hardware.test.mjs) | src/hardware.mjs |
+| 124 | P7_VERIFICATION_BUILD | [tests/integration/core.test.mjs](../tests/integration/core.test.mjs) | src/evidence.mjs, src/index.mjs |
+| 125 | P7_VERIFICATION_BUILD | [tests/life-navigation-api.test.mjs](../tests/life-navigation-api.test.mjs) | src/local-app-server.mjs |
+| 126 | P7_VERIFICATION_BUILD | [tests/life-navigation.test.mjs](../tests/life-navigation.test.mjs) | src/life-navigation.mjs |
+| 127 | P7_VERIFICATION_BUILD | [tests/local-app-server.test.mjs](../tests/local-app-server.test.mjs) | src/local-app-server.mjs |
+| 128 | P7_VERIFICATION_BUILD | [tests/math-substrate.test.mjs](../tests/math-substrate.test.mjs) | src/math/complex.mjs, src/math/linear-algebra.mjs, src/math/spectral.mjs, src/structure/weighted-graph.mjs |
+| 129 | P7_VERIFICATION_BUILD | [tests/mcp-execution-broker.test.mjs](../tests/mcp-execution-broker.test.mjs) | src/mcp-execution-broker.mjs |
+| 130 | P7_VERIFICATION_BUILD | [tests/mcp-manager.test.mjs](../tests/mcp-manager.test.mjs) | src/mcp-manager.mjs |
+| 131 | P7_VERIFICATION_BUILD | [tests/memory-lifecycle.test.mjs](../tests/memory-lifecycle.test.mjs) | src/memory-lifecycle.mjs |
+| 132 | P7_VERIFICATION_BUILD | [tests/memory.test.mjs](../tests/memory.test.mjs) | src/memory.mjs |
+| 133 | P7_VERIFICATION_BUILD | [tests/parallel-stack.test.mjs](../tests/parallel-stack.test.mjs) | src/parallel-stack.mjs |
+| 134 | P7_VERIFICATION_BUILD | [tests/public-boundary.test.mjs](../tests/public-boundary.test.mjs) | — |
+| 135 | P7_VERIFICATION_BUILD | [tests/reference.test.mjs](../tests/reference.test.mjs) | src/reference.mjs |
+| 136 | P7_VERIFICATION_BUILD | [tests/relationship.test.mjs](../tests/relationship.test.mjs) | src/relationship.mjs |
+| 137 | P7_VERIFICATION_BUILD | [tests/resource-health.test.mjs](../tests/resource-health.test.mjs) | src/event.mjs, src/resource-health.mjs, src/resource.mjs |
+| 138 | P7_VERIFICATION_BUILD | [tests/runtime-invariants.test.mjs](../tests/runtime-invariants.test.mjs) | src/provenance.mjs |
+| 139 | P7_VERIFICATION_BUILD | [tests/session.test.mjs](../tests/session.test.mjs) | src/agent.mjs, src/memory.mjs, src/session.mjs |
+| 140 | P7_VERIFICATION_BUILD | [tests/state.test.mjs](../tests/state.test.mjs) | src/evidence.mjs, src/state.mjs |
+| 141 | P7_VERIFICATION_BUILD | [tests/tool-router.test.mjs](../tests/tool-router.test.mjs) | src/authorization.mjs, src/capability.mjs, src/event.mjs, src/runtime.mjs, src/tool-router.mjs |
+| 142 | P7_VERIFICATION_BUILD | [tests/transport.test.mjs](../tests/transport.test.mjs) | src/http.mjs, src/ipc.mjs, src/system.mjs |
+| 143 | P7_VERIFICATION_BUILD | [tests/veridex-analyzers.test.mjs](../tests/veridex-analyzers.test.mjs) | src/veridex-analyzers.mjs, src/veridex-preprocessors.mjs |
+| 144 | P7_VERIFICATION_BUILD | [tests/veridex-api.test.mjs](../tests/veridex-api.test.mjs) | api/veridex.mjs |
+| 145 | P7_VERIFICATION_BUILD | [tests/veridex-local-server.test.mjs](../tests/veridex-local-server.test.mjs) | src/veridex-local-server.mjs |
+| 146 | P7_VERIFICATION_BUILD | [tests/veridex-media.test.mjs](../tests/veridex-media.test.mjs) | src/veridex-media.mjs |
+| 147 | P7_VERIFICATION_BUILD | [tests/veridex-ui.test.mjs](../tests/veridex-ui.test.mjs) | — |
+| 148 | P7_VERIFICATION_BUILD | [tests/veridex.test.mjs](../tests/veridex.test.mjs) | src/evidence.mjs, src/state.mjs, src/veridex.mjs |
+| 149 | P7_VERIFICATION_BUILD | [tests/world-asset-estate.test.mjs](../tests/world-asset-estate.test.mjs) | src/world-assets.mjs |
+| 150 | P7_VERIFICATION_BUILD | [tests/world-asset-package.test.mjs](../tests/world-asset-package.test.mjs) | src/world-assets/assemble.mjs, src/world-assets/package.mjs |
+| 151 | P7_VERIFICATION_BUILD | [tests/world-assets.test.mjs](../tests/world-assets.test.mjs) | src/world-assets/assemble.mjs, src/world-assets/glb.mjs, src/world-assets/manifest.mjs |
+| 152 | P7_VERIFICATION_BUILD | [tests/world-preview.test.mjs](../tests/world-preview.test.mjs) | — |
+| 153 | P7_VERIFICATION_BUILD | [tests/world-runtime.test.mjs](../tests/world-runtime.test.mjs) | app/world-runtime.mjs |
+| 154 | P7_VERIFICATION_BUILD | [tests/world3d-cinemaswarm-launch.test.mjs](../tests/world3d-cinemaswarm-launch.test.mjs) | app/world3d-runtime.mjs |
+| 155 | P7_VERIFICATION_BUILD | [tests/world3d-rings.test.mjs](../tests/world3d-rings.test.mjs) | app/world3d-rings.mjs, app/world3d-runtime.mjs |
+| 156 | P7_VERIFICATION_BUILD | [tests/world3d-runtime.test.mjs](../tests/world3d-runtime.test.mjs) | — |
 
 ## context-gestation
 
@@ -234,3 +237,15 @@ Feedback: SEAL → SOURCE_METHOD (next-revision)
 | REVIEW_RELEASE | VERIFY | Review and separately authorized release |
 
 Feedback: REVIEW_RELEASE → ORIENT (next-revision)
+
+## noosphere-cycle
+
+| Stage | Required earlier stage | Produces |
+|---|---|---|
+| OBJECTIVE | — | Explicit scoped objective and measurable acceptance criteria |
+| AUTHORIZE | OBJECTIVE | Host authorization and durable proposal receipt |
+| PRODUCE | AUTHORIZE | Versioned seed, canonical Studio import, storyboard and CinemaSwarm MP4 |
+| VERIFY | PRODUCE | Independent technical measurements and artifact-bound Veridex receipt |
+| RETURN | VERIFY | Durable knowledge event, source lineage, pending contribution and local seal |
+
+Feedback: RETURN → OBJECTIVE (next-revision)
