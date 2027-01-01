@@ -35,3 +35,5 @@ export * from './math/spectral.mjs';
 export * from './structure/weighted-graph.mjs';
 export * from './veridex.mjs';
 export * from './continuous-supervisor.mjs';
+
+export * from './context-index.mjs';

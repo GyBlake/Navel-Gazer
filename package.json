@@ -24,7 +24,11 @@
     "bench:runtime": "node ./benchmarks/runtime-baseline.mjs",
     "bench:math": "node ./benchmarks/math-baseline.mjs",
     "validate:world-assets": "node ./scripts/validate-world-assets.mjs",
-    "veridex:local": "node ./src/veridex-local-server.mjs"
+    "veridex:local": "node ./src/veridex-local-server.mjs",
+    "context:index": "node ./scripts/context-index.mjs",
+    "context:check": "node ./scripts/context-index.mjs --check",
+    "context:query": "node ./bin/nexus-context.mjs",
+    "bench:context": "node ./benchmarks/context-routing.mjs"
   },
   "license": "Apache-2.0",
   "devDependencies": {

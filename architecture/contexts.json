@@ -1,0 +1,649 @@
+{
+  "schema": "nexus.context-policy.v1",
+  "origin": {
+    "id": "NEXUS:0000",
+    "description": "A logical, dimensionless source coordinate for repository navigation; not a physical or consciousness claim."
+  },
+  "contexts": [
+    {
+      "id": "context",
+      "label": "Context and relational architecture",
+      "stage": "INDEX",
+      "purpose": "Precompile the source tree into addressable contexts, lineage and navigable workflows.",
+      "terms": [
+        "context",
+        "index",
+        "architecture",
+        "hydration",
+        "gravity",
+        "levity",
+        "relational",
+        "hydrodynamics",
+        "geometry",
+        "mold",
+        "metadata",
+        "query",
+        "routing",
+        "source",
+        "decompile",
+        "recompile"
+      ],
+      "patterns": [
+        "^architecture/.*$|^docs/relational-hydrodynamics[.]md$|^docs/architecture[.]md$|^src/context-index[.]mjs$|^scripts/context-index[.]mjs$|^bin/nexus-context[.]mjs$|^tests/context-index[.]test[.]mjs$|^benchmarks/context-routing[.]mjs$"
+      ],
+      "entrypoints": [
+        "architecture/README.md",
+        "architecture/contexts.json",
+        "architecture/context-index.json",
+        "bin/nexus-context.mjs"
+      ]
+    },
+    {
+      "id": "governance",
+      "label": "Origin, policy and human authority",
+      "stage": "GOVERN",
+      "purpose": "Establish the root mandate, constraints, licences and disclosure boundaries; never infer authorization from retrieval.",
+      "terms": [
+        "policy",
+        "security",
+        "privacy",
+        "approval",
+        "license",
+        "mandate",
+        "provenance",
+        "boundary"
+      ],
+      "patterns": [
+        "^([.]agents/.*|[.]codex/.*|[.]mcp[.]json|AGENTS[.]md|CODE_OF_CONDUCT[.]md|CONTRIBUTING[.]md|LICENSE|NOTICE|PRIVACY[.]md|SECURITY[.]md|SECURITY_BASELINE[.]md)$|^docs/security-controls[.]md$|^tests/public-boundary[.]test[.]mjs$"
+      ],
+      "entrypoints": [
+        "AGENTS.md",
+        "SECURITY.md",
+        "PRIVACY.md"
+      ]
+    },
+    {
+      "id": "substrate",
+      "label": "Platform, kernel and composition",
+      "stage": "BOOT",
+      "purpose": "Neutral primitives for initialization, identity, interfaces, runtime, fault containment and system composition.",
+      "terms": [
+        "kernel",
+        "boot",
+        "firmware",
+        "platform",
+        "runtime",
+        "system",
+        "initialization",
+        "hardware",
+        "resource",
+        "fault",
+        "health",
+        "entity",
+        "extension"
+      ],
+      "patterns": [
+        "^src/(bootstrap|capability|entity|extensions|hardware|interface|observability|reference|resource-health|resource|runtime|system|index)[.]mjs$|^specs/hardware-grounding[.]md$|^docs/(reference-vertical-slice|resource-fault-containment|runtime-benchmarks-and-invariants)[.]md$|^tests/(bootstrap|foundation|hardware|reference|resource-health|runtime-invariants)[.]test[.]mjs$|^tests/integration/core[.]test[.]mjs$|^benchmarks/runtime-baseline[.]mjs$|^bin/nexus[.]mjs$"
+      ],
+      "entrypoints": [
+        "src/bootstrap.mjs",
+        "src/system.mjs",
+        "src/runtime.mjs",
+        "src/observability.mjs"
+      ]
+    },
+    {
+      "id": "relationship",
+      "label": "Relationship and governed execution",
+      "stage": "AUTHORIZE",
+      "purpose": "Bound capabilities, tool proposals, explicit grants, revocation and authorization at execution time.",
+      "terms": [
+        "relationship",
+        "authorization",
+        "governance",
+        "permission",
+        "capability",
+        "mcp",
+        "tool",
+        "broker",
+        "execution",
+        "revoke",
+        "grant"
+      ],
+      "patterns": [
+        "^src/(authorization|relationship|tool-router|mcp-execution-broker|mcp-manager|cli-anything-bridge)[.]mjs$|^bin/nexus-cli-anything-bridge[.]mjs$|^specs/relationship[.]md$|^docs/(cli-anything-integration|governed-tool-execution|personal-ai-profile-and-mcp)[.]md$|^tests/(authorization-cache|relationship|tool-router|mcp-execution-broker|mcp-manager|cli-anything-bridge)[.]test[.]mjs$"
+      ],
+      "entrypoints": [
+        "src/authorization.mjs",
+        "src/tool-router.mjs",
+        "src/mcp-execution-broker.mjs"
+      ]
+    },
+    {
+      "id": "continuity",
+      "label": "State, memory and lineage",
+      "stage": "PERSIST",
+      "purpose": "Keep source identities, evidence history, bounded context, accepted state and reversible checkpoints.",
+      "terms": [
+        "memory",
+        "continuity",
+        "state",
+        "provenance",
+        "event",
+        "session",
+        "conversation",
+        "persistence",
+        "lineage",
+        "restart",
+        "recovery",
+        "sync"
+      ],
+      "patterns": [
+        "^src/(conversation-store|event|filesystem|memory-lifecycle|memory|persistence|provenance|session|state|sync)[.]mjs$|^specs/(memory-lifecycle|state)[.]md$|^docs/(conversation-sessions|filesystem-adapter|persistence-and-authorization-optimization)[.]md$|^tests/(conversation-store|filesystem|memory-lifecycle|memory|session|state)[.]test[.]mjs$"
+      ],
+      "entrypoints": [
+        "src/memory.mjs",
+        "src/conversation-store.mjs",
+        "src/provenance.mjs",
+        "src/persistence.mjs"
+      ]
+    },
+    {
+      "id": "agent",
+      "label": "Agent identity, gestation and initiative",
+      "stage": "HYDRATE",
+      "purpose": "Compose individual identity, relationship, ontological lineage, hydration and bounded durable proposal cycles.",
+      "terms": [
+        "agent",
+        "destiny",
+        "aurelia",
+        "siren",
+        "morphogenic",
+        "familiar",
+        "seraphim",
+        "gestation",
+        "companion",
+        "supervisor",
+        "lifecycle",
+        "cognition",
+        "objective",
+        "hydration"
+      ],
+      "patterns": [
+        "^src/(agent-lifecycle|agent|agentic-topology|angelic-gestation|companion-[a-z-]+|continuous-supervisor|destiny-[a-z-]+|morphogenic-field|ontological-trace|parallel-stack|ollama)[.]mjs$|^companions/.*$|^specs/(agentic-topology.*|companion-.*|parallel-stacks[.]md)$|^docs/(agent-lifecycle-governance|agentic-runtime-roadmap|angelic-gestation|aurelia-companion-genesis|continuous-agent-runtime|destiny-ontology|local-agent-mounting|project-gestation-blueprint)[.]md$|^tests/(agent-lifecycle|agent|agentic-topology|angelic-gestation|companion-genesis|continuous-supervisor|destiny-companion|parallel-stack)[.]test[.]mjs$"
+      ],
+      "entrypoints": [
+        "src/agent-lifecycle.mjs",
+        "src/companion-hydration.mjs",
+        "src/destiny-companion.mjs",
+        "src/continuous-supervisor.mjs"
+      ]
+    },
+    {
+      "id": "semantic",
+      "label": "Mathematics, semantic space and world genome",
+      "stage": "MODEL",
+      "purpose": "Represent geometry, spectra, pathfinding and typed generator contracts independently of any physical claim.",
+      "terms": [
+        "math",
+        "topology",
+        "geometry",
+        "graph",
+        "spectral",
+        "vectors",
+        "dft",
+        "semantic",
+        "language",
+        "world",
+        "genome",
+        "kymatic",
+        "coordinate",
+        "evs"
+      ],
+      "patterns": [
+        "^src/(math|structure)/.*$|^specs/(semantic-space-envelope|world-genome).*|^docs/(mathematical-substrate|semantic-space-language|world-genome|dynamic-kymatic-layer|benchmark-reference-metrics)[.]md$|^tests/math-substrate[.]test[.]mjs$|^benchmarks/(math-baseline[.]mjs|results/.*)$"
+      ],
+      "entrypoints": [
+        "src/structure/weighted-graph.mjs",
+        "src/math/spectral.mjs",
+        "specs/world-genome.v1.schema.json"
+      ]
+    },
+    {
+      "id": "world",
+      "label": "Playable Nexus and marketplace",
+      "stage": "EXECUTE",
+      "purpose": "Navigate nine regions, maintain local avatar state, market exchange and bounded local domain permissions.",
+      "terms": [
+        "world",
+        "gate",
+        "agora",
+        "forge",
+        "market",
+        "archive",
+        "athenaeum",
+        "observatory",
+        "commons",
+        "workshop",
+        "avatar",
+        "ring",
+        "marketplace",
+        "portal"
+      ],
+      "patterns": [
+        "^(app|website)/world(-runtime)?[.](mjs|html|css)$|^(app|website)/world3d(-runtime|-rings|-domains)?[.](mjs|html|css)$|^docs/(nexus-3d-morphogenesis|nexus-rings-marketplace|nexus-world-runtime)[.]md$|^tests/(world-runtime|world3d-rings|world3d-runtime|world-preview)[.]test[.]mjs$"
+      ],
+      "entrypoints": [
+        "app/world.html",
+        "app/world3d.html",
+        "app/world3d-runtime.mjs",
+        "app/world3d-rings.mjs"
+      ]
+    },
+    {
+      "id": "assets",
+      "label": "World assets, rendering and geometric mold",
+      "stage": "ASSEMBLE",
+      "purpose": "Validate authored bytes and provenance, assemble scenes and tier graphics quality without pretending an empty manifest is finished.",
+      "terms": [
+        "asset",
+        "harbor",
+        "shamayim",
+        "glb",
+        "gltf",
+        "geometry",
+        "procedural",
+        "pbr",
+        "rendering",
+        "reflection",
+        "scene",
+        "performance"
+      ],
+      "patterns": [
+        "^(assets|worlds)/.*$|^website/assets/.*$|^schemas/nexus-world-assets.*$|^(src|website/src)/world-assets([.]mjs|/.*)$|^(app|website)/world3d-(assets|shamayim|expansion)[.]mjs$|^scripts/(validate-world-assets|sync-nexus-preview)[.]mjs$|^docs/(nexus-world-asset-pipeline|shamayim-harbor-visual-upgrade|world-asset-pipeline)[.]md$|^tests/(world-asset-estate|world-asset-package|world-assets)[.]test[.]mjs$"
+      ],
+      "entrypoints": [
+        "worlds/shamayim-harbor/world.manifest.json",
+        "assets/worlds/shamayim-harbor/manifest.json",
+        "scripts/validate-world-assets.mjs",
+        "app/world3d-assets.mjs"
+      ]
+    },
+    {
+      "id": "verification",
+      "label": "Veridex and evidence",
+      "stage": "VERIFY",
+      "purpose": "Fingerprint, evaluate and retain observations and receipts; model output is not independent verification.",
+      "terms": [
+        "veridex",
+        "evidence",
+        "verification",
+        "receipt",
+        "multimodal",
+        "analyzer",
+        "media",
+        "integrity",
+        "qa",
+        "fingerprint"
+      ],
+      "patterns": [
+        "^src/(evidence|veridex.*)[.]mjs$|^api/veridex[.]mjs$|^veridex([.]mjs|[.]css|/.*)$|^index[.]html$|^verification/.*$|^docs/(veridex-analyzer-architecture|veridex-multimedia-intake|verification-contract)[.]md$|^tests/veridex.*[.]test[.]mjs$"
+      ],
+      "entrypoints": [
+        "src/veridex.mjs",
+        "src/veridex-analyzers.mjs",
+        "src/evidence.mjs",
+        "veridex/index.html"
+      ]
+    },
+    {
+      "id": "handoff",
+      "label": "CinemaSwarm and generator interoperability",
+      "stage": "HANDOFF",
+      "purpose": "Preserve versioned world seed, provenance and explicit destination confirmation across project boundaries.",
+      "terms": [
+        "cinemaswarm",
+        "cinema",
+        "swarm",
+        "world",
+        "seed",
+        "handoff",
+        "export",
+        "import",
+        "production",
+        "studio",
+        "interop"
+      ],
+      "patterns": [
+        "^adapters/cinema-swarm/.*$|^docs/cinema-swarm-world-seed-adapter[.]md$|^tests/(cinema-swarm-world-seed|world3d-cinemaswarm-launch)[.]test[.]mjs$"
+      ],
+      "entrypoints": [
+        "adapters/cinema-swarm/world-seed.mjs",
+        "tests/world3d-cinemaswarm-launch.test.mjs"
+      ]
+    },
+    {
+      "id": "experience",
+      "label": "Local assistant, life navigation and visual system",
+      "stage": "INTERACT",
+      "purpose": "Deliver user-visible controls, accessible UI and goals without granting authority through the interface.",
+      "terms": [
+        "assistant",
+        "chat",
+        "life",
+        "navigation",
+        "goal",
+        "interface",
+        "ui",
+        "design",
+        "accessibility",
+        "user"
+      ],
+      "patterns": [
+        "^app/(app[.]mjs|index[.]html|styles[.]css|life[.](html|css|mjs))$|^src/life-navigation[.]mjs$|^docs/(design-system|life-navigation|local-assistant-interface|ui-acceptance-rubric)[.]md$|^DESIGN_TOOLCHAIN[.]md$|^tests/life-navigation(-api)?[.]test[.]mjs$"
+      ],
+      "entrypoints": [
+        "app/index.html",
+        "app/life.html",
+        "src/life-navigation.mjs"
+      ]
+    },
+    {
+      "id": "transport",
+      "label": "Local host and transport boundaries",
+      "stage": "SERVE",
+      "purpose": "Expose only intended routes, local host interfaces and desktop lifecycle; preserve origin and privacy boundaries.",
+      "terms": [
+        "server",
+        "host",
+        "http",
+        "ipc",
+        "desktop",
+        "transport",
+        "csp",
+        "local",
+        "loopback",
+        "route",
+        "electron"
+      ],
+      "patterns": [
+        "^src/(http|ipc|local-app-server)[.]mjs$|^desktop/.*$|^docs/desktop-wrapper[.]md$|^tests/(local-app-server|transport)[.]test[.]mjs$"
+      ],
+      "entrypoints": [
+        "src/local-app-server.mjs",
+        "desktop/main.cjs",
+        "src/http.mjs"
+      ]
+    },
+    {
+      "id": "delivery",
+      "label": "Build, QA and release",
+      "stage": "DELIVER",
+      "purpose": "Reconcile, build, test and release without conflating review candidates with deployed production.",
+      "terms": [
+        "build",
+        "packaging",
+        "ci",
+        "release",
+        "deploy",
+        "integration",
+        "dependency",
+        "delivery",
+        "readme"
+      ],
+      "patterns": [
+        "^[.]github/.*$|^[.]gitignore$|^README[.]md$|^package(-lock)?[.]json$|^website/(index[.]html|styles[.]css)$|^docs/(community-website|nexus-canonical-integration|product-strategy|public-release|reconstruction)[.]md$"
+      ],
+      "entrypoints": [
+        "README.md",
+        "package.json",
+        ".github/workflows/ci.yml",
+        "docs/nexus-canonical-integration.md"
+      ]
+    }
+  ],
+  "workflows": [
+    {
+      "id": "context-gestation",
+      "description": "Source-oriented information processing; compile once, hydrate only the relevant region, preserve lineage and feed verified change back.",
+      "stages": [
+        {
+          "id": "SOURCE",
+          "contexts": [
+            "governance",
+            "substrate"
+          ]
+        },
+        {
+          "id": "DECOMPILE",
+          "contexts": [
+            "context",
+            "semantic"
+          ]
+        },
+        {
+          "id": "INDEX",
+          "contexts": [
+            "context",
+            "continuity"
+          ]
+        },
+        {
+          "id": "RECONCILE",
+          "contexts": [
+            "relationship",
+            "continuity"
+          ]
+        },
+        {
+          "id": "HYDRATE",
+          "contexts": [
+            "agent",
+            "semantic"
+          ]
+        },
+        {
+          "id": "PLAN_AUTHORIZE",
+          "contexts": [
+            "relationship",
+            "agent"
+          ]
+        },
+        {
+          "id": "EXECUTE",
+          "contexts": [
+            "world",
+            "experience",
+            "transport",
+            "assets",
+            "handoff"
+          ]
+        },
+        {
+          "id": "VERIFY",
+          "contexts": [
+            "verification",
+            "delivery"
+          ]
+        },
+        {
+          "id": "SEAL_FEEDBACK",
+          "contexts": [
+            "continuity",
+            "context"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "agent-lifecycle",
+      "description": "Identity through scoped proposal and verification. Host scheduler and autonomous execution not completed.",
+      "stages": [
+        {
+          "id": "GENESIS",
+          "contexts": [
+            "governance",
+            "agent"
+          ]
+        },
+        {
+          "id": "INSTANTIATE",
+          "contexts": [
+            "agent",
+            "semantic"
+          ]
+        },
+        {
+          "id": "HYDRATE",
+          "contexts": [
+            "continuity",
+            "agent"
+          ]
+        },
+        {
+          "id": "AUTHORIZE",
+          "contexts": [
+            "relationship"
+          ]
+        },
+        {
+          "id": "PROPOSE",
+          "contexts": [
+            "agent",
+            "substrate"
+          ]
+        },
+        {
+          "id": "VERIFY",
+          "contexts": [
+            "verification"
+          ]
+        },
+        {
+          "id": "CHECKPOINT",
+          "contexts": [
+            "continuity"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "world-to-studio",
+      "description": "World seed, geometry, assets, interaction, verification and explicit Studio handoff.",
+      "stages": [
+        {
+          "id": "GENOME",
+          "contexts": [
+            "semantic"
+          ]
+        },
+        {
+          "id": "ASSEMBLE",
+          "contexts": [
+            "assets"
+          ]
+        },
+        {
+          "id": "INHABIT",
+          "contexts": [
+            "world",
+            "agent"
+          ]
+        },
+        {
+          "id": "VERIFY",
+          "contexts": [
+            "verification",
+            "delivery"
+          ]
+        },
+        {
+          "id": "HANDOFF",
+          "contexts": [
+            "handoff"
+          ]
+        },
+        {
+          "id": "PERSIST",
+          "contexts": [
+            "continuity"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "evidence-lineage",
+      "description": "Ingest, fingerprint, analyze, independently verify and preserve the receipt.",
+      "stages": [
+        {
+          "id": "SOURCE",
+          "contexts": [
+            "governance",
+            "transport"
+          ]
+        },
+        {
+          "id": "ANALYZE",
+          "contexts": [
+            "verification",
+            "semantic"
+          ]
+        },
+        {
+          "id": "VERIFY",
+          "contexts": [
+            "verification"
+          ]
+        },
+        {
+          "id": "SEAL",
+          "contexts": [
+            "continuity"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "release",
+      "description": "Coordinate repository changes, validation, packaging and separately authorized release.",
+      "stages": [
+        {
+          "id": "ORIENT",
+          "contexts": [
+            "context",
+            "governance"
+          ]
+        },
+        {
+          "id": "IMPLEMENT",
+          "contexts": [
+            "substrate",
+            "relationship",
+            "continuity",
+            "agent",
+            "semantic",
+            "world",
+            "assets",
+            "verification",
+            "handoff",
+            "experience",
+            "transport"
+          ]
+        },
+        {
+          "id": "VERIFY",
+          "contexts": [
+            "verification",
+            "delivery"
+          ]
+        },
+        {
+          "id": "REVIEW_RELEASE",
+          "contexts": [
+            "delivery"
+          ]
+        }
+      ]
+    }
+  ]
+}

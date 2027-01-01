@@ -13,6 +13,10 @@ Navel Gazer is an open project developing a private, local-first personal AI ass
 - **Failure containment:** model or connector failures should not silently compromise unrelated resources.
 - **Public benefit:** explore responsible applications that improve human well-being and planetary conditions, measuring outcomes rather than assuming benefit.
 
+## Source-oriented context architecture
+
+[Start at the logical Nexus origin](architecture/README.md): browse the complete context-indexed tree, workflows, source traces, geometric mold, and the Relational Hydrodynamics design contract.
+
 ## Current foundation
 
 The runtime provides explicit system composition, lifecycle control, resources, interfaces, relationships, evidence, provenance, authorization, execution, synchronization, persistence, extensions, observability, local agent mounting, and a governed tool router. Model-proposed actions are proposals only: registered tools pass through capability and authorization checks, and consequential actions require host-mediated user approval.
@@ -35,7 +39,7 @@ The implementation composes a canonical identity record, a Seraphim morphogenic 
 
 ### Continuous Agent Runtime
 
-The [Continuous Agent Runtime](docs/continuous-agent-runtime.md) defines a persistent, event-driven supervisor for streaming hydration, durable identity/state, proactive objectives, and governed autonomous work. A conversation is an interaction surface, not the agent's lifetime boundary. The supervisor itself remains a planned implementation; this contract does not claim perpetual execution or consciousness.
+The [Continuous Agent Runtime](docs/continuous-agent-runtime.md) defines a persistent, event-driven supervisor for streaming hydration, durable identity/state, proactive objectives, and governed autonomous work. A conversation is an interaction surface, not the agent's lifetime boundary. The local durable proposal-cycle supervisor core is implemented; host scheduling, provider integration and autonomous external action execution remain follow-on work. This does not claim perpetual execution or consciousness.
 
 ### Semantic and simulation architecture
 

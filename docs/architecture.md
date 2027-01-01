@@ -1,5 +1,7 @@
 # Architecture
 
+For the source-oriented repository navigation, complete file index, geometry mold and workflow stages, see [Nexus context architecture](../architecture/README.md). The [Relational Hydrodynamics contract](relational-hydrodynamics.md) explains the engineering translation and hypotheses.
+
 ## Layers
 
 | Layer | Implementation | Purpose |
