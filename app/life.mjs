@@ -2,9 +2,21 @@ const $ = selector => document.querySelector(selector);
 const state = { goals: [], summary: null };
 const labels = { education:'Education', career:'Career', housing:'Housing', finance:'Finance', wellbeing:'Wellbeing', personal:'Personal' };
 async function api(path, options = {}) {
-  const response = await fetch(path, { ...options, headers: { ...(options.body ? { 'content-type': 'application/json' } : {}), ...(options.headers || {}) } });
+  let response;
+  try {
+    response = await fetch(path, { ...options, headers: { ...(options.body ? { 'content-type': 'application/json' } : {}), ...(options.headers || {}) } });
+  } catch {
+    throw new Error('Your map could not be reached. Check that the app is open, then try again.');
+  }
   const payload = await response.json().catch(() => ({}));
-  if (!response.ok) throw new Error(payload.error || 'Local request failed (' + response.status + ')');
+  if (!response.ok) {
+    const message = response.status === 400
+      ? 'Please review the information and try again.'
+      : response.status === 404
+        ? 'That item may no longer be available. Refresh and try again.'
+        : 'That request could not be completed. Please try again in a moment.';
+    throw new Error(message);
+  }
   return payload;
 }
 function el(tag, className, text) {
@@ -68,7 +80,7 @@ function render() {
     }
     card.append(quests);
     const footer = el('div', 'goal-footer');
-    footer.append(el('small', '', goal.status === 'complete' ? 'DESTINATION REACHED · USER-CONFIRMED' : 'LOCAL PLAN · USER-LED'));
+    footer.append(el('small', '', goal.status === 'complete' ? 'DESTINATION REACHED · USER-CONFIRMED' : 'YOUR PLAN · USER-LED'));
     const remove = el('button', 'delete-goal', 'Delete goal');
     remove.type = 'button';
     remove.addEventListener('click', async () => {
@@ -80,13 +92,13 @@ function render() {
   }
 }
 async function load() {
-  $('#sync-label').textContent = 'SYNCING LOCAL STATE…';
+  $('#sync-label').textContent = 'UPDATING YOUR MAP…';
   try {
     const payload = await api('/api/life/goals');
     state.goals = payload.goals; state.summary = payload.summary; render();
-    $('#sync-label').textContent = 'LOCAL STATE · SAVED';
+    $('#sync-label').textContent = 'YOUR MAP IS SAVED';
   } catch (error) {
-    $('#sync-label').textContent = 'LOCAL STATE · UNAVAILABLE';
+    $('#sync-label').textContent = 'COULD NOT LOAD YOUR MAP';
     $('#goal-list').replaceChildren(el('p', 'muted', error.message));
   }
 }

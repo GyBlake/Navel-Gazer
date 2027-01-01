@@ -1,0 +1,18 @@
+{
+  "schema": "nexus.world-assets.v1",
+  "worldId": "shamayim-harbor",
+  "revision": 1,
+  "units": "meters",
+  "coordinateSystem": "right-handed-y-up",
+  "budgets": {
+    "maxTriangles": 1200000,
+    "maxTextureDimension": 4096,
+    "maxAssets": 80
+  },
+  "assets": [],
+  "scene": {
+    "assembly": "manifest-first-with-procedural-fallback",
+    "visualCanon": "moonlit-caribbean-harbor-crystalline-blue-gold-dolphin",
+    "fallbackModule": "/world3d-shamayim.mjs"
+  }
+}

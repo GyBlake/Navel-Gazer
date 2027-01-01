@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createBootState, advanceBoot, createRelationship, transitionRelationship, createState, advanceState } from '../../src/index.mjs';
+import { createEvidence } from '../../src/evidence.mjs';
 
 test('core domains compose without collapsing their state models', () => {
   let boot = createBootState();
@@ -12,7 +13,11 @@ test('core domains compose without collapsing their state models', () => {
   relationship = transitionRelationship(relationship, 'IDENTIFIED');
 
   let state = createState();
-  state = advanceState(state, 'PARSED', { source: 'integration-test' });
+  state = advanceState(state, 'PARSED', createEvidence({
+    source: 'integration-test',
+    method: 'automated-test',
+    data: { fixture: true }
+  }));
 
   assert.equal(relationship.state, 'IDENTIFIED');
   assert.equal(state.stage, 'PARSED');
