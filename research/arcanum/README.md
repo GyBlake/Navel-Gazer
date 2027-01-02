@@ -36,6 +36,7 @@
 | [21 Mesopotamian Astrolabes: Three Stars Each](21-mesopotamian-astrolabes-three-stars-each.md) | Cuneiform star-calendar and celestial-path lists; Astrolabe B / VAT 9416 and related witnesses | Focused source-family dossier; witness census, star-name concordance, and function of Astrolabe B's List remain open |
 | [22 Mesopotamian Provoked Oracles and Fortune-Telling Texts](22-mesopotamian-provoked-oracles-fortune-telling.md) | STT 73 and parallels; induced dreams, shooting-star signs, animal behaviour, and YBC 9863 | Focused source-family dossier; fragment concordance, collation, and practice-context audit open |
 | [23 Ancient Egyptian Book of Coming Forth by Day](23-egyptian-book-of-coming-forth-by-day.md) | Egyptian funerary formulae, Coffin Text antecedents, judgment, transfiguration, named papyrus and amulet witnesses | Focused source-family dossier; early witness census, lexical and textual collation open |
+| [24 Ancient Egyptian Coffin Texts](24-egyptian-coffin-texts.md) | Middle Kingdom mortuary inscriptions; de Buck editions; five CT-to-BD passage concordances | Focused dossier; witness and line collation open |
 
 ## Scope coverage and registration gaps
 
@@ -53,7 +54,7 @@ The table above indexes particular research records, not every agreed source fam
 | Tarot and cartomancy | 03; cartomancy beyond Tarot open |
 | Renaissance learned magic | 05; broader technical texts open |
 | Greco-Egyptian magical formularies | 11; corpus concordance open |
-| Ancient Egyptian funerary traditions | 23; Pyramid Texts, Coffin Texts, Amduat, Book of Gates and Books of Breathing need separate dossiers |
+| Ancient Egyptian funerary traditions | 23–24; Pyramid Texts, Amduat, Book of Gates and Books of Breathing need separate dossiers |
 | Grimoires | UNMEASURED; dedicated medieval/early modern corpus missing |
 | Rosicrucian currents | UNMEASURED; dedicated dossier missing |
 | Freemasonry | UNMEASURED; dedicated dossier missing |
@@ -93,7 +94,7 @@ The table above indexes particular research records, not every agreed source fam
 
 1. Expand each dossier with chapter-level primary-text extracts and edition-specific citations.
 2. Add manuscript witnesses, textual variants, and translation comparisons. The Dionysian record now identifies Sinai Syr. 52 as the early Syriac witness while leaving codex-level collation open. Dossier 22 records the 2026 editions of four British Museum fragments and Yale tablet YBC 9863, while leaving a complete fragment concordance open.
-3. Continue Egyptian funerary source registration through separate Coffin Texts, Pyramid Texts, Amduat and Book of Gates dossiers. Expand underrepresented families in the scope register rather than treating already dense Mesopotamian coverage as complete corpus registration. Retain the open tablet-level EAE, MUL.APIN, Diaries, mathematical astronomy, Astrolabe and provoked-oracle concordances (17–22), and the PGM/GEMF/PDM concordance (11).
+3. Continue Egyptian funerary source registration through separate Pyramid Texts, Amduat and Book of Gates dossiers. Expand underrepresented families in the scope register rather than treating already dense Mesopotamian coverage as complete corpus registration. Retain the open tablet-level EAE, MUL.APIN, Diaries, mathematical astronomy, Astrolabe and provoked-oracle concordances (17–22), and the PGM/GEMF/PDM concordance (11).
 4. Build a concept index only after the source-level records exist.
 5. Build a chronology and transmission graph with evidence attached to every edge.
 6. Compare historical materials with the Nexus mandala ontology only in a separate correspondence layer.
