@@ -562,3 +562,9 @@ Open gaps:
 
 **UNMEASURED:** full corpus/passage concordance, museum identifiers for early witnesses, manuscript collation, lexical range and related Egyptian funerary families. The source-family entry is not exhaustive.
 
+
+## 23. Ancient Egyptian Coffin Texts
+
+Source dossier: [24-egyptian-coffin-texts.md](24-egyptian-coffin-texts.md), ARC-EGY-FUN-02. Modern corpus designation; anonymous Egyptian mortuary inscriptions, First Intermediate Period and Middle Kingdom, approximately 2100–1650 BCE (Allen 2006). Witness anchor UC 59424 and site records Harageh 671, Sedment 2111: https://www.ucl.ac.uk/museums-static/digitalegypt/literature/religious/coffin.html.
+
+Bibliography: de Buck, *The Egyptian Coffin Texts*, I–VII (1935–1961), OIP 34, 49, 64, 67, 73, 81, 87; Allen VIII (2006), Middle Kingdom copies of Pyramid Texts, https://doi.org/10.83354/k06q-x428. Chronology separates ancient witnesses from modern editions. Vocabulary: CT editorial spell number, ḏd-mdw recitation, shabti funerary figure. Evidence-linked direct textual continuity at composition level: CT 335 → BD 17; CT 314 → BD 1 (partial); CT 472 → BD 6; CT 222 → BD 56; CT 404–405 → BD 99. UCL chapter-specific citations and limitations are in dossier 24. Exact witness-level collation and earliest individual composition dates UNMEASURED. No Nexus correspondence asserted.
