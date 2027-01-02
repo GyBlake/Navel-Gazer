@@ -2,10 +2,10 @@
 
 Do not edit this view directly. See [Context policy](contexts.json) and [Architecture](README.md).
 
-- **files:** 329
+- **files:** 331
 - **contexts:** 15
 - **workflows:** 5
-- **relations:** 409
+- **relations:** 410
 - **exactMirrors:** 37
 - **surfaceVariants:** 3
 
@@ -426,6 +426,8 @@ Reconcile, build, test and release without conflating review candidates with dep
 | [package-lock.json](../package-lock.json) | build-control | repository | — |
 | [package.json](../package.json) | build-control | repository | — |
 | [README.md](../README.md) | guidance | repository | — |
+| [scripts/build-vercel-preview.mjs](../scripts/build-vercel-preview.mjs) | build-control | repository | — |
+| [tests/preview-build.test.mjs](../tests/preview-build.test.mjs) | test | verification | — |
 | [vercel.json](../vercel.json) | implementation | repository | — |
 | [website/index.html](../website/index.html) | implementation | public-surface | — |
 | [website/styles.css](../website/styles.css) | implementation | public-surface | — |

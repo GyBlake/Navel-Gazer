@@ -16,7 +16,7 @@ digraph NexusContextMold {
   "handoff" [label="CinemaSwarm and generator interoperability\nHANDOFF • 4 files"];
   "experience" [label="Local assistant, life navigation and visual system\nINTERACT • 14 files"];
   "transport" [label="Local host and transport boundaries\nSERVE • 11 files"];
-  "delivery" [label="Build, QA and release\nDELIVER • 17 files"];
+  "delivery" [label="Build, QA and release\nDELIVER • 19 files"];
   "composition" [label="System composition and API facades\nCOMPOSE • 6 files"];
   origin -> "context" [style=dashed,label="navigation"];
   "assets" -> "world" [label="4"];

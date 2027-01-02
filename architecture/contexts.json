@@ -395,7 +395,7 @@
         "readme"
       ],
       "patterns": [
-        "^[.]github/.*$|^[.]gitignore$|^README[.]md$|^vercel[.]json$|^package(-lock)?[.]json$|^website/(index[.]html|styles[.]css)$|^docs/(community-website|nexus-canonical-integration|product-strategy|public-release|reconstruction)[.]md$"
+        "^[.]github/.*$|^[.]gitignore$|^README[.]md$|^vercel[.]json$|^package(-lock)?[.]json$|^scripts/build-vercel-preview[.]mjs$|^tests/preview-build[.]test[.]mjs$|^website/(index[.]html|styles[.]css)$|^docs/(community-website|nexus-canonical-integration|product-strategy|public-release|reconstruction)[.]md$"
       ],
       "entrypoints": [
         "README.md",

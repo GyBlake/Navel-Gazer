@@ -29,3 +29,5 @@
 #companion-actions{display:grid;gap:8px;margin:12px 0}#companion-actions[hidden]{display:none}#companion-animation{display:block;width:100%;margin-top:6px;padding:9px;background:#101f20;color:#e4eee8;border:1px solid #45645b;font:inherit;border-radius:4px}#companion-animation:focus-visible{outline:2px solid #8dcfa6;outline-offset:2px}
 
 #companion-expressions{display:grid;gap:10px;margin:12px 0}#companion-expressions[hidden]{display:none}#companion-expressions input{display:block;width:100%;accent-color:#8dcfa6;margin-top:5px}
+
+#companion-expressions .expression-note{margin:0;color:#b9cabf;font:11px/1.5 var(--sans)}#companion-expressions input[type=range]{min-height:24px;touch-action:pan-y}

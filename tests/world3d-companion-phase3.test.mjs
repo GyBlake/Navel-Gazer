@@ -32,3 +32,18 @@ test('private rig crossfades between overlapping clip motions instead of snappin
  const root=new T.Group(),idle=new T.AnimationClip('Idle',1,[new T.NumberKeyframeTrack('.position[x]',[0,1],[0,0])]),greet=new T.AnimationClip('Greet',1,[new T.NumberKeyframeTrack('.position[x]',[0,1],[6,6])]);
  const c=createCompanionAnimationController(root,[idle,greet]);c.update(.1);c.play('Greet');c.update(.075);assert.ok(root.position.x>0&&root.position.x<6);c.update(.1);assert.ok(root.position.x>5);c.dispose();
 });
+
+test('natural-language rig clip names select the correct resting and locomotion loops',()=>{
+ const root=new T.Group(),clip=(name,n)=>new T.AnimationClip(name,1,[new T.NumberKeyframeTrack('.position[x]',[0,1],[n,n])]);
+ const c=createCompanionAnimationController(root,[clip('Gentle nod',1),clip('Idle breathing',0),clip('Walk in place',3),clip('Walk celebration',9)]);
+ assert.equal(c.idle,'Idle breathing');assert.equal(c.walk,'Walk in place');assert.equal(c.current,c.idle);
+ c.setMoving(true);c.update(.2);assert.equal(c.current,c.walk);assert.ok(Math.abs(root.position.x-3)<1e-6);c.setMoving(false);c.update(.2);assert.equal(c.current,c.idle);assert.ok(Math.abs(root.position.x)<1e-6);c.dispose();
+});
+
+test('manual expression override is reapplied after idle mixer and resets to clip control',()=>{
+ const root=new T.Group();for(let i=0;i<2;i++){const m=new T.Mesh(new T.BoxGeometry(),new T.MeshBasicMaterial());m.name='Face'+i;m.morphTargetDictionary={Blink:0,Smile:1};m.morphTargetInfluences=[0,0];root.add(m);}
+ const tracks=root.children.map(m=>new T.NumberKeyframeTrack(m.name+'.morphTargetInfluences[Smile]',[0,1],[.1,.1]));
+ const e=discoverCompanionExpressions(root),a=createCompanionAnimationController(root,[new T.AnimationClip('Idle breathing',1,tracks)]);
+ a.update(.1);e.set('Smile',.75);e.prepare();a.update(.1);e.apply();assert.ok(root.children.every(m=>Math.abs(m.morphTargetInfluences[1]-.75)<1e-6));
+ e.reset();e.prepare();a.update(.1);e.apply();assert.ok(root.children.every(m=>Math.abs(m.morphTargetInfluences[1]-.1)<1e-6));assert.equal(e.get('Smile'),null);a.dispose();
+});

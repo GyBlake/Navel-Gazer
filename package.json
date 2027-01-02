@@ -28,7 +28,8 @@
     "context:index": "node ./scripts/context-index.mjs",
     "context:check": "node ./scripts/context-index.mjs --check",
     "context:query": "node ./bin/nexus-context.mjs",
-    "bench:context": "node ./benchmarks/context-routing.mjs"
+    "bench:context": "node ./benchmarks/context-routing.mjs",
+    "build:preview": "node ./scripts/build-vercel-preview.mjs"
   },
   "license": "Apache-2.0",
   "devDependencies": {
