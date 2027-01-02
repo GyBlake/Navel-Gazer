@@ -1,0 +1,249 @@
+{
+  "schema": "nexus.world-manifest.v1",
+  "world": {
+    "id": "nexus-world:agora",
+    "name": "Agora of Voices",
+    "domainId": "agora",
+    "revision": 2,
+    "units": "meters",
+    "coordinateSystem": "right-handed-y-up",
+    "spawn": {
+      "x": 0,
+      "y": 0,
+      "z": 13
+    }
+  },
+  "assets": [
+    {
+      "id": "agora-signature-landmark",
+      "format": "glb",
+      "uri": "/assets/worlds/agora/signature-landmark.glb",
+      "sha256": "8bbdd3e0a38d46abc2376c8de16f0003d959f9ba0df833a191f090630df398cf",
+      "license": {
+        "spdx": "Apache-2.0",
+        "source": "scripts/compile-nexus-landmarks.mjs",
+        "author": "Navel-Gazer contributors",
+        "attribution": "Original Nexus landmark geometry, repository Apache-2.0 license"
+      },
+      "provenance": {
+        "source": "Authored procedural hard-surface geometry; no external assets",
+        "creator": "Navel-Gazer contributors",
+        "createdAt": "2027-01-01T00:00:00.000Z"
+      },
+      "triangleCount": 14292
+    }
+  ],
+  "placements": [
+    {
+      "id": "agora-terrain",
+      "kind": "terrain",
+      "procedural": {
+        "factory": "ridged-terrain",
+        "parameters": {
+          "domainId": "agora",
+          "architecture": "terrace"
+        }
+      },
+      "transform": {
+        "position": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "scale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        }
+      }
+    },
+    {
+      "id": "agora-city",
+      "kind": "city",
+      "procedural": {
+        "factory": "procedural-city",
+        "parameters": {
+          "domainId": "agora",
+          "architecture": "terrace"
+        }
+      },
+      "transform": {
+        "position": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "scale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        }
+      }
+    },
+    {
+      "id": "agora-foliage",
+      "kind": "foliage",
+      "procedural": {
+        "factory": "instanced-foliage",
+        "parameters": {
+          "domainId": "agora",
+          "architecture": "terrace"
+        }
+      },
+      "transform": {
+        "position": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "scale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        }
+      }
+    },
+    {
+      "id": "agora-water",
+      "kind": "water",
+      "procedural": {
+        "factory": "wave-basin",
+        "parameters": {
+          "domainId": "agora",
+          "architecture": "terrace"
+        }
+      },
+      "transform": {
+        "position": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "scale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        }
+      }
+    },
+    {
+      "id": "agora-sky",
+      "kind": "sky",
+      "procedural": {
+        "factory": "art-directed-sky",
+        "parameters": {
+          "domainId": "agora",
+          "architecture": "terrace"
+        }
+      },
+      "transform": {
+        "position": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "scale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        }
+      }
+    },
+    {
+      "id": "agora-companion",
+      "kind": "companion",
+      "procedural": {
+        "factory": "procedural-companion",
+        "parameters": {
+          "domainId": "agora",
+          "architecture": "terrace"
+        }
+      },
+      "transform": {
+        "position": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "scale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        }
+      }
+    },
+    {
+      "id": "agora-signature-landmark",
+      "kind": "architecture",
+      "assetId": "agora-signature-landmark",
+      "transform": {
+        "position": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "scale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        }
+      },
+      "quality": {
+        "triangleBudget": 14292
+      },
+      "proceduralFallback": {
+        "factory": "domain-landmark",
+        "parameters": {
+          "domainId": "agora",
+          "architecture": "terrace"
+        }
+      }
+    }
+  ],
+  "qualityBudgets": {
+    "maxDrawCalls": 450,
+    "maxTriangles": 220000,
+    "maxTextureBytes": 134217728,
+    "maxFrameTimeMs": 41.67
+  },
+  "provenance": {
+    "source": "Navel-Gazer original environment and landmark package",
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "visualCanon": "terrace"
+  }
+}

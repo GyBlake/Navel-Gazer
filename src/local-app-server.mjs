@@ -44,7 +44,7 @@ const STATIC_FILES = new Map([
   ['/world.css','world.css'],
   ['/world.mjs','world.mjs'],
   ['/world-runtime.mjs','world-runtime.mjs'],
-  ...['world3d.html','world3d.css','world3d.mjs','world3d-runtime.mjs','world3d-shamayim.mjs','world3d-expansion.mjs','world3d-domains.mjs','world3d-assets.mjs','world3d-rings.mjs'].map(name=>['/'+name,name])
+  ...['world3d.html','world3d.css','world3d.mjs','world3d-runtime.mjs','world3d-shamayim.mjs','world3d-expansion.mjs','world3d-domains.mjs','world3d-assets.mjs','world3d-rings.mjs','world3d-graphics.mjs','world3d-environment.mjs','world3d-companions.mjs','world3d-art.mjs','world3d-private-companion.mjs'].map(name=>['/'+name,name])
 ]);
 
 function sendJson(response, status, value) {
@@ -417,7 +417,7 @@ export async function createLocalAppServer({
         const importMap=content.toString('utf8').match(/<script type="importmap">([^<]+)<\/script>/)?.[1];
         if(!importMap)throw new Error('World import map missing');
         const hash=createHash('sha256').update(importMap).digest('base64');
-        response.setHeader('content-security-policy',String(response.getHeader('content-security-policy')).replace("script-src 'self'","script-src 'self' 'sha256-"+hash+"'"));
+        response.setHeader('content-security-policy',String(response.getHeader('content-security-policy')).replace("script-src 'self'","script-src 'self' 'sha256-"+hash+"'").replace("img-src 'self' data:","img-src 'self' data: blob:"));
       }
       response.writeHead(200,{'content-type':type,'cache-control':'no-store','x-content-type-options':'nosniff'});
       response.end(content);

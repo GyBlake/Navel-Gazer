@@ -1,0 +1,56 @@
+{
+  "schema": "nexus.world-assets.v1",
+  "worldId": "observatory",
+  "revision": 2,
+  "units": "meters",
+  "coordinateSystem": "right-handed-y-up",
+  "budgets": {
+    "maxTriangles": 60000,
+    "maxTextureDimension": 1024,
+    "maxAssets": 8
+  },
+  "assets": [
+    {
+      "id": "observatory-signature-landmark",
+      "kind": "environment",
+      "format": "glb",
+      "uri": "/assets/worlds/observatory/signature-landmark.glb",
+      "license": {
+        "spdx": "Apache-2.0",
+        "source": "scripts/compile-nexus-landmarks.mjs",
+        "author": "Navel-Gazer contributors",
+        "attribution": "Original Nexus landmark geometry, repository Apache-2.0 license"
+      },
+      "provenance": {
+        "origin": "Authored procedural hard-surface geometry; no external assets",
+        "createdAt": "2027-01-01T00:00:00.000Z",
+        "sha256": "bceded56c64d846f6101e910e1bb4d546ae48dd77cecabcd0c6cb24e4145f82e"
+      },
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "quality": {
+        "triangles": 9148,
+        "maxTextureDimension": 0
+      }
+    }
+  ],
+  "scene": {
+    "assembly": "verified-asset-with-procedural-fallback",
+    "visualCanon": "spire"
+  }
+}

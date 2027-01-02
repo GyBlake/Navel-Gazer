@@ -1,0 +1,249 @@
+{
+  "schema": "nexus.world-manifest.v1",
+  "world": {
+    "id": "nexus-world:gate",
+    "name": "Nexus Gate",
+    "domainId": "gate",
+    "revision": 2,
+    "units": "meters",
+    "coordinateSystem": "right-handed-y-up",
+    "spawn": {
+      "x": 0,
+      "y": 0,
+      "z": 13
+    }
+  },
+  "assets": [
+    {
+      "id": "gate-signature-landmark",
+      "format": "glb",
+      "uri": "/assets/worlds/gate/signature-landmark.glb",
+      "sha256": "ae866b6bc35b4e2a9c3f07eda994adb4ee4c7f835ec6528dd343308643531400",
+      "license": {
+        "spdx": "Apache-2.0",
+        "source": "scripts/compile-nexus-landmarks.mjs",
+        "author": "Navel-Gazer contributors",
+        "attribution": "Original Nexus landmark geometry, repository Apache-2.0 license"
+      },
+      "provenance": {
+        "source": "Authored procedural hard-surface geometry; no external assets",
+        "creator": "Navel-Gazer contributors",
+        "createdAt": "2027-01-01T00:00:00.000Z"
+      },
+      "triangleCount": 6144
+    }
+  ],
+  "placements": [
+    {
+      "id": "gate-terrain",
+      "kind": "terrain",
+      "procedural": {
+        "factory": "ridged-terrain",
+        "parameters": {
+          "domainId": "gate",
+          "architecture": "monolith"
+        }
+      },
+      "transform": {
+        "position": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "scale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        }
+      }
+    },
+    {
+      "id": "gate-city",
+      "kind": "city",
+      "procedural": {
+        "factory": "procedural-city",
+        "parameters": {
+          "domainId": "gate",
+          "architecture": "monolith"
+        }
+      },
+      "transform": {
+        "position": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "scale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        }
+      }
+    },
+    {
+      "id": "gate-foliage",
+      "kind": "foliage",
+      "procedural": {
+        "factory": "instanced-foliage",
+        "parameters": {
+          "domainId": "gate",
+          "architecture": "monolith"
+        }
+      },
+      "transform": {
+        "position": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "scale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        }
+      }
+    },
+    {
+      "id": "gate-water",
+      "kind": "water",
+      "procedural": {
+        "factory": "wave-basin",
+        "parameters": {
+          "domainId": "gate",
+          "architecture": "monolith"
+        }
+      },
+      "transform": {
+        "position": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "scale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        }
+      }
+    },
+    {
+      "id": "gate-sky",
+      "kind": "sky",
+      "procedural": {
+        "factory": "art-directed-sky",
+        "parameters": {
+          "domainId": "gate",
+          "architecture": "monolith"
+        }
+      },
+      "transform": {
+        "position": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "scale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        }
+      }
+    },
+    {
+      "id": "gate-companion",
+      "kind": "companion",
+      "procedural": {
+        "factory": "procedural-companion",
+        "parameters": {
+          "domainId": "gate",
+          "architecture": "monolith"
+        }
+      },
+      "transform": {
+        "position": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "scale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        }
+      }
+    },
+    {
+      "id": "gate-signature-landmark",
+      "kind": "architecture",
+      "assetId": "gate-signature-landmark",
+      "transform": {
+        "position": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "scale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        }
+      },
+      "quality": {
+        "triangleBudget": 6144
+      },
+      "proceduralFallback": {
+        "factory": "domain-landmark",
+        "parameters": {
+          "domainId": "gate",
+          "architecture": "monolith"
+        }
+      }
+    }
+  ],
+  "qualityBudgets": {
+    "maxDrawCalls": 450,
+    "maxTriangles": 220000,
+    "maxTextureBytes": 134217728,
+    "maxFrameTimeMs": 41.67
+  },
+  "provenance": {
+    "source": "Navel-Gazer original environment and landmark package",
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "visualCanon": "monolith"
+  }
+}

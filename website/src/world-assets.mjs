@@ -19,7 +19,7 @@ export function validateWorldAssetManifest(m){
   if(!["glb","gltf"].includes(a.format))fail(p+".format must be glb or gltf");
   if(typeof a.uri!=="string"||!a.uri.startsWith("/assets/worlds/"+m.worldId+"/")||a.uri.includes("..")||!/^\/assets\/worlds\/[A-Za-z0-9_-]+\/(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_-]+\.(?:glb|gltf)$/i.test(a.uri))fail(p+".uri must be a local path inside this world's asset estate");
   if(!a.uri.toLowerCase().endsWith(a.format==="glb"?".glb":".gltf"))fail(p+".uri extension does not match format");
-  if(!a.license||typeof a.license!=="object"||!["CC0-1.0","CC-BY-4.0","CC-BY-SA-4.0","LicenseRef-Proprietary","LicenseRef-User-Provided"].includes(a.license.spdx))fail(p+".license.spdx must be an approved explicit license identifier");
+  if(!a.license||typeof a.license!=="object"||!["Apache-2.0","CC0-1.0","CC-BY-4.0","CC-BY-SA-4.0","LicenseRef-Proprietary","LicenseRef-User-Provided"].includes(a.license.spdx))fail(p+".license.spdx must be an approved explicit license identifier");
   for(const k of ["source","author","attribution"])if(typeof a.license[k]!=="string"||!a.license[k].trim())fail(p+".license."+k+" is required");
   if(!a.provenance||typeof a.provenance!=="object"||typeof a.provenance.origin!=="string"||!a.provenance.origin.trim()||typeof a.provenance.createdAt!=="string"||!Number.isFinite(Date.parse(a.provenance.createdAt))||!SHA.test(a.provenance.sha256||""))fail(p+".provenance requires origin, ISO date and SHA-256");
   if(!a.transform||typeof a.transform!=="object")fail(p+".transform is required");

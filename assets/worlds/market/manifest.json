@@ -1,0 +1,56 @@
+{
+  "schema": "nexus.world-assets.v1",
+  "worldId": "market",
+  "revision": 2,
+  "units": "meters",
+  "coordinateSystem": "right-handed-y-up",
+  "budgets": {
+    "maxTriangles": 60000,
+    "maxTextureDimension": 1024,
+    "maxAssets": 8
+  },
+  "assets": [
+    {
+      "id": "market-signature-landmark",
+      "kind": "environment",
+      "format": "glb",
+      "uri": "/assets/worlds/market/signature-landmark.glb",
+      "license": {
+        "spdx": "Apache-2.0",
+        "source": "scripts/compile-nexus-landmarks.mjs",
+        "author": "Navel-Gazer contributors",
+        "attribution": "Original Nexus landmark geometry, repository Apache-2.0 license"
+      },
+      "provenance": {
+        "origin": "Authored procedural hard-surface geometry; no external assets",
+        "createdAt": "2027-01-01T00:00:00.000Z",
+        "sha256": "0f5164cdc299d20af2c353c540e3ccec8bb68a4882a5da9b9c83e68febd4b802"
+      },
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "quality": {
+        "triangles": 13588,
+        "maxTextureDimension": 0
+      }
+    }
+  ],
+  "scene": {
+    "assembly": "verified-asset-with-procedural-fallback",
+    "visualCanon": "arcade"
+  }
+}

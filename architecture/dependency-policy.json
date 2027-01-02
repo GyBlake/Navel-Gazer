@@ -20,12 +20,12 @@
     {
       "id": "P3_DOMAIN_COMPOSITION",
       "purpose": "Domain models and independently bounded proposal cycles composed after primitives and contracts.",
-      "patterns": ["^src/(destiny-companion|continuous-supervisor)[.]mjs$", "^(app|website)/world3d-(runtime|rings)[.]mjs$"]
+      "patterns": ["^src/(destiny-companion|continuous-supervisor)[.]mjs$", "^(app|website)/world3d-(runtime|rings|graphics)[.]mjs$"]
     },
     {
       "id": "P4_ADAPTERS",
       "purpose": "Adapters translate host, provider, renderer and cross-generator protocols; shared receipt handler precedes both transport entry points.",
-      "patterns": ["^src/(filesystem|http|ipc|cli-anything-bridge|ollama|veridex-preprocessors|veridex-analyzers|veridex-receipt-handler)[.]mjs$", "^adapters/.*[.]mjs$", "^(app|website)/world3d-(assets|domains|shamayim|expansion)[.]mjs$"]
+      "patterns": ["^src/(filesystem|http|ipc|cli-anything-bridge|ollama|veridex-preprocessors|veridex-analyzers|veridex-receipt-handler)[.]mjs$", "^adapters/.*[.]mjs$", "^(app|website)/world3d-(assets|domains|shamayim|expansion|environment|companions|art|private-companion)[.]mjs$"]
     },
     {
       "id": "P5_COMPOSITION",

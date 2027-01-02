@@ -1,0 +1,249 @@
+{
+  "schema": "nexus.world-manifest.v1",
+  "world": {
+    "id": "nexus-world:observatory",
+    "name": "The Celestial Observatory",
+    "domainId": "observatory",
+    "revision": 2,
+    "units": "meters",
+    "coordinateSystem": "right-handed-y-up",
+    "spawn": {
+      "x": 0,
+      "y": 0,
+      "z": 13
+    }
+  },
+  "assets": [
+    {
+      "id": "observatory-signature-landmark",
+      "format": "glb",
+      "uri": "/assets/worlds/observatory/signature-landmark.glb",
+      "sha256": "bceded56c64d846f6101e910e1bb4d546ae48dd77cecabcd0c6cb24e4145f82e",
+      "license": {
+        "spdx": "Apache-2.0",
+        "source": "scripts/compile-nexus-landmarks.mjs",
+        "author": "Navel-Gazer contributors",
+        "attribution": "Original Nexus landmark geometry, repository Apache-2.0 license"
+      },
+      "provenance": {
+        "source": "Authored procedural hard-surface geometry; no external assets",
+        "creator": "Navel-Gazer contributors",
+        "createdAt": "2027-01-01T00:00:00.000Z"
+      },
+      "triangleCount": 9148
+    }
+  ],
+  "placements": [
+    {
+      "id": "observatory-terrain",
+      "kind": "terrain",
+      "procedural": {
+        "factory": "ridged-terrain",
+        "parameters": {
+          "domainId": "observatory",
+          "architecture": "spire"
+        }
+      },
+      "transform": {
+        "position": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "scale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        }
+      }
+    },
+    {
+      "id": "observatory-city",
+      "kind": "city",
+      "procedural": {
+        "factory": "procedural-city",
+        "parameters": {
+          "domainId": "observatory",
+          "architecture": "spire"
+        }
+      },
+      "transform": {
+        "position": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "scale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        }
+      }
+    },
+    {
+      "id": "observatory-foliage",
+      "kind": "foliage",
+      "procedural": {
+        "factory": "instanced-foliage",
+        "parameters": {
+          "domainId": "observatory",
+          "architecture": "spire"
+        }
+      },
+      "transform": {
+        "position": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "scale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        }
+      }
+    },
+    {
+      "id": "observatory-water",
+      "kind": "water",
+      "procedural": {
+        "factory": "wave-basin",
+        "parameters": {
+          "domainId": "observatory",
+          "architecture": "spire"
+        }
+      },
+      "transform": {
+        "position": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "scale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        }
+      }
+    },
+    {
+      "id": "observatory-sky",
+      "kind": "sky",
+      "procedural": {
+        "factory": "art-directed-sky",
+        "parameters": {
+          "domainId": "observatory",
+          "architecture": "spire"
+        }
+      },
+      "transform": {
+        "position": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "scale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        }
+      }
+    },
+    {
+      "id": "observatory-companion",
+      "kind": "companion",
+      "procedural": {
+        "factory": "procedural-companion",
+        "parameters": {
+          "domainId": "observatory",
+          "architecture": "spire"
+        }
+      },
+      "transform": {
+        "position": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "scale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        }
+      }
+    },
+    {
+      "id": "observatory-signature-landmark",
+      "kind": "architecture",
+      "assetId": "observatory-signature-landmark",
+      "transform": {
+        "position": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "scale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        }
+      },
+      "quality": {
+        "triangleBudget": 9148
+      },
+      "proceduralFallback": {
+        "factory": "domain-landmark",
+        "parameters": {
+          "domainId": "observatory",
+          "architecture": "spire"
+        }
+      }
+    }
+  ],
+  "qualityBudgets": {
+    "maxDrawCalls": 450,
+    "maxTriangles": 220000,
+    "maxTextureBytes": 134217728,
+    "maxFrameTimeMs": 41.67
+  },
+  "provenance": {
+    "source": "Navel-Gazer original environment and landmark package",
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "visualCanon": "spire"
+  }
+}

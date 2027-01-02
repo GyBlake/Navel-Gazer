@@ -1,0 +1,56 @@
+{
+  "schema": "nexus.world-assets.v1",
+  "worldId": "athenaeum",
+  "revision": 2,
+  "units": "meters",
+  "coordinateSystem": "right-handed-y-up",
+  "budgets": {
+    "maxTriangles": 60000,
+    "maxTextureDimension": 1024,
+    "maxAssets": 8
+  },
+  "assets": [
+    {
+      "id": "athenaeum-signature-landmark",
+      "kind": "environment",
+      "format": "glb",
+      "uri": "/assets/worlds/athenaeum/signature-landmark.glb",
+      "license": {
+        "spdx": "Apache-2.0",
+        "source": "scripts/compile-nexus-landmarks.mjs",
+        "author": "Navel-Gazer contributors",
+        "attribution": "Original Nexus landmark geometry, repository Apache-2.0 license"
+      },
+      "provenance": {
+        "origin": "Authored procedural hard-surface geometry; no external assets",
+        "createdAt": "2027-01-01T00:00:00.000Z",
+        "sha256": "f7e6eb79c903ecefb4d23e5eda3379f7bfbd7f38b01bbf8c26eb9a3b1352c961"
+      },
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "quality": {
+        "triangles": 16116,
+        "maxTextureDimension": 0
+      }
+    }
+  ],
+  "scene": {
+    "assembly": "verified-asset-with-procedural-fallback",
+    "visualCanon": "temple"
+  }
+}

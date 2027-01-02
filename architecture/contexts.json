@@ -232,7 +232,7 @@
         "portal"
       ],
       "patterns": [
-        "^(app|website)/world(-runtime)?[.](mjs|html|css)$|^(app|website)/world3d(-runtime|-rings|-domains)?[.](mjs|html|css)$|^docs/(nexus-3d-morphogenesis|nexus-rings-marketplace|nexus-world-runtime)[.]md$|^tests/(world-runtime|world3d-rings|world3d-runtime|world-preview)[.]test[.]mjs$"
+        "^(app|website)/world(-runtime)?[.](mjs|html|css)$|^(app|website)/world3d(-runtime|-rings|-domains|-companions)?[.](mjs|html|css)$|^docs/(nexus-3d-morphogenesis|nexus-rings-marketplace|nexus-world-runtime)[.]md$|^tests/(world-runtime|world3d-rings|world3d-runtime|world-preview)[.]test[.]mjs$"
       ],
       "entrypoints": [
         "app/world.html",
@@ -261,13 +261,14 @@
         "performance"
       ],
       "patterns": [
-        "^(assets|worlds)/.*$|^website/assets/.*$|^schemas/nexus-world-assets.*$|^(src|website/src)/world-assets([.]mjs|/.*)$|^(app|website)/world3d-(assets|shamayim|expansion)[.]mjs$|^scripts/(validate-world-assets|sync-nexus-preview)[.]mjs$|^docs/(nexus-world-asset-pipeline|shamayim-harbor-visual-upgrade|world-asset-pipeline)[.]md$|^tests/(world-asset-estate|world-asset-package|world-assets)[.]test[.]mjs$"
+        "^(assets|worlds)/.*$|^website/assets/.*$|^schemas/nexus-world-assets.*$|^(src|website/src)/world-assets([.]mjs|/.*)$|^(app|website)/world3d-(assets|shamayim|expansion|graphics|environment|art|private-companion)[.]mjs$|^scripts/(validate-world-assets|sync-nexus-preview|compile-nexus-landmarks)[.]mjs$|^docs/(nexus-world-asset-pipeline|shamayim-harbor-visual-upgrade|world-asset-pipeline|nexus-shared-graphics|nexus-cinematic-estate|nexus-phase-iii)[.]md$|^tests/(world-asset-estate|world-asset-package|world-assets|world3d-graphics|nexus-cinematic-estate|world3d-companion-phase3)[.]test[.]mjs$"
       ],
       "entrypoints": [
         "worlds/shamayim-harbor/world.manifest.json",
         "assets/worlds/shamayim-harbor/manifest.json",
         "scripts/validate-world-assets.mjs",
-        "app/world3d-assets.mjs"
+        "app/world3d-assets.mjs",
+        "app/world3d-graphics.mjs"
       ]
     },
     {
@@ -394,7 +395,7 @@
         "readme"
       ],
       "patterns": [
-        "^[.]github/.*$|^[.]gitignore$|^README[.]md$|^package(-lock)?[.]json$|^website/(index[.]html|styles[.]css)$|^docs/(community-website|nexus-canonical-integration|product-strategy|public-release|reconstruction)[.]md$"
+        "^[.]github/.*$|^[.]gitignore$|^README[.]md$|^vercel[.]json$|^package(-lock)?[.]json$|^scripts/build-vercel-preview[.]mjs$|^tests/preview-build[.]test[.]mjs$|^website/(index[.]html|styles[.]css)$|^docs/(community-website|nexus-canonical-integration|product-strategy|public-release|reconstruction)[.]md$"
       ],
       "entrypoints": [
         "README.md",

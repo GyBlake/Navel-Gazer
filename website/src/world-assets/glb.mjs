@@ -20,5 +20,22 @@ export function inspectGlb(input,{maxBytes=64*1024*1024}={}) {
  let document;try{document=JSON.parse(new TextDecoder().decode(bytes.subarray(20,20+chunkLength)).trim());}catch{throw new TypeError('GLB JSON chunk is not valid JSON');}
  if(document.asset?.version!=='2.0')throw new TypeError('GLB JSON must declare glTF asset version 2.0');
  assertSelfContainedGltf(document);
- return Object.freeze({valid:true,version,byteLength:bytes.byteLength,jsonByteLength:chunkLength,meshCount:document.meshes?.length||0,nodeCount:document.nodes?.length||0});
+ const accessors=document.accessors||[],meshes=document.meshes||[],nodes=document.nodes||[];
+ const accessorCount=i=>{const count=accessors[i]?.count;if(!Number.isSafeInteger(count)||count<0)throw new TypeError('GLB invalid accessor count');return count;};
+ const meshTriangles=meshes.map(mesh=>(mesh.primitives||[]).reduce((sum,p)=>{
+  const mode=p.mode??4;if(![4,5,6].includes(mode))return sum;
+  const count=accessorCount(p.indices??p.attributes?.POSITION);
+  return sum+(mode===4?Math.floor(count/3):Math.max(0,count-2));
+ },0));
+ let triangleCount=0,instanceCount=0;
+ for(const node of nodes){
+  if(node.mesh===undefined)continue;
+  if(!Number.isSafeInteger(node.mesh)||node.mesh<0||node.mesh>=meshTriangles.length)throw new TypeError('GLB invalid mesh reference');
+  const attr=node.extensions?.EXT_mesh_gpu_instancing?.attributes;
+  const limits=attr?Object.values(attr).map(accessorCount):[1];
+  if(!limits.length||limits.some(c=>c!==limits[0]))throw new TypeError('GLB invalid instance attribute counts');
+  triangleCount+=meshTriangles[node.mesh]*limits[0];instanceCount+=limits[0];
+  if(!Number.isSafeInteger(triangleCount)||!Number.isSafeInteger(instanceCount))throw new RangeError('GLB geometry budget overflow');
+ }
+ return Object.freeze({valid:true,version,byteLength:bytes.byteLength,jsonByteLength:chunkLength,meshCount:meshes.length,nodeCount:nodes.length,triangleCount,instanceCount,extensionsRequired:Object.freeze([...(document.extensionsRequired||[])])});
 }

@@ -18,8 +18,10 @@ jobs:
       - run: npm run context:check
       - run: npm run bench:context
       - run: node scripts/sync-nexus-preview.mjs --check
-      - name: Validate Shamayim Harbor world asset estate
+      - name: Validate all nine world asset estates
         run: npm run validate:world-assets
+      - name: Rebuild authored landmark assets and check reproducibility
+        run: node scripts/compile-nexus-landmarks.mjs --check
       - name: Run mathematical microbenchmarks
         run: npm run bench:math
       - name: Verify module syntax

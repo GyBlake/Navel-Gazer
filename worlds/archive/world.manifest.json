@@ -1,0 +1,249 @@
+{
+  "schema": "nexus.world-manifest.v1",
+  "world": {
+    "id": "nexus-world:archive",
+    "name": "The Continuity Archive",
+    "domainId": "archive",
+    "revision": 2,
+    "units": "meters",
+    "coordinateSystem": "right-handed-y-up",
+    "spawn": {
+      "x": 0,
+      "y": 0,
+      "z": 13
+    }
+  },
+  "assets": [
+    {
+      "id": "archive-signature-landmark",
+      "format": "glb",
+      "uri": "/assets/worlds/archive/signature-landmark.glb",
+      "sha256": "6d12e1574422f7f9f68d1762a660a78c7687df0e1d2a114d1b64e4f4f3811eca",
+      "license": {
+        "spdx": "Apache-2.0",
+        "source": "scripts/compile-nexus-landmarks.mjs",
+        "author": "Navel-Gazer contributors",
+        "attribution": "Original Nexus landmark geometry, repository Apache-2.0 license"
+      },
+      "provenance": {
+        "source": "Authored procedural hard-surface geometry; no external assets",
+        "creator": "Navel-Gazer contributors",
+        "createdAt": "2027-01-01T00:00:00.000Z"
+      },
+      "triangleCount": 2408
+    }
+  ],
+  "placements": [
+    {
+      "id": "archive-terrain",
+      "kind": "terrain",
+      "procedural": {
+        "factory": "ridged-terrain",
+        "parameters": {
+          "domainId": "archive",
+          "architecture": "stack"
+        }
+      },
+      "transform": {
+        "position": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "scale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        }
+      }
+    },
+    {
+      "id": "archive-city",
+      "kind": "city",
+      "procedural": {
+        "factory": "procedural-city",
+        "parameters": {
+          "domainId": "archive",
+          "architecture": "stack"
+        }
+      },
+      "transform": {
+        "position": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "scale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        }
+      }
+    },
+    {
+      "id": "archive-foliage",
+      "kind": "foliage",
+      "procedural": {
+        "factory": "instanced-foliage",
+        "parameters": {
+          "domainId": "archive",
+          "architecture": "stack"
+        }
+      },
+      "transform": {
+        "position": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "scale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        }
+      }
+    },
+    {
+      "id": "archive-water",
+      "kind": "water",
+      "procedural": {
+        "factory": "wave-basin",
+        "parameters": {
+          "domainId": "archive",
+          "architecture": "stack"
+        }
+      },
+      "transform": {
+        "position": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "scale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        }
+      }
+    },
+    {
+      "id": "archive-sky",
+      "kind": "sky",
+      "procedural": {
+        "factory": "art-directed-sky",
+        "parameters": {
+          "domainId": "archive",
+          "architecture": "stack"
+        }
+      },
+      "transform": {
+        "position": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "scale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        }
+      }
+    },
+    {
+      "id": "archive-companion",
+      "kind": "companion",
+      "procedural": {
+        "factory": "procedural-companion",
+        "parameters": {
+          "domainId": "archive",
+          "architecture": "stack"
+        }
+      },
+      "transform": {
+        "position": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "scale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        }
+      }
+    },
+    {
+      "id": "archive-signature-landmark",
+      "kind": "architecture",
+      "assetId": "archive-signature-landmark",
+      "transform": {
+        "position": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "scale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        }
+      },
+      "quality": {
+        "triangleBudget": 2408
+      },
+      "proceduralFallback": {
+        "factory": "domain-landmark",
+        "parameters": {
+          "domainId": "archive",
+          "architecture": "stack"
+        }
+      }
+    }
+  ],
+  "qualityBudgets": {
+    "maxDrawCalls": 450,
+    "maxTriangles": 220000,
+    "maxTextureBytes": 134217728,
+    "maxFrameTimeMs": 41.67
+  },
+  "provenance": {
+    "source": "Navel-Gazer original environment and landmark package",
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "visualCanon": "stack"
+  }
+}
